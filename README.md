@@ -50,6 +50,23 @@ Start the frontend and open `http://localhost:5173/design-preview` to inspect th
 The preview is fictional and uses no real patient information. It is not registered in the production
 route and is not linked from production builds.
 
+## Phase 03.04-03.05 Application Shell Preview
+
+Start the frontend and open `http://localhost:5173/app-preview/patient`.
+The preview includes a shared application shell, development-only role navigation, desktop sidebar,
+mobile drawer, account menu, page primitives and reusable component examples.
+
+Development-only role routes:
+
+- `http://localhost:5173/app-preview/patient`
+- `http://localhost:5173/app-preview/personnel`
+- `http://localhost:5173/app-preview/admin`
+- `http://localhost:5173/app-preview/super-admin`
+
+These routes are lazy-loaded and excluded from production navigation. The role selector does not
+implement authentication or authorization. Real route protection and backend permission enforcement
+belong to Phase 04 and later functional phases.
+
 The identity is UDM-inspired and provisional; no official institutional branding approval or verified
 official logo is claimed.
 

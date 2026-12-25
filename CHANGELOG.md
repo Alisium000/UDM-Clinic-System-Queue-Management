@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased - Phase 03.04-03.05 Application Shell
+
+- Added a reusable application shell with desktop sidebar, top header, breadcrumbs and page header.
+- Added centralized patient, personnel, administrator and super-administrator navigation configurations.
+- Added persisted collapsed-sidebar preference and a responsive, focus-managed mobile drawer.
+- Added account menu, dialog, form field, alert, empty-state and table foundation examples.
+- Added development-only application preview routes with fictional role selection.
+- No authentication, authorization, portal dashboard, clinic workflow or backend functionality was added.
+
 ## Unreleased - Phase 03 Batch 01.1 Visual Foundation Refinement
 
 - Removed the legacy hardcoded foundation styles that overrode semantic dark-theme colors.

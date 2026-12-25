@@ -8,6 +8,14 @@ const DesignPreview = import.meta.env.DEV
     )
   : null
 
+const ApplicationPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/ApplicationPreview.jsx').then((module) => ({
+        default: module.ApplicationPreview,
+      })),
+    )
+  : null
+
 function FoundationApp() {
   const [health, setHealth] = useState({ status: 'loading', message: 'Checking server...' })
 
@@ -48,9 +56,14 @@ function FoundationApp() {
           <span>{health.message}</span>
         </div>
         {import.meta.env.DEV ? (
-          <Link className="foundation-preview-link" to="/design-preview">
-            Open development design preview
-          </Link>
+          <>
+            <Link className="foundation-preview-link" to="/design-preview">
+              Open development design preview
+            </Link>
+            <Link className="foundation-preview-link" to="/app-preview/patient">
+              Open application shell preview
+            </Link>
+          </>
         ) : null}
       </section>
     </main>
@@ -68,6 +81,16 @@ function App() {
             element={
               <Suspense fallback={<main className="preview-loading">Loading preview...</main>}>
                 <DesignPreview />
+              </Suspense>
+            }
+          />
+        ) : null}
+        {import.meta.env.DEV ? (
+          <Route
+            path="/app-preview/:role/*"
+            element={
+              <Suspense fallback={<main className="preview-loading">Loading preview…</main>}>
+                <ApplicationPreview />
               </Suspense>
             }
           />

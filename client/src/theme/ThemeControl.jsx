@@ -7,11 +7,11 @@ const options = [
   { value: 'system', label: 'System', icon: Monitor },
 ]
 
-export function ThemeControl({ className = '' }) {
+export function ThemeControl({ className = '', compact = false }) {
   const { preference, setThemePreference } = useTheme()
 
   return (
-    <fieldset className={`theme-control ${className}`}>
+    <fieldset className={`theme-control ${compact ? 'theme-control--compact' : ''} ${className}`}>
       <legend>Theme preference</legend>
       <div className="theme-control__options">
         {options.map(({ value, label, icon: Icon }) => (

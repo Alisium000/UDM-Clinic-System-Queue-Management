@@ -147,6 +147,21 @@ and requires a full interaction/state audit across future application screens.
     should reveal advanced controls only when needed.
 20. Shared element transition: not applicable until route or object states exist in later phases.
 
+### Phase 03.04-03.05 application shell
+
+The shared shell uses one composed `AppShell` for every preview role. Desktop navigation is
+248px expanded and 72px collapsed, with a persisted local sidebar preference. The mobile drawer
+appears below 960px, contains the same navigation configuration, dismisses with Escape or backdrop,
+manages focus and locks page scrolling while open.
+
+Navigation is centralized in `client/src/config/navigation.js`. Patient, clinic personnel,
+clinic administrator and super-administrator labels reconcile against approved use cases and
+preserve the public queue viewer outside authentication roles.
+
+Minimal reusable primitives include the existing button and status indicator plus form-field,
+alert, empty-state, dialog and icon-button conventions. Native HTML semantics and native dialog
+focus behavior are preferred over speculative custom replacements.
+
 This document establishes mandatory interface quality requirements. The institutional palette,
 typography family, and final visual identity remain unresolved and require user approval.
 
