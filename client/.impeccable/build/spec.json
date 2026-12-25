@@ -1,0 +1,972 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-25T17:28:07.171Z",
+  "comp": ".impeccable/reference/clinic-queue-dashboard.png",
+  "warnings": [],
+  "uncoveredInkCells": [
+    "J1",
+    "C2",
+    "D2",
+    "E2",
+    "F2",
+    "I2",
+    "E3",
+    "H3",
+    "E4",
+    "H4",
+    "E6",
+    "H6",
+    "E7",
+    "H7"
+  ],
+  "compSize": {
+    "width": 1365,
+    "height": 768
+  },
+  "aspect": 1.7773,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#f6f7f6",
+      "coverage": 0.7411
+    },
+    {
+      "hex": "#083923",
+      "coverage": 0.2049
+    },
+    {
+      "hex": "#286b49",
+      "coverage": 0.0329
+    },
+    {
+      "hex": "#bdc7c0",
+      "coverage": 0.0106
+    },
+    {
+      "hex": "#f7f2d8",
+      "coverage": 0.0105
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.1528,
+      "strength": 0.4588
+    },
+    {
+      "y": 0.1806,
+      "strength": 0.3027
+    },
+    {
+      "y": 0.2222,
+      "strength": 0.2943
+    },
+    {
+      "y": 0.2639,
+      "strength": 0.7957
+    },
+    {
+      "y": 0.3194,
+      "strength": 0.4444
+    },
+    {
+      "y": 0.3889,
+      "strength": 0.2926
+    },
+    {
+      "y": 0.4861,
+      "strength": 0.5849
+    },
+    {
+      "y": 0.6111,
+      "strength": 0.5791
+    },
+    {
+      "y": 0.6528,
+      "strength": 0.3148
+    },
+    {
+      "y": 0.7083,
+      "strength": 0.3279
+    },
+    {
+      "y": 0.7361,
+      "strength": 0.2951
+    },
+    {
+      "y": 0.8056,
+      "strength": 0.3779
+    },
+    {
+      "y": 0.8611,
+      "strength": 0.2102
+    },
+    {
+      "y": 0.9167,
+      "strength": 0.2122
+    }
+  ],
+  "regions": [
+    {
+      "id": "sidebar",
+      "kind": "chrome",
+      "note": "Dark forest-green clinic personnel sidebar with brand, navigation, and account footer",
+      "grid": null,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1817,
+        "h": 1
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 248,
+        "h": 768
+      },
+      "aspect": 0.3229,
+      "palette": [
+        {
+          "hex": "#083921",
+          "coverage": 0.7857
+        },
+        {
+          "hex": "#296c4a",
+          "coverage": 0.1223
+        },
+        {
+          "hex": "#f6f7f6",
+          "coverage": 0.0711
+        },
+        {
+          "hex": "#436555",
+          "coverage": 0.0121
+        },
+        {
+          "hex": "#bccbc3",
+          "coverage": 0.0088
+        }
+      ],
+      "detail": {
+        "energy": 13.7552
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "header",
+      "kind": "chrome",
+      "note": "White application header with sidebar, breadcrumb, notification, theme, and account controls",
+      "grid": null,
+      "box": {
+        "x": 0.1817,
+        "y": 0,
+        "w": 0.8183,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 248,
+        "y": 0,
+        "w": 1117,
+        "h": 72
+      },
+      "aspect": 15.5139,
+      "palette": [
+        {
+          "hex": "#f7f8f7",
+          "coverage": 0.969
+        },
+        {
+          "hex": "#c5d0c8",
+          "coverage": 0.0203
+        },
+        {
+          "hex": "#899991",
+          "coverage": 0.007
+        },
+        {
+          "hex": "#456151",
+          "coverage": 0.0024
+        },
+        {
+          "hex": "#0f2f1f",
+          "coverage": 0.0012
+        }
+      ],
+      "detail": {
+        "energy": 14.5579
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "note": "CLINIC OPERATIONS uppercase eyebrow",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.1133,
+        "w": 0.1297,
+        "h": 0.026
+      },
+      "px": {
+        "x": 264,
+        "y": 87,
+        "w": 177,
+        "h": 20
+      },
+      "aspect": 8.85,
+      "palette": [
+        {
+          "hex": "#f7f8f7",
+          "coverage": 0.739
+        },
+        {
+          "hex": "#bbccc2",
+          "coverage": 0.0902
+        },
+        {
+          "hex": "#1a5b35",
+          "coverage": 0.0902
+        },
+        {
+          "hex": "#5e8e73",
+          "coverage": 0.0512
+        },
+        {
+          "hex": "#0c4321",
+          "coverage": 0.0293
+        }
+      ],
+      "detail": {
+        "energy": 46.8034
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 16,
+          "capHeightPx": 10.1,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.7898,
+          "advTall": 0.7898,
+          "advX": null,
+          "gap": 0.2139,
+          "xRatio": null,
+          "stemW": 0.2579,
+          "contrast": 1.1381,
+          "serif": 0.424,
+          "densTall": 0.6664,
+          "densX": null,
+          "weight": 0.6664
+        },
+        "widthClass": "wide",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "page-title",
+      "kind": "text",
+      "note": "Queue management page title",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.1432,
+        "w": 0.3077,
+        "h": 0.056
+      },
+      "px": {
+        "x": 264,
+        "y": 110,
+        "w": 420,
+        "h": 43
+      },
+      "aspect": 9.7674,
+      "palette": [
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.6877
+        },
+        {
+          "hex": "#0a2d1e",
+          "coverage": 0.2087
+        },
+        {
+          "hex": "#7a8a83",
+          "coverage": 0.0402
+        },
+        {
+          "hex": "#b7c0bc",
+          "coverage": 0.0322
+        },
+        {
+          "hex": "#0a1916",
+          "coverage": 0.0312
+        }
+      ],
+      "detail": {
+        "energy": 91.7163
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 15,
+          "capHeightPx": 31.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6601,
+          "advTall": 0.4401,
+          "advX": 0.6601,
+          "gap": 0.0943,
+          "xRatio": 0.7422,
+          "stemW": 0.2095,
+          "contrast": 1.2257,
+          "serif": 0.5876,
+          "densTall": 0.6014,
+          "densX": 0.6693,
+          "weight": 0.6014
+        },
+        "widthClass": "normal",
+        "weightClass": "bold",
+        "chosen": {
+          "family": "Heebo",
+          "weight": 700,
+          "fontSizePx": 45,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 15,
+            "capHeightPx": 31.9,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6581,
+            "advTall": 0.4387,
+            "advX": 0.6581,
+            "gap": 0.1253,
+            "xRatio": 0.7351,
+            "stemW": 0.1986,
+            "contrast": 1.235,
+            "serif": 1,
+            "densTall": 0.5732,
+            "densX": 0.6666,
+            "weight": 0.5732
+          },
+          "stamp": "449e6804d308"
+        }
+      }
+    },
+    {
+      "id": "page-description",
+      "kind": "text",
+      "note": "Manage today's walk-in queue, call patients, and track service flow.",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.2044,
+        "w": 0.4615,
+        "h": 0.0286
+      },
+      "px": {
+        "x": 264,
+        "y": 157,
+        "w": 630,
+        "h": 22
+      },
+      "aspect": 28.6364,
+      "palette": [
+        {
+          "hex": "#f6f6f5",
+          "coverage": 0.8333
+        },
+        {
+          "hex": "#646563",
+          "coverage": 0.0696
+        },
+        {
+          "hex": "#989996",
+          "coverage": 0.0613
+        },
+        {
+          "hex": "#c4c4bf",
+          "coverage": 0.0321
+        },
+        {
+          "hex": "#454b3b",
+          "coverage": 0.0036
+        }
+      ],
+      "detail": {
+        "energy": 50.3908
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 55,
+          "capHeightPx": 12.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5916,
+          "advTall": 0.1972,
+          "advX": 0.631,
+          "gap": 0.0789,
+          "xRatio": 0.7372,
+          "stemW": 0.1908,
+          "contrast": 1.1257,
+          "serif": 0.6902,
+          "densTall": 0.7783,
+          "densX": 0.6523,
+          "weight": 0.7783
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "clinic-status",
+      "kind": "control",
+      "note": "Clinic open status dropdown",
+      "grid": null,
+      "box": {
+        "x": 0.6271,
+        "y": 0.1419,
+        "w": 0.2168,
+        "h": 0.0807
+      },
+      "px": {
+        "x": 856,
+        "y": 109,
+        "w": 296,
+        "h": 62
+      },
+      "aspect": 4.7742,
+      "palette": [
+        {
+          "hex": "#e9f6e9",
+          "coverage": 0.9329
+        },
+        {
+          "hex": "#8c958d",
+          "coverage": 0.0243
+        },
+        {
+          "hex": "#c4cac2",
+          "coverage": 0.0199
+        },
+        {
+          "hex": "#696f69",
+          "coverage": 0.0119
+        },
+        {
+          "hex": "#112f1f",
+          "coverage": 0.0109
+        }
+      ],
+      "detail": {
+        "energy": 24.1591
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "pause-button",
+      "kind": "control",
+      "note": "Pause queue outlined button",
+      "grid": null,
+      "box": {
+        "x": 0.8579,
+        "y": 0.1523,
+        "w": 0.1201,
+        "h": 0.0599
+      },
+      "px": {
+        "x": 1171,
+        "y": 117,
+        "w": 164,
+        "h": 46
+      },
+      "aspect": 3.5652,
+      "palette": [
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.7698
+        },
+        {
+          "hex": "#c0c6c1",
+          "coverage": 0.1718
+        },
+        {
+          "hex": "#5c6e65",
+          "coverage": 0.0332
+        },
+        {
+          "hex": "#0f3121",
+          "coverage": 0.0137
+        },
+        {
+          "hex": "#93a098",
+          "coverage": 0.0115
+        }
+      ],
+      "detail": {
+        "energy": 23.5912
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "now-serving",
+      "kind": "chrome",
+      "note": "Dark now-serving card with A-014 and general consultation",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.2643,
+        "w": 0.2549,
+        "h": 0.224
+      },
+      "px": {
+        "x": 264,
+        "y": 203,
+        "w": 348,
+        "h": 172
+      },
+      "aspect": 2.0233,
+      "palette": [
+        {
+          "hex": "#083727",
+          "coverage": 0.6928
+        },
+        {
+          "hex": "#276848",
+          "coverage": 0.1649
+        },
+        {
+          "hex": "#f4f6f4",
+          "coverage": 0.0644
+        },
+        {
+          "hex": "#7cac88",
+          "coverage": 0.0644
+        },
+        {
+          "hex": "#adc4ba",
+          "coverage": 0.0135
+        }
+      ],
+      "detail": {
+        "energy": 21.5654
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "queue-controls",
+      "kind": "chrome",
+      "note": "Queue controls card with Call next and action buttons",
+      "grid": null,
+      "box": {
+        "x": 0.4615,
+        "y": 0.2643,
+        "w": 0.285,
+        "h": 0.224
+      },
+      "px": {
+        "x": 630,
+        "y": 203,
+        "w": 389,
+        "h": 172
+      },
+      "aspect": 2.2616,
+      "palette": [
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.7523
+        },
+        {
+          "hex": "#08482e",
+          "coverage": 0.2257
+        },
+        {
+          "hex": "#141e1a",
+          "coverage": 0.0098
+        },
+        {
+          "hex": "#4f685e",
+          "coverage": 0.0065
+        },
+        {
+          "hex": "#adb1af",
+          "coverage": 0.0057
+        }
+      ],
+      "detail": {
+        "energy": 22.6169
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "appointments-summary",
+      "kind": "chrome",
+      "note": "Today's appointments summary card",
+      "grid": null,
+      "box": {
+        "x": 0.7612,
+        "y": 0.2643,
+        "w": 0.2249,
+        "h": 0.224
+      },
+      "px": {
+        "x": 1039,
+        "y": 203,
+        "w": 307,
+        "h": 172
+      },
+      "aspect": 1.7849,
+      "palette": [
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.9543
+        },
+        {
+          "hex": "#b0b4b2",
+          "coverage": 0.0199
+        },
+        {
+          "hex": "#6d7270",
+          "coverage": 0.0162
+        },
+        {
+          "hex": "#3b4444",
+          "coverage": 0.0055
+        },
+        {
+          "hex": "#114727",
+          "coverage": 0.0041
+        }
+      ],
+      "detail": {
+        "energy": 19.789
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "queue-tabs",
+      "kind": "control",
+      "note": "Queue lanes and all queues tabs",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.5169,
+        "w": 0.1839,
+        "h": 0.0495
+      },
+      "px": {
+        "x": 264,
+        "y": 397,
+        "w": 251,
+        "h": 38
+      },
+      "aspect": 6.6053,
+      "palette": [
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.8701
+        },
+        {
+          "hex": "#8dac9d",
+          "coverage": 0.0395
+        },
+        {
+          "hex": "#154f31",
+          "coverage": 0.0367
+        },
+        {
+          "hex": "#616261",
+          "coverage": 0.0339
+        },
+        {
+          "hex": "#4c7862",
+          "coverage": 0.0198
+        }
+      ],
+      "detail": {
+        "energy": 28.9476
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "queue-search",
+      "kind": "control",
+      "note": "Search queue reference field",
+      "grid": null,
+      "box": {
+        "x": 0.7949,
+        "y": 0.5169,
+        "w": 0.1912,
+        "h": 0.0495
+      },
+      "px": {
+        "x": 1085,
+        "y": 397,
+        "w": 261,
+        "h": 38
+      },
+      "aspect": 6.8684,
+      "palette": [
+        {
+          "hex": "#f5f5f4",
+          "coverage": 0.9452
+        },
+        {
+          "hex": "#bbbbb9",
+          "coverage": 0.0283
+        },
+        {
+          "hex": "#8b8a8a",
+          "coverage": 0.0221
+        },
+        {
+          "hex": "#404c44",
+          "coverage": 0.0035
+        },
+        {
+          "hex": "#687868",
+          "coverage": 0.0009
+        }
+      ],
+      "detail": {
+        "energy": 17.3164
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "lane-general",
+      "kind": "chrome",
+      "note": "General consultation queue lane card",
+      "grid": null,
+      "box": {
+        "x": 0.1934,
+        "y": 0.5846,
+        "w": 0.2549,
+        "h": 0.3477
+      },
+      "px": {
+        "x": 264,
+        "y": 449,
+        "w": 348,
+        "h": 267
+      },
+      "aspect": 1.3034,
+      "palette": [
+        {
+          "hex": "#f5f7f4",
+          "coverage": 0.9391
+        },
+        {
+          "hex": "#f7f7d7",
+          "coverage": 0.0266
+        },
+        {
+          "hex": "#898f8b",
+          "coverage": 0.0126
+        },
+        {
+          "hex": "#bec8c2",
+          "coverage": 0.0117
+        },
+        {
+          "hex": "#0d1612",
+          "coverage": 0.01
+        }
+      ],
+      "detail": {
+        "energy": 22.986
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "lane-certificate",
+      "kind": "chrome",
+      "note": "Medical certificate queue lane card",
+      "grid": null,
+      "box": {
+        "x": 0.4615,
+        "y": 0.5846,
+        "w": 0.285,
+        "h": 0.3477
+      },
+      "px": {
+        "x": 630,
+        "y": 449,
+        "w": 389,
+        "h": 267
+      },
+      "aspect": 1.4569,
+      "palette": [
+        {
+          "hex": "#f5f7f4",
+          "coverage": 0.9461
+        },
+        {
+          "hex": "#f8f7d7",
+          "coverage": 0.0234
+        },
+        {
+          "hex": "#bcc2bd",
+          "coverage": 0.0129
+        },
+        {
+          "hex": "#a5c6a2",
+          "coverage": 0.0095
+        },
+        {
+          "hex": "#09110e",
+          "coverage": 0.0081
+        }
+      ],
+      "detail": {
+        "energy": 21.2417
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "lane-followup",
+      "kind": "chrome",
+      "note": "Follow-up and others queue lane card",
+      "grid": null,
+      "box": {
+        "x": 0.7612,
+        "y": 0.5846,
+        "w": 0.2249,
+        "h": 0.3477
+      },
+      "px": {
+        "x": 1039,
+        "y": 449,
+        "w": 307,
+        "h": 267
+      },
+      "aspect": 1.1498,
+      "palette": [
+        {
+          "hex": "#f5f7f4",
+          "coverage": 0.9449
+        },
+        {
+          "hex": "#f7f6d6",
+          "coverage": 0.0239
+        },
+        {
+          "hex": "#b7bfb9",
+          "coverage": 0.0139
+        },
+        {
+          "hex": "#7b817e",
+          "coverage": 0.0105
+        },
+        {
+          "hex": "#273835",
+          "coverage": 0.0068
+        }
+      ],
+      "detail": {
+        "energy": 19.5513
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "922ff1ce578f6629f9503a62867cb78a25f3c422060c4a16cbfa88710a8c123e",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "a36345634a88d85208432edd1c77897dc22d409fc6cc7e4c388fdd1eea779e29"
+  }
+}

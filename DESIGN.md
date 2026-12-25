@@ -132,6 +132,10 @@ In development, open `http://localhost:5173/design-preview`. The preview is fict
 production routing, and demonstrates palette, typography, surfaces, controls, focus, status, table,
 loading, empty and error states.
 
+The temporary homepage and shared application header also provide development-only portal switching.
+The role selector navigates among `/app-preview/patient`, `/app-preview/personnel`,
+`/app-preview/admin` and `/app-preview/super-admin` while preserving theme and sidebar preferences.
+
 ### Phase 03.01.1 refinement measurements
 
 Dark-theme supporting text, labels and application-server status now use semantic foreground tokens.

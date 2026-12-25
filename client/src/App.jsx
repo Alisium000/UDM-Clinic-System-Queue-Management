@@ -82,17 +82,41 @@ function FoundationApp() {
           <span>{health.message}</span>
         </div>
         {import.meta.env.DEV ? (
-          <>
-            <Link className="foundation-preview-link" to="/design-preview">
-              Open development design preview
-            </Link>
-            <Link className="foundation-preview-link" to="/app-preview/patient">
-              Open application shell preview
-            </Link>
-            <Link className="foundation-preview-link" to="/login">
-              Open account access
-            </Link>
-          </>
+          <section className="portal-preview-section" aria-labelledby="portal-previews-title">
+            <div className="portal-preview-section__header">
+              <div>
+                <p>Development</p>
+                <h2 id="portal-previews-title">Portal previews</h2>
+              </div>
+              <span className="portal-preview-section__indicator">Preview only</span>
+            </div>
+            <div className="portal-preview-grid">
+              <Link className="portal-preview-card" to="/app-preview/patient">
+                <span><strong>Patient portal</strong><small>Completed preview</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/app-preview/personnel">
+                <span><strong>Clinic personnel portal</strong><small>Completed preview</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/app-preview/admin">
+                <span><strong>Clinic administrator portal</strong><small>Under development</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/app-preview/super-admin">
+                <span><strong>Super administrator portal</strong><small>Under development</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/login">
+                <span><strong>Account access</strong><small>Completed preview</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/design-preview">
+                <span><strong>Design foundation</strong><small>Completed preview</small></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </section>
         ) : null}
       </section>
     </main>

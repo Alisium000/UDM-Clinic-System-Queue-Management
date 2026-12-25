@@ -1,0 +1,95 @@
+{
+  "allowUncovered": true,
+  "regions": [
+    {
+      "id": "sidebar",
+      "kind": "chrome",
+      "pixelBox": { "x": 0, "y": 0, "w": 248, "h": 768 },
+      "note": "Dark forest-green clinic personnel sidebar with brand, navigation, and account footer"
+    },
+    {
+      "id": "header",
+      "kind": "chrome",
+      "pixelBox": { "x": 248, "y": 0, "w": 1117, "h": 72 },
+      "note": "White application header with sidebar, breadcrumb, notification, theme, and account controls"
+    },
+    {
+      "id": "eyebrow",
+      "kind": "text",
+      "pixelBox": { "x": 264, "y": 87, "w": 177, "h": 20 },
+      "note": "CLINIC OPERATIONS uppercase eyebrow"
+    },
+    {
+      "id": "page-title",
+      "kind": "text",
+      "pixelBox": { "x": 264, "y": 110, "w": 420, "h": 43 },
+      "note": "Queue management page title"
+    },
+    {
+      "id": "page-description",
+      "kind": "text",
+      "pixelBox": { "x": 264, "y": 157, "w": 630, "h": 22 },
+      "note": "Manage today's walk-in queue, call patients, and track service flow."
+    },
+    {
+      "id": "clinic-status",
+      "kind": "control",
+      "pixelBox": { "x": 856, "y": 109, "w": 296, "h": 62 },
+      "note": "Clinic open status dropdown"
+    },
+    {
+      "id": "pause-button",
+      "kind": "control",
+      "pixelBox": { "x": 1171, "y": 117, "w": 164, "h": 46 },
+      "note": "Pause queue outlined button"
+    },
+    {
+      "id": "now-serving",
+      "kind": "chrome",
+      "pixelBox": { "x": 264, "y": 203, "w": 348, "h": 172 },
+      "note": "Dark now-serving card with A-014 and general consultation"
+    },
+    {
+      "id": "queue-controls",
+      "kind": "chrome",
+      "pixelBox": { "x": 630, "y": 203, "w": 389, "h": 172 },
+      "note": "Queue controls card with Call next and action buttons"
+    },
+    {
+      "id": "appointments-summary",
+      "kind": "chrome",
+      "pixelBox": { "x": 1039, "y": 203, "w": 307, "h": 172 },
+      "note": "Today's appointments summary card"
+    },
+    {
+      "id": "queue-tabs",
+      "kind": "control",
+      "pixelBox": { "x": 264, "y": 397, "w": 251, "h": 38 },
+      "note": "Queue lanes and all queues tabs"
+    },
+    {
+      "id": "queue-search",
+      "kind": "control",
+      "pixelBox": { "x": 1085, "y": 397, "w": 261, "h": 38 },
+      "note": "Search queue reference field"
+    },
+    {
+      "id": "lane-general",
+      "kind": "chrome",
+      "pixelBox": { "x": 264, "y": 449, "w": 348, "h": 267 },
+      "note": "General consultation queue lane card"
+    },
+    {
+      "id": "lane-certificate",
+      "kind": "chrome",
+      "pixelBox": { "x": 630, "y": 449, "w": 389, "h": 267 },
+      "note": "Medical certificate queue lane card"
+    },
+    {
+      "id": "lane-followup",
+      "kind": "chrome",
+      "pixelBox": { "x": 1039, "y": 449, "w": 307, "h": 267 },
+      "note": "Follow-up and others queue lane card"
+    }
+  ]
+}

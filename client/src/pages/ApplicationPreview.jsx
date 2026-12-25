@@ -20,6 +20,12 @@ import { PatientQueue, QueueJoin } from '../features/patient/PatientQueue.jsx'
 import { PatientHistory, VisitDetails } from '../features/patient/PatientHistory.jsx'
 import { PatientNotifications } from '../features/patient/PatientNotifications.jsx'
 import { PatientSettings } from '../features/patient/PatientSettings.jsx'
+import { PersonnelQueue } from '../features/personnel/PersonnelQueue.jsx'
+import { PersonnelOverview } from '../features/personnel/PersonnelOverview.jsx'
+import { PersonnelAppointments } from '../features/personnel/PersonnelAppointments.jsx'
+import { PersonnelCheckIn } from '../features/personnel/PersonnelCheckIn.jsx'
+import { PersonnelUrgentCases } from '../features/personnel/PersonnelUrgentCases.jsx'
+import { PersonnelVisitRecords } from '../features/personnel/PersonnelVisitRecords.jsx'
 
 const roleRoutes = {
   patient: 'Overview',
@@ -164,6 +170,61 @@ export function ApplicationPreview() {
   const roleLabel = roleLabels[roleKey] || roleLabels.patient
   const navLabel = roleRoutes[role] || 'Overview'
 
+  if (role === 'personnel') {
+    const path = location.pathname
+    let title = 'Overview'
+    let description = 'Fictional clinic operations preview.'
+    let content = <PersonnelOverview />
+
+    if (path.endsWith('/appointments') || path.includes('/appointments/')) {
+      title = 'Appointments'
+      description = 'Review fictional appointments and service details.'
+      content = <PersonnelAppointments />
+    } else if (path.endsWith('/check-in') || path.includes('/check-in/')) {
+      title = 'Patient check-in'
+      description = 'Preview QR and manual patient check-in workflows.'
+      content = <PersonnelCheckIn />
+    } else if (path.endsWith('/queue')) {
+      title = 'Queue management'
+      description = "Manage today's fictional walk-in queue."
+      content = <PersonnelQueue />
+    } else if (path.endsWith('/urgent-cases')) {
+      title = 'Urgent cases'
+      description = 'Preview urgent-case registration and queue interruption.'
+      content = <PersonnelUrgentCases />
+    } else if (path.endsWith('/visit-records') || path.includes('/visit-records/')) {
+      title = 'Visit records'
+      description = 'Review authorized fictional visit and service records.'
+      content = <PersonnelVisitRecords />
+    } else if (path !== '/app-preview/personnel') {
+      title = 'Page not found'
+      content = (
+        <div className="personnel-empty-page">
+          <h1>Page not found</h1>
+          <p>This personnel preview route is not available.</p>
+          <Link className="button" to="/app-preview/personnel">Return to overview</Link>
+        </div>
+      )
+    }
+
+    return (
+      <AppShell
+        roleLabel="Clinic Personnel"
+        groups={groups}
+        accountName="Nurse Preview"
+        accountRole="Clinic Personnel"
+        breadcrumbs={[
+          { label: 'Clinic personnel portal', to: '/app-preview/personnel' },
+          { label: title },
+        ]}
+        title={title === 'Overview' ? undefined : title}
+        description={description}
+      >
+        {content}
+      </AppShell>
+    )
+  }
+
   if (role === 'patient') {
     const path = location.pathname
     let title = 'Overview'
@@ -251,6 +312,14 @@ export function ApplicationPreview() {
     <AppShell
       roleLabel={roleLabel}
       groups={groups}
+      accountName={
+        roleKey === 'admin'
+          ? 'Clinic Administrator'
+          : roleKey === 'superAdmin'
+            ? 'Super Administrator'
+            : 'Sample User'
+      }
+      accountRole={roleLabel}
       breadcrumbs={[
         { label: 'Application preview', to: '/app-preview/patient' },
         { label: navLabel },
@@ -259,20 +328,6 @@ export function ApplicationPreview() {
       description="Reusable layout, navigation and component preview using fictional data."
       actions={<Button variant="secondary">Preview action</Button>}
     >
-      <div className="preview-role-switcher" aria-label="Development preview role selection">
-        <strong>Preview role</strong>
-        <div>
-          {Object.entries(roleLabels).map(([key, label]) => (
-            <Link
-              key={key}
-              to={`/app-preview/${key === 'superAdmin' ? 'super-admin' : key}`}
-              aria-current={key === roleKey ? 'page' : undefined}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </div>
       <ComponentPreview />
     </AppShell>
   )

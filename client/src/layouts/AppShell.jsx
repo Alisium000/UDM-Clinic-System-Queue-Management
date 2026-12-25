@@ -1,10 +1,71 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, UserRound, X } from 'lucide-react'
 import { ThemeControl } from '../theme/ThemeControl.jsx'
 import { useNotifications } from '../features/patient/notificationStore.js'
 
 const SIDEBAR_STORAGE_KEY = 'udm-clinic-sidebar-collapsed'
+
+const previewRoles = [
+  { value: 'patient', label: 'Patient', shortLabel: 'Patient', to: '/app-preview/patient' },
+  {
+    value: 'personnel',
+    label: 'Clinic Personnel',
+    shortLabel: 'Personnel',
+    to: '/app-preview/personnel',
+  },
+  {
+    value: 'admin',
+    label: 'Clinic Administrator',
+    shortLabel: 'Admin',
+    to: '/app-preview/admin',
+  },
+  {
+    value: 'superAdmin',
+    label: 'Super Administrator',
+    shortLabel: 'Super Admin',
+    to: '/app-preview/super-admin',
+  },
+]
+
+function readPreviewRole(pathname) {
+  if (pathname.startsWith('/app-preview/personnel')) return 'personnel'
+  if (pathname.startsWith('/app-preview/admin')) return 'admin'
+  if (pathname.startsWith('/app-preview/super-admin')) return 'superAdmin'
+  if (pathname.startsWith('/app-preview/patient')) return 'patient'
+  return 'patient'
+}
+
+function PreviewRoleSwitcher() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const activeRole = readPreviewRole(pathname)
+
+  return (
+    <div className="preview-role-switcher-header">
+      <span className="preview-role-switcher-header__dev" title="Development preview only">
+        DEV
+      </span>
+      <label className="preview-role-selector">
+        <span className="preview-role-selector__label">Preview role</span>
+        <select
+          value={activeRole}
+          onChange={(event) => {
+            const role = previewRoles.find((item) => item.value === event.target.value)
+            if (role) navigate(role.to)
+          }}
+          aria-label="Switch development preview role"
+        >
+          {previewRoles.map((role) => (
+            <option key={role.value} value={role.value}>
+              {role.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  )
+}
 
 function readCollapsed() {
   try {
@@ -20,7 +81,13 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
   const unreadCount = notifications.filter((item) => item.unread).length
   const isItemActive = (to) => {
     if (to === '/app-preview/patient') return pathname === to
+    if (to === '/app-preview/personnel') return pathname === to
+    if (to === '/app-preview/admin') return pathname === to
+    if (to === '/app-preview/super-admin') return pathname === to
     if (to.includes('/appointments')) return pathname === to || pathname.startsWith('/app-preview/patient/appointments/')
+    if (pathname.startsWith('/app-preview/personnel')) return pathname === to || pathname.startsWith(`${to}/`)
+    if (pathname.startsWith('/app-preview/admin')) return pathname === to || pathname.startsWith(`${to}/`)
+    if (pathname.startsWith('/app-preview/super-admin')) return pathname === to || pathname.startsWith(`${to}/`)
     if (to.includes('/queue')) return pathname === to || pathname.startsWith('/app-preview/patient/queue/')
     if (to.includes('/history')) return pathname === to || pathname.startsWith('/app-preview/patient/history/')
     return pathname === to
@@ -103,6 +170,15 @@ export function AppShell({
   const drawerTriggerRef = useRef(null)
   const notifications = useNotifications()
   const unreadCount = notifications.filter((item) => item.unread).length
+  const { pathname } = useLocation()
+  const activePreviewRoute =
+    pathname.startsWith('/app-preview/personnel')
+      ? '/app-preview/personnel'
+      : pathname.startsWith('/app-preview/admin')
+        ? '/app-preview/admin'
+        : pathname.startsWith('/app-preview/super-admin')
+          ? '/app-preview/super-admin'
+          : '/app-preview/patient'
 
   useEffect(() => {
     try {
@@ -146,7 +222,7 @@ export function AppShell({
         Skip to main content
       </a>
       <aside className="app-sidebar" aria-label="Application sidebar">
-        <Link className="app-brand" to="/app-preview/patient" aria-label="UDM Clinic preview home">
+        <Link className="app-brand" to={activePreviewRoute} aria-label="UDM Clinic preview home">
           <span className="app-brand__mark" aria-hidden="true">
             UDM
           </span>
@@ -196,7 +272,7 @@ export function AppShell({
           >
             {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
-          <Link className="app-mobile-brand" to="/app-preview/patient" aria-label="UDM Clinic patient portal">
+          <Link className="app-mobile-brand" to={activePreviewRoute} aria-label="UDM Clinic portal preview">
             <span aria-hidden="true">UDM</span>
             <span><strong>UDM Clinic</strong><small>Patient portal</small></span>
           </Link>
@@ -213,11 +289,12 @@ export function AppShell({
             ))}
           </nav>
           <div className="app-header__actions">
+            {import.meta.env.DEV ? <PreviewRoleSwitcher /> : null}
             <Link
               className="icon-button app-header-notifications"
               aria-label="Notifications"
               title="Notifications"
-              to="/app-preview/patient/notifications"
+              to={activePreviewRoute}
             >
               <Bell size={19} />
               {unreadCount > 0 ? <span className="header-notification-badge">{unreadCount}</span> : null}
@@ -226,7 +303,7 @@ export function AppShell({
               className="icon-button app-header-account"
               aria-label="Open account settings"
               title="Account"
-              to="/app-preview/patient/settings"
+              to={activePreviewRoute}
             >
               <UserRound size={18} />
             </Link>

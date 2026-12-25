@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - Development Role Switcher
+
+- Added a compact development-only role selector to the shared application header.
+- Added direct Patient, Clinic Personnel, Clinic Administrator and Super Administrator preview switching.
+- Updated the temporary homepage with a Portal Previews section and completed/development status labels.
+- Preserved sidebar, breadcrumb, account presentation, theme and sidebar preferences during role changes.
+- Kept preview switching excluded from production routes and modules.
+
 ## Unreleased - Phase 03.07.1 Patient Portal Visual Refinement
 
 - Added centralized patient page headings and corrected nested-route navigation matching.
