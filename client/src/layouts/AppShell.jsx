@@ -39,7 +39,7 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
   )
 }
 
-function AccountMenu() {
+function AccountMenu({ accountName = 'Sample User', accountRole = 'Development preview' }) {
   return (
     <details className="account-menu">
       <summary aria-label="Open account menu">
@@ -47,8 +47,8 @@ function AccountMenu() {
           <UserRound size={18} />
         </span>
         <span className="account-menu__copy">
-          <strong>Sample User</strong>
-          <small>Development preview</small>
+          <strong>{accountName}</strong>
+          <small>{accountRole}</small>
         </span>
         <ChevronRight aria-hidden="true" size={16} />
       </summary>
@@ -71,6 +71,8 @@ export function AppShell({
   description,
   actions,
   children,
+  accountName,
+  accountRole,
 }) {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -132,7 +134,7 @@ export function AppShell({
         </Link>
         <NavigationList groups={groups} collapsed={collapsed} />
         <div className="app-sidebar__footer">
-          <AccountMenu />
+          <AccountMenu accountName={accountName} accountRole={accountRole} />
           <button
             className="sidebar-toggle"
             type="button"
@@ -183,26 +185,39 @@ export function AppShell({
           </nav>
           <div className="app-header__actions">
             <button
-              className="icon-button"
+              className="icon-button app-header-notifications"
               type="button"
               aria-label="Notifications"
               title="Notifications"
             >
               <Bell size={19} />
             </button>
+            <button
+              className="icon-button app-header-account"
+              type="button"
+              aria-label="Open account settings"
+              title="Account"
+              onClick={() => {
+                window.location.href = '/app-preview/patient/settings'
+              }}
+            >
+              <UserRound size={18} />
+            </button>
             <ThemeControl compact />
           </div>
         </header>
 
         <main className="app-main" id="main-content">
-          <header className="page-header">
-            <div>
-              <p className="page-header__context">{roleLabel}</p>
-              <h1>{title}</h1>
-              {description ? <p>{description}</p> : null}
-            </div>
-            {actions ? <div className="action-group">{actions}</div> : null}
-          </header>
+          {title ? (
+            <header className="page-header">
+              <div>
+                <p className="page-header__context">{roleLabel}</p>
+                <h1>{title}</h1>
+                {description ? <p>{description}</p> : null}
+              </div>
+              {actions ? <div className="action-group">{actions}</div> : null}
+            </header>
+          ) : null}
           {children}
         </main>
       </div>

@@ -94,6 +94,32 @@ official logo is claimed.
 Inter and Plus Jakarta Sans are self-hosted in `client/public/fonts/`. Their SIL Open Font License
 notice is stored alongside the WOFF2 assets.
 
+## Phase 03.07 Complete Patient Portal Frontend
+
+The development-only patient portal is available at `http://localhost:5173/app-preview/patient`.
+It includes overview, appointment management and booking previews, appointment details,
+rescheduling and check-in previews, My Queue, virtual walk-in, visit history, notifications and
+account settings.
+
+Fictional preview routes:
+
+- `/app-preview/patient`
+- `/app-preview/patient/appointments`
+- `/app-preview/patient/appointments/book`
+- `/app-preview/patient/appointments/:reference`
+- `/app-preview/patient/appointments/:reference/reschedule`
+- `/app-preview/patient/appointments/:reference/check-in`
+- `/app-preview/patient/queue`
+- `/app-preview/patient/queue/join`
+- `/app-preview/patient/history`
+- `/app-preview/patient/history/:reference`
+- `/app-preview/patient/notifications`
+- `/app-preview/patient/settings`
+
+These routes do not authenticate users or perform clinic operations. They use fictional records and
+clearly marked frontend-only simulated interactions. Patient preview routes remain excluded from
+production route navigation.
+
 ## Verification
 
 ```powershell

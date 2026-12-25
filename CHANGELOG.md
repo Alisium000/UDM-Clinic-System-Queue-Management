@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Phase 03.07 Complete Patient Portal Frontend
+
+- Implemented the patient overview with a faithful forest-green, sage and organic editorial composition.
+- Added patient appointment, booking, rescheduling, detail and QR-check-in preview routes.
+- Added virtual walk-in and queue-state preview presentations.
+- Added visit history, notification and account-settings frontend previews.
+- Added responsive desktop, tablet and mobile layouts plus theme-aware patient surfaces.
+- Preserved development-only route isolation and all fictional preview data boundaries.
+- No authentication, database, appointment mutations, queue insertion or real notification delivery was implemented.
+
 ## Unreleased - Phase 03.06 Batch 03.1.1 Organic Boundary Correction
 
 - Replaced the rectangular branding fill with nested SVG silhouettes over the shared theme-aware page background.

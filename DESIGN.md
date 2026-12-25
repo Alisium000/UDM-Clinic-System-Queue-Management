@@ -1,5 +1,25 @@
 # Front-End Design Principles
 
+## Phase 03.07 Patient Portal
+
+The patient portal is a development-only frontend preview under `/app-preview/patient`. It preserves
+the reusable application shell and uses fictional identity, appointment, queue and visit data.
+
+The overview recreates the approved desktop and mobile reference direction: compact forest-green
+branding, an editorial greeting, clinic availability, distinctive appointment and walk-in action
+cards, and paired next-visit and queue panels. Original inline SVG artwork provides restrained
+organic clinic and waiting-area decoration.
+
+Patient pages share consistent semantic tokens, self-hosted typography, 44px controls, visible
+focus states, semantic status text, and responsive card/list presentations. The route inventory
+includes overview, appointment management and booking, rescheduling and check-in previews,
+My Queue, virtual walk-in, visit history, notifications and account settings.
+
+Fictional preview interactions must not be interpreted as server-confirmed clinic transactions.
+Booking, rescheduling, cancellation, queue joining, notification reads and preference controls are
+frontend-only simulations. Exact operational values and policies remain pending institutional
+approval and are not implemented.
+
 ## Phase 03.01-03.03 Visual Foundation
 
 This is a provisional UDM-inspired visual identity. It is not a verified official institutional

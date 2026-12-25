@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { AppShell } from '../layouts/AppShell.jsx'
 import { navigationByRole, roleLabels } from '../config/navigation.js'
 import { Button } from '../components/ui/Button.jsx'
@@ -8,6 +8,18 @@ import { EmptyState } from '../components/ui/EmptyState.jsx'
 import { FormField } from '../components/ui/FormField.jsx'
 import { Dialog } from '../components/ui/Dialog.jsx'
 import { StatusIndicator } from '../components/ui/StatusIndicator.jsx'
+import { PatientOverview } from '../features/patient/PatientOverview.jsx'
+import {
+  AppointmentBooking,
+  AppointmentDetails,
+  CheckInPage,
+  PatientAppointments,
+  ReschedulePage,
+} from '../features/patient/PatientAppointments.jsx'
+import { PatientQueue, QueueJoin } from '../features/patient/PatientQueue.jsx'
+import { PatientHistory, VisitDetails } from '../features/patient/PatientHistory.jsx'
+import { PatientNotifications } from '../features/patient/PatientNotifications.jsx'
+import { PatientSettings } from '../features/patient/PatientSettings.jsx'
 
 const roleRoutes = {
   patient: 'Overview',
@@ -146,10 +158,79 @@ function ComponentPreview() {
 
 export function ApplicationPreview() {
   const { role = 'patient' } = useParams()
+  const location = useLocation()
   const roleKey = role === 'super-admin' ? 'superAdmin' : role
   const groups = navigationByRole[roleKey] || navigationByRole.patient
   const roleLabel = roleLabels[roleKey] || roleLabels.patient
   const navLabel = roleRoutes[role] || 'Overview'
+
+  if (role === 'patient') {
+    const path = location.pathname
+    let title = 'Overview'
+    let description = ''
+    let content = <PatientOverview name="Alex" />
+
+    if (path.endsWith('/appointments/book')) {
+      title = 'Appointments'
+      content = <AppointmentBooking />
+    } else if (path.includes('/appointments/') && path.endsWith('/reschedule')) {
+      title = 'Appointments'
+      content = <ReschedulePage />
+    } else if (path.includes('/appointments/') && path.endsWith('/check-in')) {
+      title = 'Appointments'
+      content = <CheckInPage />
+    } else if (path.includes('/appointments/') && path !== '/app-preview/patient/appointments') {
+      title = 'Appointments'
+      content = <AppointmentDetails />
+    } else if (path.endsWith('/appointments')) {
+      title = 'Appointments'
+      content = <PatientAppointments />
+    } else if (path.endsWith('/queue/join')) {
+      title = 'My queue'
+      content = <QueueJoin />
+    } else if (path.endsWith('/queue')) {
+      title = 'My queue'
+      content = <PatientQueue />
+    } else if (path.includes('/history/')) {
+      title = 'Visit history'
+      content = <VisitDetails />
+    } else if (path.endsWith('/history')) {
+      title = 'Visit history'
+      content = <PatientHistory />
+    } else if (path.endsWith('/notifications')) {
+      title = 'Notifications'
+      content = <PatientNotifications />
+    } else if (path.endsWith('/settings')) {
+      title = 'Account and settings'
+      content = <PatientSettings />
+    } else if (path !== '/app-preview/patient') {
+      title = 'Page not found'
+      content = (
+        <div className="patient-page">
+          <h1>Page not found</h1>
+          <p>This preview route is not available.</p>
+          <Link className="button" to="/app-preview/patient">Return to overview</Link>
+        </div>
+      )
+    }
+
+    return (
+      <AppShell
+        roleLabel="Patient portal"
+        groups={groups}
+        accountName="Alex Dimas"
+        accountRole="Student"
+        breadcrumbs={[
+          { label: 'Patient portal', to: '/app-preview/patient' },
+          { label: title },
+        ]}
+        title={title === 'Overview' ? undefined : title}
+        description={description || undefined}
+      >
+        {content}
+      </AppShell>
+    )
+  }
 
   return (
     <AppShell
