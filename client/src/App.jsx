@@ -1,6 +1,14 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { ThemeControl } from './theme/ThemeControl.jsx'
 
-function App() {
+const DesignPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/DesignPreview.jsx').then((module) => ({ default: module.DesignPreview })),
+    )
+  : null
+
+function FoundationApp() {
   const [health, setHealth] = useState({ status: 'loading', message: 'Checking server...' })
 
   useEffect(() => {
@@ -25,6 +33,9 @@ function App() {
 
   return (
     <main className="foundation-shell">
+      <div className="foundation-toolbar">
+        <ThemeControl />
+      </div>
       <section aria-labelledby="project-title">
         <p className="foundation-label">UDM Clinic</p>
         <h1 id="project-title">Appointment and Queue Management System</h1>
@@ -36,8 +47,34 @@ function App() {
           <span aria-hidden="true" className="health-indicator" />
           <span>{health.message}</span>
         </div>
+        {import.meta.env.DEV ? (
+          <Link className="foundation-preview-link" to="/design-preview">
+            Open development design preview
+          </Link>
+        ) : null}
       </section>
     </main>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<FoundationApp />} />
+        {import.meta.env.DEV ? (
+          <Route
+            path="/design-preview"
+            element={
+              <Suspense fallback={<main className="preview-loading">Loading preview...</main>}>
+                <DesignPreview />
+              </Suspense>
+            }
+          />
+        ) : null}
+        <Route path="*" element={<FoundationApp />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

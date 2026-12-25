@@ -1,5 +1,152 @@
 # Front-End Design Principles
 
+## Phase 03.01-03.03 Visual Foundation
+
+This is a provisional UDM-inspired visual identity. It is not a verified official institutional
+brand and uses no unverified official UDM logo or asset.
+
+The Contemporary Hybrid direction combines institutional restraint, modern healthcare usability,
+calm presentation, restrained decoration and strong operational hierarchy.
+
+### Final palette
+
+Light theme:
+
+- Main background: `#F7F8F4`
+- Primary surface: `#FFFFFF`
+- Primary text: `#172B21`
+- Secondary text: `#606B65`
+- Border: `#DDE4DE`
+- Forest green: `#123D2C`
+- Deep forest: `#0B291E`
+- Emerald: `#287A56`
+- Soft sage: `#DCE9DF`
+- Muted gold: `#C4A66A`
+
+Dark theme:
+
+- Main background: `#101C16`
+- Primary surface: `#1A2B21`
+- Secondary surface: `#22362A`
+- Elevated surface: `#294536`
+- Primary text: `#E4EEE6`
+- Secondary text: `#A6BAAD`
+- Border: `#304438`
+- Primary interactive accent: `#8AC5A2`
+- Muted gold: `#C4A66A`
+
+The final implementation uses OKLCH values for semantic color behavior and equivalent visual
+relationships. The proposed foreground, border and status values were adjusted where needed to
+keep text and controls usable across surfaces.
+
+### Semantic tokens
+
+The centralized token layer in `client/src/index.css` exposes semantic values for background,
+foreground, surfaces, card, popover, primary, secondary, muted, accent, border, input, focus ring,
+destructive, success, warning, information, critical, disabled, navigation, selected navigation,
+chart data and queue presentation.
+
+Components consume semantic names rather than theme-specific values. Raw brand hex values are limited
+to palette examples in the development preview.
+
+### Typography
+
+Heading and prominent text use a `Plus Jakarta Sans` preference with local system fallbacks.
+Body, form, navigation and table text use an `Inter` preference with local system fallbacks.
+Both families are now self-hosted from the Open Font License assets distributed by the official
+Google Fonts repositories. WOFF2 variable assets and the combined SIL OFL license notice are under
+`client/public/fonts/`. The browser loads them through local `@font-face` declarations with
+`font-display: swap`; no external font CDN or runtime font request is used.
+
+The scale uses display, page, section, component, body, small and caption roles. Numeric queue,
+timer, table and count text uses tabular-figure support where the platform provides it.
+
+### Spacing and layout
+
+The base spacing rhythm uses 4px increments with optical adjustments. Component touch targets target
+44px or larger for mobile controls, ordinary controls use 6-10px radii, content is responsive, and
+safe-area behavior remains available for future mobile navigation.
+
+### Interaction and motion
+
+Ordinary state transitions use 120-180ms durations and a restrained exponential ease. Motion is
+limited to meaningful feedback and loading-state communication. `prefers-reduced-motion` disables
+nonessential animation and transitions. Layout-changing animation is not used by this foundation.
+
+### Component conventions
+
+Buttons provide primary, secondary and quiet variants with accessible labels and visible focus.
+Form fields use native HTML controls, explicit labels, semantic states and 44px targets.
+Status indicators include text and icon-like dot treatment rather than relying on color alone.
+Cards use borders and tonal separation before shadows. Tables use stable density and tabular numeric
+presentation. Future library additions should use semantic tokens and composable primitive APIs.
+
+### Theme management
+
+The theme provider supports `light`, `dark` and `system`, defaults first-time visitors to light,
+presents theme preference as a local-only value, and applies the resolved theme before React renders
+through an inline startup script. System mode follows media-query changes. Storage failures degrade
+to a usable in-session light or selected theme without sensitive data.
+
+### Development preview
+
+In development, open `http://localhost:5173/design-preview`. The preview is fictional, excluded from
+production routing, and demonstrates palette, typography, surfaces, controls, focus, status, table,
+loading, empty and error states.
+
+### Phase 03.01.1 refinement measurements
+
+Dark-theme supporting text, labels and application-server status now use semantic foreground tokens.
+The legacy hardcoded foundation block that applied white surfaces and low-contrast text was removed.
+Dark borders and inputs use a deliberate, restrained lighter forest-neutral tone rather than globally
+brightening every surface.
+
+Measured semantic OKLCH contrast ratios:
+
+- Light primary text / light background: `13.38:1`
+- Light secondary text / surface: `5.60:1`
+- Light primary button: `11.48:1`
+- Light focus ring / surface: `6.47:1`
+- Dark primary text / dark background: `14.52:1`
+- Dark secondary text / dark surface: `7.56:1`
+- Dark primary button: `8.74:1`
+- Dark primary button hover: `10.56:1`
+- Dark focus ring / dark surface: `7.50:1`
+- Dark warning status / dark surface: `7.98:1`
+- Dark information status / dark surface: `6.69:1`
+- Dark critical status / dark surface: `5.62:1`
+- Dark success status / dark surface: `7.62:1`
+- Dark border / dark surface: `3.08:1`
+
+These measurements cover the targeted foundation states. Complete WCAG conformance was not claimed
+and requires a full interaction/state audit across future application screens.
+
+### 20 design principles
+
+1. Kerning: heading and brand labels use intentional negative tracking.
+2. Optical centre: icon, text and control groups are aligned by perceived visual balance.
+3. Tabular numbers: numeric table and queue presentation establishes tabular-figure usage.
+4. Layout shift: theme startup applies before render and preview/loading regions reserve stable state.
+5. Tracking: headings and small labels use deliberate letter spacing.
+6. Optimistic update: not applicable; this foundation does not perform authoritative operations.
+7. X-height: system fallback stacks and a 65-75ch body measure preserve readability.
+8. Touch target: controls and theme options preserve at least 44px targets.
+9. Leading: component and body line heights are established explicitly.
+10. Origin-aware animation: no popovers or menus are introduced; future implementations must animate
+    from the trigger origin.
+11. OKLCH: semantic colors use perceptual OKLCH values.
+12. Widow prevention: headings use balance or pretty wrapping.
+13. Safe area: the foundation reserves viewport-safe layout and future navigation must add safe-area
+    inset handling.
+14. Stagger: not applicable; no sequenced entrance animation is used.
+15. Line length: explanatory text is constrained to readable measures.
+16. Affordance: native controls and variants use clear visual interaction cues.
+17. Combobox: established for future long-option selection; native selects are used in this batch.
+18. Interruptible animation: short transitions use nonblocking CSS behavior and reduced-motion support.
+19. Progressive disclosure: preview grouping keeps inspection areas separate; future complex surfaces
+    should reveal advanced controls only when needed.
+20. Shared element transition: not applicable until route or object states exist in later phases.
+
 This document establishes mandatory interface quality requirements. The institutional palette,
 typography family, and final visual identity remain unresolved and require user approval.
 

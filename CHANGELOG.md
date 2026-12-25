@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased - Phase 03 Batch 01.1 Visual Foundation Refinement
+
+- Removed the legacy hardcoded foundation styles that overrode semantic dark-theme colors.
+- Added semantic status-container text, dark primary-hover and subtle surface/token refinements.
+- Self-hosted variable WOFF2 assets for Inter and Plus Jakarta Sans and added SIL OFL notices.
+- Updated theme browser chrome and documented targeted contrast and font-loading verification.
+
+## Unreleased - Phase 03.01-03.03 Visual Foundation
+
+- Added a provisional Contemporary Hybrid visual identity and centralized OKLCH semantic tokens.
+- Added persistent light, dark and system theme support with early startup theme application.
+- Added accessible theme controls, minimal button/status primitives and responsive foundation styles.
+- Added a fictional development-only design-system preview at `/design-preview`.
+- Documented typography fallbacks, component conventions, motion, accessibility and the 20 design principles.
+- No authentication, portal, appointment, queue, database, migration or backend implementation was added.
+
 ## Unreleased — Phase 02.03–02.12 Architecture Draft
 
 - Added business-rule and workflow documentation for the approved actor and use-case baseline.
@@ -9,6 +25,7 @@
 - Preserved pending PD-001 through PD-024 and no unsupported institutional procedures.
 - No application source, Prisma models, migrations, dependencies, environment files, or commits were added.
 - The architecture remains drafted and awaits explicit user review; Phase 03 was not started.
+
 ## Unreleased — Targeted Phase 02 Architecture Audit
 
 - Added 13-area workflow completeness coverage and DFD balancing matrix.

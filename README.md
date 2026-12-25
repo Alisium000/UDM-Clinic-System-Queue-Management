@@ -40,6 +40,22 @@ npm run dev:server
 - API: http://localhost:3000
 - Health endpoint: http://localhost:5173/api/health (through the Vite proxy)
 
+## Phase 03.01-03.03 Visual Foundation
+
+The frontend now provides a provisional Contemporary Hybrid visual identity, semantic light and dark
+design tokens, three-theme preference management, accessible primitive conventions and a development-only
+design-system preview.
+
+Start the frontend and open `http://localhost:5173/design-preview` to inspect the visual foundation.
+The preview is fictional and uses no real patient information. It is not registered in the production
+route and is not linked from production builds.
+
+The identity is UDM-inspired and provisional; no official institutional branding approval or verified
+official logo is claimed.
+
+Inter and Plus Jakarta Sans are self-hosted in `client/public/fonts/`. Their SIL Open Font License
+notice is stored alongside the WOFF2 assets.
+
 ## Verification
 
 ```powershell
@@ -107,7 +123,7 @@ The coordinated Phase 02.03–02.12 architecture draft is available for review:
 - [30-scenario architecture audit](docs/review/scenario-audit.md)
 - [Integrated traceability](docs/review/integrated-traceability.md)
 - [Pending decision review](docs/review/pending-decision-review.md)
- - [Final targeted audit report](docs/review/final-audit-report.md)
+- [Final targeted audit report](docs/review/final-audit-report.md)
 
 ## Phase 02 Provisional Decision Freeze
 
