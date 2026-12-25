@@ -1,0 +1,71 @@
+# Database Entity Identification
+
+The entities below are proposed logical entities for a future approved implementation. They do not
+represent created Prisma models or database tables.
+
+## Identity and authorization
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| Account | Server authentication identity and account status | Credential and authorization state |
+| PatientProfile | Eligible patient category and profile information | Patient-level information |
+| UniversityDirectoryRecord | Preloaded or manually reviewed university identity record | Directory identity |
+| RegistrationRequest | Hybrid registration outcome and review state | Registration process |
+| Role | Named authorization role: Patient, Clinic Personnel, Clinic Administrator, Super Administrator | Role boundary |
+| AccountRole | Account-to-role assignment and assignment accountability | Authorization role assignment |
+| Permission | Granular named action or operation | Permission definition |
+| PermissionAssignment | User, permission, and optional service scope | Authorization assignment |
+| AccountSession | Server-managed active session | Session lifecycle |
+
+## Clinic operations
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| ClinicService | Configurable service offered by the clinic | Service identity and enabled state |
+| ServiceSchedule | Operating day and hour configuration | Service availability |
+| ScheduleException | Holiday, closure, break, or exceptional schedule period | Schedule exception |
+| AdmissionConfiguration | Admission mode and capacity configuration for a service day | Capacity policy |
+
+## Appointments
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| Appointment | One advance booking lifecycle | Appointment reference and status |
+| AppointmentStatusHistory | Appointment transition audit | Historical state |
+| AppointmentSlot | Server-calculated or configured appointment availability slot | Slot capacity |
+
+## Queue and check-in
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| Queue | Independent service queue for an operating day | Queue lifecycle |
+| QueueEntry | Mixed appointment or walk-in position | Entry status, type, and position |
+| QueueStatusHistory | Queue transition audit | Historical state |
+| QueuePriorityChange | Priority adjustment and reason | Accountability |
+| CheckInPass | Opaque, expiring, consumable pass | Token metadata, not the raw token |
+| CheckInEvent | One-time successful or rejected check-in outcome | Verification event |
+
+## Urgent cases and visits
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| UrgentAdministrativeCase | Personnel-directed urgent administrative case | Urgent action state |
+| AdministrativeVisit | Administrative-only completed visit | Permitted operational record |
+
+## Communication and administration
+
+| Entity | Purpose | Key ownership |
+| --- | --- | --- |
+| Notification | Account-specific in-app notification | Authorized event and read state |
+| NotificationPreference | Supported per-account channel preference | Preference state |
+| AuditLog | Responsible account and operational action | Accountability |
+| CongestionMetricSnapshot | Authorized aggregate operational measurements | Reporting input |
+
+## Ownership and duplication prevention
+
+- University identity is owned once by `UniversityDirectoryRecord`; accounts and patient profiles reference it.
+- Account credentials and authorization state are owned by `Account` and permission entities.
+- Appointment state is owned by `Appointment`; queue state is owned by `QueueEntry`.
+- Public queue data is derived and must not create patient names or identifiers in public projection entities.
+- Historical transitions use status-history entities rather than duplicating live status into reporting tables.
+- Account, patient, directory, appointment, queue, and visit relationships use stable foreign keys.

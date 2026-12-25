@@ -1,5 +1,33 @@
 # Changelog
 
+## Unreleased — Phase 02.03–02.12 Architecture Draft
+
+- Added business-rule and workflow documentation for the approved actor and use-case baseline.
+- Added context, DFD Level 0, DFD Level 1, logical ERD, normalization, and data-dictionary drafts.
+- Added proposed system, REST API, realtime, and deployment architecture documentation.
+- Added stage status, traceability, scenario review, and architecture approval artifacts.
+- Preserved pending PD-001 through PD-024 and no unsupported institutional procedures.
+- No application source, Prisma models, migrations, dependencies, environment files, or commits were added.
+- The architecture remains drafted and awaits explicit user review; Phase 03 was not started.
+## Unreleased — Targeted Phase 02 Architecture Audit
+
+- Added 13-area workflow completeness coverage and DFD balancing matrix.
+- Added four focused ERD views and per-table normalization evidence.
+- Added complete 28-table/216-attribute proposed data-dictionary inventory.
+- Audited 58 proposed REST endpoint operations and seven detailed realtime event contracts.
+- Added all 30 required architecture scenario walkthroughs and downstream traceability.
+- Added the PD-001 through PD-024 user-facing decision review.
+- Visual rendering and runtime behavior remain unverified; no implementation changes were made.
+
+## Unreleased — Phase 02 Decision Consolidation
+
+- Approved PD-001 through PD-024 technical direction for a provisional development baseline.
+- Reclassified the six previously blocked scenarios: all now conditionally supported or awaiting exact policy/configuration.
+- Preserved institutional and exact-value approval boundaries.
+- Updated architecture status, pending decision, scenario, traceability and project scope documentation.
+- No application source, Prisma model, migration, dependency, configuration or credential change was made.
+- Phase 02 is frozen for provisional development review; Phase 03 was not started.
+
 ## Unreleased — Phase 02.02 Actors and Use Case Documentation
 
 - Added the four approved primary human actors and a supporting Public Queue Viewer actor.

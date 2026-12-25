@@ -13,6 +13,10 @@ and database preparation.
 - Phase 02.01: Formal requirements documentation — work completed for user review.
 - Phase 02.02: Actors and Use Case Diagram — work completed for user review; not yet approved.
 
+- Phase 02.03 through 02.12: system and database architecture documentation — work drafted for user
+  review and approved for a provisional development baseline. Institutional policies and exact
+  configuration values remain pending.
+
 Formal requirements are maintained in `docs/requirements/`. That documentation is the traceable
 consolidation of Phase 01 decisions and distinguishes approved requirements from pending design
 decisions.

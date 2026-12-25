@@ -1,0 +1,24 @@
+@startuml
+title Focused Administrative Records, Notifications and Audit ERD
+
+hide methods
+
+entity Account
+entity ClinicService
+entity UrgentAdministrativeCase
+entity AdministrativeVisit
+entity Notification
+entity NotificationPreference
+entity AuditLog
+entity CongestionMetricSnapshot
+
+Account o|--o{ UrgentAdministrativeCase
+ClinicService o|--o{ UrgentAdministrativeCase
+Account o|--o{ AdministrativeVisit
+ClinicService ||--o{ AdministrativeVisit
+Account ||--o{ Notification
+Account ||--o{ NotificationPreference
+Account o|--o{ AuditLog
+ClinicService ||--o{ CongestionMetricSnapshot
+
+@enduml

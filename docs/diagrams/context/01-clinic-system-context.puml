@@ -1,0 +1,30 @@
+@startuml
+title UDM Clinic Appointment and Queue Management System - Context Diagram
+
+left to right direction
+
+actor "Patient\n(ACT-001)" as Patient
+actor "Clinic Personnel\n(ACT-002)" as Personnel
+actor "Clinic Administrator\n(ACT-003)" as Admin
+actor "Super Administrator\n(ACT-004)" as SuperAdmin
+actor "Public Queue Viewer\n(ACT-005)" as PublicViewer
+
+rectangle "UDM Clinic Appointment and Queue\nManagement System" as System {
+}
+
+Patient --> System : Registration, login, appointments,\nvirtual walk-ins, queue status,\nnotifications, visit history
+System --> Patient : Authorized portal information,\nstatus updates, estimates,\nnotifications
+
+Personnel --> System : Operational appointments,\nwalk-ins, check-in, urgent cases,\nqueue actions, visit records
+System --> Personnel : Authorized queue and\noperational information
+
+Admin --> System : Accounts, directory, personnel,\nservices, schedules, capacity,\nreports, audit review
+System --> Admin : Administrative status,\naggregates, audit views
+
+SuperAdmin --> System : Administrator privileges,\nglobal settings, audit review
+System --> SuperAdmin : System-wide authorized status\nand audit views
+
+PublicViewer --> System : Requests public display page
+System --> PublicViewer : Privacy-safe queue numbers,\nservice and delay status
+
+@enduml

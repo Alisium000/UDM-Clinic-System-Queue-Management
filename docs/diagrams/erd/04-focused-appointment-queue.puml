@@ -1,0 +1,31 @@
+@startuml
+title Focused Appointment and Queue ERD
+
+hide methods
+
+entity Account
+entity ClinicService
+entity AppointmentSlot
+entity Appointment
+entity AppointmentStatusHistory
+entity Queue
+entity QueueEntry
+entity QueueStatusHistory
+entity QueuePriorityChange
+entity CheckInPass
+entity CheckInEvent
+
+Account ||--o{ Appointment
+ClinicService ||--o{ Appointment
+AppointmentSlot o|--o{ Appointment
+Appointment ||--o{ AppointmentStatusHistory
+ClinicService ||--o{ Queue
+Queue ||--o{ QueueEntry
+Account o|--o{ QueueEntry
+Appointment o|--o{ QueueEntry
+QueueEntry ||--o{ QueueStatusHistory
+QueueEntry ||--o{ QueuePriorityChange
+CheckInPass o|--o{ CheckInEvent
+QueueEntry o|--o{ CheckInEvent
+
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+title Focused Clinic Service and Scheduling ERD
+
+hide methods
+
+entity ClinicService
+entity ServiceSchedule
+entity ScheduleException
+entity AdmissionConfiguration
+entity AppointmentSlot
+
+ClinicService ||--o{ ServiceSchedule
+ClinicService ||--o{ ScheduleException
+ClinicService ||--o{ AdmissionConfiguration
+ClinicService ||--o{ AppointmentSlot
+
+@enduml

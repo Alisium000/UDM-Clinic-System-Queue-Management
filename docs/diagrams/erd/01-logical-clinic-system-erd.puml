@@ -1,0 +1,79 @@
+@startuml
+title UDM Clinic System - Proposed Logical ERD
+
+hide methods
+skinparam linetype ortho
+
+entity Account
+entity PatientProfile
+entity UniversityDirectoryRecord
+entity RegistrationRequest
+entity Role
+entity AccountRole
+entity Permission
+entity PermissionAssignment
+entity AccountSession
+
+entity ClinicService
+entity ServiceSchedule
+entity ScheduleException
+entity AdmissionConfiguration
+entity AppointmentSlot
+
+entity Appointment
+entity AppointmentStatusHistory
+entity Queue
+entity QueueEntry
+entity QueueStatusHistory
+entity QueuePriorityChange
+entity CheckInPass
+entity CheckInEvent
+
+entity UrgentAdministrativeCase
+entity AdministrativeVisit
+entity Notification
+entity NotificationPreference
+entity AuditLog
+entity CongestionMetricSnapshot
+
+UniversityDirectoryRecord ||--o{ Account
+Account ||--o| PatientProfile
+Account ||--o{ RegistrationRequest
+UniversityDirectoryRecord ||--o{ RegistrationRequest
+Account ||--o{ AccountRole
+Role ||--o{ AccountRole
+Account ||--o{ PermissionAssignment
+Permission ||--o{ PermissionAssignment
+ClinicService ||--o{ PermissionAssignment
+Account ||--o{ AccountSession
+
+ClinicService ||--o{ ServiceSchedule
+ClinicService ||--o{ ScheduleException
+ClinicService ||--o{ AdmissionConfiguration
+ClinicService ||--o{ AppointmentSlot
+ClinicService ||--o{ Appointment
+ClinicService ||--o{ Queue
+ClinicService ||--o{ CongestionMetricSnapshot
+
+Account ||--o{ Appointment
+AppointmentSlot o|--o{ Appointment
+Appointment ||--o{ AppointmentStatusHistory
+Appointment ||--o| QueueEntry
+
+Queue ||--o{ QueueEntry
+QueueEntry ||--o{ QueueStatusHistory
+QueueEntry ||--o{ QueuePriorityChange
+Account ||--o{ QueueEntry
+QueueEntry ||--o{ CheckInEvent
+CheckInPass o|--o{ CheckInEvent
+
+Account o|--o{ UrgentAdministrativeCase
+ClinicService o|--o{ UrgentAdministrativeCase
+Account o|--o{ AdministrativeVisit
+ClinicService ||--o{ AdministrativeVisit
+
+Account ||--o{ Notification
+Account ||--o{ NotificationPreference
+Account o|--o{ AuditLog
+
+@enduml

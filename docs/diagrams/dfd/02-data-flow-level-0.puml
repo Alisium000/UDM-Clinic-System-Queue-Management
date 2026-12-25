@@ -1,0 +1,112 @@
+@startuml
+title UDM Clinic System - Data Flow Diagram Level 0
+
+left to right direction
+skinparam shadowing false
+
+actor "Patient" as Patient
+actor "Clinic Personnel" as Personnel
+actor "Clinic Administrator" as Admin
+actor "Super Administrator" as SuperAdmin
+actor "Public Queue Viewer" as Public
+
+rectangle "UDM Clinic System" {
+  (1.0 Identity and\nAccess Management) as P1
+  (2.0 Directory and\nRegistration) as P2
+  (3.0 Service and\nSchedule Management) as P3
+  (4.0 Appointment\nManagement) as P4
+  (5.0 Queue and\nWalk-in Management) as P5
+  (6.0 Check-in and\nUrgent Handling) as P6
+  (7.0 Waiting and\nPublic Status) as P7
+  (8.0 Notification\nManagement) as P8
+  (9.0 Visit Records\nand Reporting) as P9
+  (10.0 Administration,\nPermissions and Audit) as P10
+  (11.0 Realtime\nDistribution) as P11
+
+  database "D1 Identity and\nAccounts" as D1
+  database "D2 University\nDirectory" as D2
+  database "D3 Clinic Operations" as D3
+  database "D4 Appointments" as D4
+  database "D5 Queue and\nWalk-ins" as D5
+  database "D6 Visits and\nAudit" as D6
+  database "D7 Notifications" as D7
+}
+
+Patient --> P1 : Credentials and account requests
+P1 --> Patient : Session and authorized portal result
+Patient --> P2 : Registration request
+P2 --> Patient : Registration status
+Patient --> P4 : Appointment request
+P4 --> Patient : Appointment status and reference
+Patient --> P5 : Virtual walk-in request and queue query
+P5 --> Patient : Queue status and estimate
+Patient --> P6 : QR pass request
+P6 --> Patient : Opaque check-in pass
+P8 --> Patient : Notification and history
+
+Personnel --> P4 : Appointment operations
+P4 --> Personnel : Authorized appointment data
+Personnel --> P5 : Queue operations
+P5 --> Personnel : Operational queue state
+Personnel --> P6 : Check-in and urgent actions
+P6 --> Personnel : Validation and administrative record state
+P9 --> Personnel : Permitted visit history
+
+Admin --> P2 : Registration and directory decisions
+P2 --> Admin : Registration review records
+Admin --> P3 : Service and schedule configuration
+P3 --> Admin : Configuration status
+Admin --> P10 : Account, permission and settings requests
+P10 --> Admin : Administrative and audit views
+Admin --> P9 : Reporting requests
+P9 --> Admin : Aggregate reports
+
+SuperAdmin --> P10 : Global setting and privilege requests
+P10 --> SuperAdmin : Authorized administrative status
+
+Public --> P7 : Public display request
+P7 --> Public : Privacy-safe public status
+
+P11 --> Public : Public realtime status
+P11 --> Patient : Authorized patient updates
+P11 --> Personnel : Authorized service updates
+
+P1 --> D1
+D1 --> P1
+P2 --> D1
+P2 --> D2
+D1 --> P2
+D2 --> P2
+P3 --> D3
+D3 --> P3
+P4 --> D3
+P4 --> D4
+D3 --> P4
+D4 --> P4
+P5 --> D3
+P5 --> D5
+D3 --> P5
+D5 --> P5
+P6 --> D4
+P6 --> D5
+P6 --> D6
+D4 --> P6
+D5 --> P6
+D6 --> P6
+P7 --> D5
+D5 --> P7
+P7 --> P11
+P8 --> D7
+D7 --> P8
+P9 --> D4
+P9 --> D5
+P9 --> D6
+D4 --> P9
+D5 --> P9
+D6 --> P9
+P10 --> D1
+P10 --> D6
+D1 --> P10
+D6 --> P10
+
+@enduml

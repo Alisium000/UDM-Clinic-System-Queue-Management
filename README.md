@@ -75,3 +75,46 @@ Phase 02.02 actor and use case documentation is available for review:
 
 These artifacts remain pending user review and do not mark Phase 02.02 as approved.
 The next proposed task after approval is Phase 02.03 — Business Rules and Workflows.
+
+## System and Database Architecture Draft
+
+The coordinated Phase 02.03–02.12 architecture draft is available for review:
+
+- [Architecture status](docs/planning/architecture-status.md)
+- [Business rules and workflows](docs/workflows/business-rules-and-workflows.md)
+- [Context diagram](docs/diagrams/context/01-clinic-system-context.puml)
+- [DFD Level 0](docs/diagrams/dfd/02-data-flow-level-0.puml)
+- [DFD Level 1](docs/diagrams/dfd/03-data-flow-level-1.puml)
+- [Entity identification](docs/database/entity-identification.md)
+- [Logical database design](docs/database/logical-database-design.md)
+- [Logical ERD](docs/diagrams/erd/01-logical-clinic-system-erd.puml)
+- [Normalization reconciliation](docs/database/normalization.md)
+- [Data dictionary](docs/database/data-dictionary.md)
+- [System architecture](docs/architecture/system-architecture.md)
+- [REST API design](docs/architecture/api-design.md)
+- [Realtime architecture](docs/architecture/realtime-architecture.md)
+- [Deployment architecture](docs/architecture/deployment-architecture.md)
+- [Architecture review](docs/review/architecture-review.md)
+- [Architecture approval checklist](docs/review/approval-checklist.md)
+
+## Phase 02 Targeted Audit
+
+- [Master compliance audit](docs/review/master-compliance-audit.md)
+- [Workflow completeness audit](docs/workflows/workflow-completeness-audit.md)
+- [DFD balancing matrix](docs/diagrams/dfd/dfd-balancing-matrix.md)
+- [Concurrency and integrity](docs/architecture/concurrency-and-integrity.md)
+- [API endpoint contract audit](docs/architecture/api-endpoint-contract-audit.md)
+- [30-scenario architecture audit](docs/review/scenario-audit.md)
+- [Integrated traceability](docs/review/integrated-traceability.md)
+- [Pending decision review](docs/review/pending-decision-review.md)
+ - [Final targeted audit report](docs/review/final-audit-report.md)
+
+## Phase 02 Provisional Decision Freeze
+
+The technical direction of PD-001 through PD-024 is approved as the Phase 02 provisional development baseline.
+Actual UDM clinic procedures, institutional policies and exact configurable values remain pending approval.
+The architecture freeze does not authorize database implementation or the start of Phase 03.
+
+These artifacts are proposed documentation, not implemented application functionality. No Prisma models,
+database tables, migrations, authentication, queue logic, or frontend and backend features have been created
+by these phases.

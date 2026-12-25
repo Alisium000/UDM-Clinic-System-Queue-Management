@@ -1,0 +1,26 @@
+@startuml
+title Focused Identity and Authorization ERD
+
+hide methods
+
+entity Account
+entity PatientProfile
+entity UniversityDirectoryRecord
+entity RegistrationRequest
+entity Role
+entity AccountRole
+entity Permission
+entity PermissionAssignment
+entity AccountSession
+
+UniversityDirectoryRecord ||--o{ Account
+Account ||--o| PatientProfile
+Account ||--o{ RegistrationRequest
+UniversityDirectoryRecord ||--o{ RegistrationRequest
+Account ||--o{ AccountSession
+Account ||--o{ AccountRole
+Role ||--o{ AccountRole
+Account ||--o{ PermissionAssignment
+Permission ||--o{ PermissionAssignment
+
+@enduml
