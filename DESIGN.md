@@ -162,6 +162,22 @@ Minimal reusable primitives include the existing button and status indicator plu
 alert, empty-state, dialog and icon-button conventions. Native HTML semantics and native dialog
 focus behavior are preferred over speculative custom replacements.
 
+### Phase 03.02.1 application-shell refinement
+
+The reusable `.table-wrap` foundation uses a full-width responsive table, 14px vertical and 16px
+horizontal cell padding, 640px minimum width for horizontal scrolling, distinct muted header
+surface, consistent row separators and tabular numeric cells.
+
+Desktop sidebar toggles use `PanelLeftClose` and `PanelLeftOpen` Lucide icons rather than generic
+directional arrows. The 248px/72px dimensions and local preference remain unchanged.
+
+Information, success, warning and critical alerts use dedicated semantic surface, border and
+foreground tokens in both themes. Information surfaces remain blue rather than inheriting red or
+pink error tints.
+
+Buttons, form labels, navigation items and status labels use slightly reduced weight where these
+roles do not require heavy emphasis.
+
 This document establishes mandatory interface quality requirements. The institutional palette,
 typography family, and final visual identity remain unresolved and require user approval.
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - Phase 03.02.1 Application Shell Refinement
+
+- Expanded and reinforced the reusable table foundation with consistent spacing, header contrast and overflow behavior.
+- Replaced generic desktop sidebar arrows with Lucide panel icons and retained sidebar dimensions.
+- Added distinct information, success, warning and critical alert semantic tokens for both themes.
+- Reduced unnecessary button, form-label, navigation and status typography weight.
+- No dependencies, skills, backend services or database functionality were added.
+
 ## Unreleased - Phase 03.04-03.05 Application Shell
 
 - Added a reusable application shell with desktop sidebar, top header, breadcrumbs and page header.

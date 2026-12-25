@@ -64,6 +64,12 @@ function ComponentPreview() {
             <Alert tone="information" title="Preview information">
               This screen contains fictional foundation data only.
             </Alert>
+            <Alert tone="success" title="Preview complete">
+              The example state is ready to review.
+            </Alert>
+            <Alert tone="warning" title="Preview attention">
+              Confirm the sample details before continuing.
+            </Alert>
             <Alert tone="critical" title="Example validation">
               Add the required field before continuing.
             </Alert>

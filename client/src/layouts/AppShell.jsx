@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import {
-  Bell,
-  ChevronLeft,
-  ChevronRight,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  UserRound,
-  X,
-} from 'lucide-react'
+import { Bell, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, UserRound, X } from 'lucide-react'
 import { ThemeControl } from '../theme/ThemeControl.jsx'
 
 const SIDEBAR_STORAGE_KEY = 'udm-clinic-sidebar-collapsed'
@@ -147,6 +138,7 @@ export function AppShell({
             type="button"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-expanded={!collapsed}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setCollapsed((value) => !value)}
           >
             {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
@@ -172,9 +164,10 @@ export function AppShell({
             type="button"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-expanded={!collapsed}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             onClick={() => setCollapsed((value) => !value)}
           >
-            {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+            {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             {breadcrumbs.map((item, index) => (
