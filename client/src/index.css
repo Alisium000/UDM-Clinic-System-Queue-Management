@@ -1591,6 +1591,535 @@ input {
   }
 }
 
+.account-loading {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  color: var(--muted-foreground);
+  background: var(--background);
+}
+
+.account-access {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(420px, 45fr);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.account-institutional {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  color: #f1f6f2;
+  background: #123d2c;
+}
+
+:root[data-theme='dark'] .account-institutional {
+  background: #0b291e;
+}
+
+.account-artwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.98;
+  transform: translateZ(0);
+  animation: account-artwork-enter var(--duration-base) var(--ease-standard) both;
+}
+
+.account-artwork__deep {
+  fill: #0b291e;
+}
+
+.account-artwork__forest {
+  fill: #123d2c;
+  opacity: 0.96;
+}
+
+.account-artwork__emerald {
+  fill: #287a56;
+  opacity: 0.82;
+}
+
+.account-artwork__sage {
+  fill: #dce9df;
+  opacity: 0.5;
+}
+
+:root[data-theme='dark'] .account-artwork__deep {
+  fill: #081d15;
+}
+
+:root[data-theme='dark'] .account-artwork__forest {
+  fill: #123d2c;
+}
+
+:root[data-theme='dark'] .account-artwork__emerald {
+  fill: #287a56;
+  opacity: 0.68;
+}
+
+:root[data-theme='dark'] .account-artwork__sage {
+  fill: #9fb7a5;
+  opacity: 0.36;
+}
+
+.account-institutional__header {
+  padding: 36px 44px 20px;
+}
+
+.account-brand {
+  width: fit-content;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.account-brand__mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid oklch(1 0 0 / 0.38);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.account-brand > span:last-child {
+  display: grid;
+  line-height: 1.2;
+}
+
+.account-brand strong {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+
+.account-brand small {
+  margin-top: 3px;
+  color: oklch(0.91 0.025 145);
+  font-size: 0.75rem;
+}
+
+.account-institutional__copy {
+  align-self: end;
+  max-width: 620px;
+  margin: 0;
+  padding: 48px 44px 64px;
+}
+
+.account-institutional__label {
+  margin: 0 0 16px;
+  color: oklch(0.91 0.04 145);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-institutional__copy h1 {
+  max-width: 8.5ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(3.25rem, 5.4vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.052em;
+  text-wrap: balance;
+  animation: account-content-enter var(--duration-base) var(--ease-standard) 40ms both;
+}
+
+.account-institutional__copy h1 span {
+  display: block;
+  color: #dce9df;
+  font-style: normal;
+}
+
+:root[data-theme='dark'] .account-institutional__copy h1 span {
+  color: #c4a66a;
+}
+
+.account-institutional__copy > p:last-child {
+  max-width: 38ch;
+  margin: 24px 0 0;
+  color: oklch(0.93 0.018 145);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  animation: account-content-enter var(--duration-base) var(--ease-standard) 80ms both;
+}
+
+.account-institutional__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 44px;
+  border-top: 1px solid oklch(1 0 0 / 0.16);
+  padding: 18px 0 24px;
+  color: oklch(0.91 0.025 145);
+  font-size: 0.75rem;
+}
+
+.account-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  color: var(--foreground);
+  background: var(--background);
+  padding: 32px max(32px, env(safe-area-inset-right)) 32px max(32px, env(safe-area-inset-left));
+}
+
+.account-panel__theme {
+  position: absolute;
+  top: 28px;
+  right: max(28px, env(safe-area-inset-right));
+}
+
+.account-panel__inner {
+  width: min(420px, 100%);
+  margin: auto;
+  padding: 68px 0 24px;
+  animation: account-content-enter var(--duration-base) var(--ease-standard) 100ms both;
+}
+
+.account-preview-label {
+  width: fit-content;
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.account-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.account-back:hover {
+  color: var(--primary);
+}
+
+.account-form-header {
+  margin-bottom: 28px;
+}
+
+.account-form-header > p:first-child {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.account-form-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.account-form-header > p:last-child {
+  max-width: 38ch;
+  margin: 12px 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.account-form {
+  display: grid;
+  gap: 18px;
+}
+
+.account-field {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.account-field > label {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.account-field input,
+.account-field select,
+.account-password input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  color: var(--foreground);
+  background: var(--surface);
+  box-shadow: 0 1px 0 oklch(0.287 0.035 150 / 0.025);
+}
+
+.account-field input::placeholder,
+.account-password input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.86;
+}
+
+.account-field input[aria-invalid='true'],
+.account-field select[aria-invalid='true'],
+.account-password input[aria-invalid='true'] {
+  border-color: var(--critical);
+}
+
+.account-password {
+  position: relative;
+}
+
+.account-password input {
+  padding-right: 52px;
+}
+
+.account-password button {
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+}
+
+.account-password button:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.account-field__description,
+.account-field__error {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.account-field__description {
+  color: var(--muted-foreground);
+}
+
+.account-field__error {
+  color: var(--critical);
+  font-weight: 650;
+}
+
+.account-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+}
+
+.account-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.account-links a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.account-links a:hover {
+  background: var(--navigation-selected);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-panel__inner > .alert {
+  margin-bottom: 16px;
+}
+
+.account-panel__inner > .account-form {
+  margin-top: 0;
+}
+
+@keyframes account-artwork-enter {
+  from {
+    opacity: 0.45;
+    transform: translateX(18px) scale(1.02);
+  }
+  to {
+    opacity: 0.98;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes account-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 959px) {
+  .account-access {
+    grid-template-columns: minmax(0, 52fr) minmax(390px, 48fr);
+  }
+
+  .account-institutional__header {
+    padding-inline: 28px;
+  }
+
+  .account-institutional__copy {
+    padding-inline: 28px;
+  }
+
+  .account-institutional__copy h1 {
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+  }
+
+  .account-institutional__footer {
+    margin-inline: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .account-access {
+    min-height: 100svh;
+    display: block;
+    overflow: visible;
+  }
+
+  .account-institutional {
+    min-height: 260px;
+    grid-template-rows: auto 1fr;
+  }
+
+  .account-artwork {
+    width: 100%;
+    height: 100%;
+  }
+
+  .account-institutional__header {
+    padding: max(18px, env(safe-area-inset-top)) 20px 12px;
+  }
+
+  .account-brand__mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .account-institutional__copy {
+    align-self: center;
+    padding: 12px 20px 26px;
+  }
+
+  .account-institutional__label,
+  .account-institutional__copy > p:last-child,
+  .account-institutional__footer {
+    display: none;
+  }
+
+  .account-institutional__copy h1 {
+    max-width: 11ch;
+    font-size: clamp(2.15rem, 10vw, 3.25rem);
+    line-height: 1;
+  }
+
+  .account-panel {
+    min-height: auto;
+    display: block;
+    overflow: visible;
+    padding: 76px max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+
+  .account-panel__theme {
+    top: 18px;
+    right: 20px;
+  }
+
+  .account-panel__inner {
+    width: 100%;
+    max-width: 520px;
+    padding: 0;
+  }
+
+  .account-form-header h2 {
+    font-size: 2rem;
+  }
+
+  .account-links {
+    grid-template-columns: 1fr;
+  }
+
+  .account-links a {
+    border: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 420px) {
+  .account-brand strong {
+    font-size: 0.8125rem;
+  }
+
+  .account-brand small {
+    font-size: 0.6875rem;
+  }
+
+  .account-institutional {
+    min-height: 230px;
+  }
+
+  .account-institutional__copy h1 {
+    font-size: 2.15rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - Phase 03.06 Unified Account-Access Interfaces
+
+- Added shared organic account-access layout and original layered SVG artwork.
+- Added unified login, account activation, registration request and recovery presentations.
+- Added password visibility controls, validation, loading and account-status preview states.
+- Added production account routes and development-only account-preview routes.
+- No authentication, session, database, account-creation or recovery delivery behavior was implemented.
+
 ## Unreleased - Phase 03.02.1 Application Shell Refinement
 
 - Expanded and reinforced the reusable table foundation with consistent spacing, header contrast and overflow behavior.

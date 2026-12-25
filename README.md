@@ -67,6 +67,27 @@ These routes are lazy-loaded and excluded from production navigation. The role s
 implement authentication or authorization. Real route protection and backend permission enforcement
 belong to Phase 04 and later functional phases.
 
+## Phase 03.06 Unified Account-Access Interfaces
+
+Production account-access presentations are available at:
+
+- `http://localhost:5173/login`
+- `http://localhost:5173/activate`
+- `http://localhost:5173/register`
+- `http://localhost:5173/recover`
+
+These screens do not authenticate users, create accounts or submit recovery requests. Development-only
+fictional review routes are available at:
+
+- `http://localhost:5173/account-preview/login`
+- `http://localhost:5173/account-preview/activation`
+- `http://localhost:5173/account-preview/registration`
+- `http://localhost:5173/account-preview/recovery`
+- `http://localhost:5173/account-preview/status?state=pending`
+- `http://localhost:5173/account-preview/status?state=inactive`
+- `http://localhost:5173/account-preview/status?state=suspended`
+- `http://localhost:5173/account-preview/status?state=unavailable`
+
 The identity is UDM-inspired and provisional; no official institutional branding approval or verified
 official logo is claimed.
 

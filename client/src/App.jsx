@@ -16,6 +16,32 @@ const ApplicationPreview = import.meta.env.DEV
     )
   : null
 
+const LoginPage = lazy(() =>
+  import('./pages/account/LoginPage.jsx').then((module) => ({ default: module.LoginPage })),
+)
+const ActivationPage = lazy(() =>
+  import('./pages/account/ActivationPage.jsx').then((module) => ({
+    default: module.ActivationPage,
+  })),
+)
+const RegistrationPage = lazy(() =>
+  import('./pages/account/RegistrationPage.jsx').then((module) => ({
+    default: module.RegistrationPage,
+  })),
+)
+const RecoveryPage = lazy(() =>
+  import('./pages/account/RecoveryPage.jsx').then((module) => ({
+    default: module.RecoveryPage,
+  })),
+)
+const AccountPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./pages/account/AccountPreview.jsx').then((module) => ({
+        default: module.AccountPreview,
+      })),
+    )
+  : null
+
 function FoundationApp() {
   const [health, setHealth] = useState({ status: 'loading', message: 'Checking server...' })
 
@@ -63,6 +89,9 @@ function FoundationApp() {
             <Link className="foundation-preview-link" to="/app-preview/patient">
               Open application shell preview
             </Link>
+            <Link className="foundation-preview-link" to="/login">
+              Open account access
+            </Link>
           </>
         ) : null}
       </section>
@@ -75,6 +104,38 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<FoundationApp />} />
+        <Route
+          path="/login"
+          element={
+            <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
+              <LoginPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/activate"
+          element={
+            <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
+              <ActivationPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
+              <RegistrationPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/recover"
+          element={
+            <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
+              <RecoveryPage />
+            </Suspense>
+          }
+        />
         {import.meta.env.DEV ? (
           <Route
             path="/design-preview"
@@ -91,6 +152,16 @@ function App() {
             element={
               <Suspense fallback={<main className="preview-loading">Loading preview…</main>}>
                 <ApplicationPreview />
+              </Suspense>
+            }
+          />
+        ) : null}
+        {import.meta.env.DEV ? (
+          <Route
+            path="/account-preview/:view"
+            element={
+              <Suspense fallback={<main className="account-loading">Loading preview…</main>}>
+                <AccountPreview />
               </Suspense>
             }
           />

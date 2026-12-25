@@ -3,13 +3,14 @@ export function Button({
   size = 'medium',
   loading = false,
   className = '',
+  type = 'button',
   children,
   ...props
 }) {
   return (
     <button
       {...props}
-      type="button"
+      type={type}
       className={`button button--${variant} button--${size} ${className}`}
       aria-busy={loading || undefined}
       disabled={loading || props.disabled}

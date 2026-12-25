@@ -178,6 +178,25 @@ pink error tints.
 Buttons, form labels, navigation items and status labels use slightly reduced weight where these
 roles do not require heavy emphasis.
 
+### Phase 03.06 Organic Editorial Healthcare account access
+
+The account-access direction is a full-height organic split composition. The institutional region
+uses a forest-green field and an original four-layer SVG of coordinated Bézier curves. The editorial
+headline and text-based UDM identity remain isolated from the form region, and no official university
+seal or institutional branding is claimed.
+
+Login, activation, registration and recovery share `AccountAccessLayout`. A shared password field
+provides visibility controls, labels and validation descriptions. Forms use native controls,
+autocomplete attributes, keyboard submission, 44-48px targets and stable inline feedback.
+
+Desktop uses a 55/45 institutional and form proportion. Tablet narrows the proportions and preserves
+readable copy. Mobile converts the institutional region into a compact green header and places the
+form below it with natural page scrolling and safe-area padding.
+
+The account interfaces use light, dark and system theme tokens. Dark mode adjusts the institutional
+layers and form surfaces rather than simply inverting the light composition. Entrance and artwork
+motion is limited to short opacity and transform behavior and is disabled for reduced-motion users.
+
 This document establishes mandatory interface quality requirements. The institutional palette,
 typography family, and final visual identity remain unresolved and require user approval.
 
