@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased - Phase 03.06 Batch 03.1.1 Organic Boundary Correction
+
+- Replaced the rectangular branding fill with nested SVG silhouettes over the shared theme-aware page background.
+- Let the desktop and tablet wave extend past the branding column without clipping and added a horizontal mobile wave edge.
+- Removed the tablet column minimum that could cause horizontal overflow.
+
+## Unreleased - Phase 03.06 Batch 03.1 Account-Access Polish
+
+- Refined the organic institutional boundary with coordinated alternating Bézier curves.
+- Reduced and optically repositioned the account editorial headline.
+- Moved account recovery beneath the password field and grouped activation/registration below sign-in.
+- Made the account theme selector compact and icon-led with accessible names and tooltips.
+- Preserved existing account functionality and development-only preview isolation.
+
 ## Unreleased - Phase 03.06 Unified Account-Access Interfaces
 
 - Added shared organic account-access layout and original layered SVG artwork.

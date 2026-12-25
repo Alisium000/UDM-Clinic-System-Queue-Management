@@ -197,6 +197,21 @@ The account interfaces use light, dark and system theme tokens. Dark mode adjust
 layers and form surfaces rather than simply inverting the light composition. Entrance and artwork
 motion is limited to short opacity and transform behavior and is disabled for reduced-motion users.
 
+### Phase 03.06 Batch 03.1.1 organic account-access boundary correction
+
+The page uses the shared semantic background behind transparent account regions. Four nested SVG
+silhouettes form the forest, deep forest, emerald and narrow sage layers; smooth alternating curves
+define the branding edge and extend beyond the desktop and tablet branding column without clipping.
+Mobile uses a matching horizontal wave as the compact branding header's lower silhouette.
+
+The editorial headline is reduced to a responsive 3rem–4.75rem range and moved upward within the
+institutional region. Account controls retain 48px field heights and 44px theme, password and
+account-link targets.
+
+Login places Forgot password? directly below the password field and separates it from the activation
+and registration actions below the primary sign-in button. The theme selector uses compact
+icon-only choices with accessible names and tooltips.
+
 This document establishes mandatory interface quality requirements. The institutional palette,
 typography family, and final visual identity remain unresolved and require user approval.
 

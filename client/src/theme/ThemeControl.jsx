@@ -23,8 +23,9 @@ export function ThemeControl({ className = '', compact = false }) {
               checked={preference === value}
               onChange={() => setThemePreference(value)}
               onClick={() => setThemePreference(value)}
+              title={`${label} theme`}
             />
-            <span>
+            <span title={`${label} theme`}>
               <Icon aria-hidden="true" size={16} />
               {label}
             </span>

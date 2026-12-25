@@ -1602,35 +1602,44 @@ input {
 .account-access {
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 55fr) minmax(420px, 45fr);
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   overflow: hidden;
-  background: var(--surface);
+  isolation: isolate;
+  background: var(--background);
 }
 
 .account-institutional {
   position: relative;
+  z-index: 1;
   min-height: 100svh;
-  isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  overflow: hidden;
+  overflow: visible;
   color: #f1f6f2;
-  background: #123d2c;
-}
-
-:root[data-theme='dark'] .account-institutional {
-  background: #0b291e;
+  background: transparent;
 }
 
 .account-artwork {
   position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: calc(100% + 40px);
+  max-width: none;
   height: 100%;
   opacity: 0.98;
   transform: translateZ(0);
   animation: account-artwork-enter var(--duration-base) var(--ease-standard) both;
+}
+
+.account-artwork__mobile {
+  display: none;
+}
+
+.account-institutional__header,
+.account-institutional__copy,
+.account-institutional__footer {
+  position: relative;
+  z-index: 2;
 }
 
 .account-artwork__deep {
@@ -1715,10 +1724,10 @@ input {
 }
 
 .account-institutional__copy {
-  align-self: end;
+  align-self: center;
   max-width: 620px;
-  margin: 0;
-  padding: 48px 44px 64px;
+  margin: -44px 0 0;
+  padding: 24px 44px 52px;
 }
 
 .account-institutional__label {
@@ -1731,12 +1740,12 @@ input {
 }
 
 .account-institutional__copy h1 {
-  max-width: 8.5ch;
+  max-width: 11ch;
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(3.25rem, 5.4vw, 5.75rem);
+  font-size: clamp(3rem, 4.4vw, 4.75rem);
   line-height: 0.98;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.045em;
   text-wrap: balance;
   animation: account-content-enter var(--duration-base) var(--ease-standard) 40ms both;
 }
@@ -1774,18 +1783,20 @@ input {
 
 .account-panel {
   position: relative;
+  z-index: 2;
   min-width: 0;
   min-height: 100svh;
   display: grid;
   place-items: center;
   overflow-y: auto;
   color: var(--foreground);
-  background: var(--background);
-  padding: 32px max(32px, env(safe-area-inset-right)) 32px max(32px, env(safe-area-inset-left));
+  background: transparent;
+  padding: 32px max(32px, env(safe-area-inset-right)) 32px max(64px, env(safe-area-inset-left));
 }
 
 .account-panel__theme {
   position: absolute;
+  z-index: 3;
   top: 28px;
   right: max(28px, env(safe-area-inset-right));
 }
@@ -1948,9 +1959,27 @@ input {
   margin-top: 2px;
 }
 
+.account-forgot {
+  min-height: 44px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  margin: -10px 0 -4px;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.account-forgot:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .account-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 20px;
   text-align: center;
@@ -2007,7 +2036,11 @@ input {
 
 @media (max-width: 959px) {
   .account-access {
-    grid-template-columns: minmax(0, 52fr) minmax(390px, 48fr);
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  }
+
+  .account-artwork {
+    width: calc(100% + 24px);
   }
 
   .account-institutional__header {
@@ -2019,7 +2052,7 @@ input {
   }
 
   .account-institutional__copy h1 {
-    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    font-size: clamp(2.75rem, 5.2vw, 4rem);
   }
 
   .account-institutional__footer {
@@ -2040,8 +2073,17 @@ input {
   }
 
   .account-artwork {
+    right: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .account-artwork__desktop {
+    display: none;
+  }
+
+  .account-artwork__mobile {
+    display: inline;
   }
 
   .account-institutional__header {

@@ -80,12 +80,14 @@ export function LoginPage({ preview = false, previewState }) {
           onChange={(event) => setPassword(event.target.value)}
           error={errors.password}
         />
+        <Link className="account-forgot" to="/recover">
+          Forgot password?
+        </Link>
         <Button className="account-submit" type="submit" loading={loading} disabled={loading}>
           Sign in
         </Button>
       </form>
       <nav className="account-links" aria-label="Account access">
-        <Link to="/recover">Forgot password?</Link>
         <Link to="/activate">Activate account</Link>
         <Link to="/register">Request registration</Link>
       </nav>

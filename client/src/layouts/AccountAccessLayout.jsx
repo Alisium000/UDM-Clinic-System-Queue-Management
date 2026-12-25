@@ -44,7 +44,7 @@ export function AccountAccessLayout({
 
       <section className="account-panel" aria-label={title}>
         <div className="account-panel__theme">
-          <ThemeControl />
+          <ThemeControl compact />
         </div>
         <div className="account-panel__inner">
           {backTo ? (
