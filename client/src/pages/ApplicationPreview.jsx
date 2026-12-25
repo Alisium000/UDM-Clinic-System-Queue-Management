@@ -168,40 +168,54 @@ export function ApplicationPreview() {
     const path = location.pathname
     let title = 'Overview'
     let description = ''
+    let actions
     let content = <PatientOverview name="Alex" />
 
     if (path.endsWith('/appointments/book')) {
-      title = 'Appointments'
+      title = 'Book an appointment'
+      description = 'Fictional availability only. No booking will be submitted.'
       content = <AppointmentBooking />
     } else if (path.includes('/appointments/') && path.endsWith('/reschedule')) {
-      title = 'Appointments'
+      title = 'Reschedule appointment'
+      description = 'Choose a fictional replacement arrival window.'
       content = <ReschedulePage />
     } else if (path.includes('/appointments/') && path.endsWith('/check-in')) {
-      title = 'Appointments'
+      title = 'QR check-in'
+      description = 'Preview-only placeholder. No real check-in token is generated.'
       content = <CheckInPage />
     } else if (path.includes('/appointments/') && path !== '/app-preview/patient/appointments') {
-      title = 'Appointments'
+      title = 'General consultation'
+      description = 'Appointment details and preview actions.'
       content = <AppointmentDetails />
     } else if (path.endsWith('/appointments')) {
       title = 'Appointments'
+      description = 'Review upcoming and previous appointment previews.'
+      actions = <Link className="button" to="/app-preview/patient/appointments/book">Book an appointment</Link>
       content = <PatientAppointments />
     } else if (path.endsWith('/queue/join')) {
-      title = 'My queue'
+      title = 'Join the queue'
+      description = 'Virtual joining does not replace physical arrival verification.'
       content = <QueueJoin />
     } else if (path.endsWith('/queue')) {
       title = 'My queue'
+      description = 'Preview queue state and check-in guidance.'
+      actions = <Link className="button" to="/app-preview/patient/queue/join">Join a virtual walk-in</Link>
       content = <PatientQueue />
     } else if (path.includes('/history/')) {
-      title = 'Visit history'
+      title = 'Visit details'
+      description = 'Administrative visit-record preview.'
       content = <VisitDetails />
     } else if (path.endsWith('/history')) {
       title = 'Visit history'
+      description = 'Review fictional completed or cancelled visits.'
       content = <PatientHistory />
     } else if (path.endsWith('/notifications')) {
       title = 'Notifications'
+      description = 'Fictional appointment, queue and clinic updates.'
       content = <PatientNotifications />
     } else if (path.endsWith('/settings')) {
       title = 'Account and settings'
+      description = 'Preview account information and preferences.'
       content = <PatientSettings />
     } else if (path !== '/app-preview/patient') {
       title = 'Page not found'
@@ -226,6 +240,7 @@ export function ApplicationPreview() {
         ]}
         title={title === 'Overview' ? undefined : title}
         description={description || undefined}
+        actions={actions}
       >
         {content}
       </AppShell>

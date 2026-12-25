@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Bell, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, UserRound, X } from 'lucide-react'
 import { ThemeControl } from '../theme/ThemeControl.jsx'
+import { useNotifications } from '../features/patient/notificationStore.js'
 
 const SIDEBAR_STORAGE_KEY = 'udm-clinic-sidebar-collapsed'
 
@@ -14,6 +15,16 @@ function readCollapsed() {
 }
 
 function NavigationList({ groups, collapsed = false, onNavigate }) {
+  const { pathname } = useLocation()
+  const notifications = useNotifications()
+  const unreadCount = notifications.filter((item) => item.unread).length
+  const isItemActive = (to) => {
+    if (to === '/app-preview/patient') return pathname === to
+    if (to.includes('/appointments')) return pathname === to || pathname.startsWith('/app-preview/patient/appointments/')
+    if (to.includes('/queue')) return pathname === to || pathname.startsWith('/app-preview/patient/queue/')
+    if (to.includes('/history')) return pathname === to || pathname.startsWith('/app-preview/patient/history/')
+    return pathname === to
+  }
   return (
     <nav className="app-navigation" aria-label="Primary navigation">
       {groups.map((group) => (
@@ -21,16 +32,22 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
           {!collapsed ? <p className="app-navigation__label">{group.label}</p> : null}
           {group.items.map(({ label, icon: Icon, to }) => (
             <NavLink
-              className={({ isActive }) =>
-                `app-navigation__item${isActive ? ' app-navigation__item--active' : ''}`
+              className={() =>
+                `app-navigation__item${isItemActive(to) ? ' app-navigation__item--active' : ''}`
               }
               to={to}
               key={to}
               title={collapsed ? label : undefined}
+              aria-current={isItemActive(to) ? 'page' : undefined}
               onClick={onNavigate}
             >
               <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
               {!collapsed ? <span>{label}</span> : null}
+              {label === 'Notifications' && unreadCount > 0 ? (
+                <span className="navigation-notification-badge" aria-label={`${unreadCount} unread notifications`}>
+                  {unreadCount}
+                </span>
+              ) : null}
             </NavLink>
           ))}
         </div>
@@ -40,11 +57,17 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
 }
 
 function AccountMenu({ accountName = 'Sample User', accountRole = 'Development preview' }) {
+  const initials = accountName
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
   return (
     <details className="account-menu">
       <summary aria-label="Open account menu">
         <span className="account-avatar" aria-hidden="true">
-          <UserRound size={18} />
+          {initials}
         </span>
         <span className="account-menu__copy">
           <strong>{accountName}</strong>
@@ -78,6 +101,8 @@ export function AppShell({
   const [drawerOpen, setDrawerOpen] = useState(false)
   const drawerRef = useRef(null)
   const drawerTriggerRef = useRef(null)
+  const notifications = useNotifications()
+  const unreadCount = notifications.filter((item) => item.unread).length
 
   useEffect(() => {
     try {
@@ -171,6 +196,10 @@ export function AppShell({
           >
             {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
+          <Link className="app-mobile-brand" to="/app-preview/patient" aria-label="UDM Clinic patient portal">
+            <span aria-hidden="true">UDM</span>
+            <span><strong>UDM Clinic</strong><small>Patient portal</small></span>
+          </Link>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             {breadcrumbs.map((item, index) => (
               <span key={`${item.label}-${index}`}>
@@ -184,25 +213,23 @@ export function AppShell({
             ))}
           </nav>
           <div className="app-header__actions">
-            <button
+            <Link
               className="icon-button app-header-notifications"
-              type="button"
               aria-label="Notifications"
               title="Notifications"
+              to="/app-preview/patient/notifications"
             >
               <Bell size={19} />
-            </button>
-            <button
+              {unreadCount > 0 ? <span className="header-notification-badge">{unreadCount}</span> : null}
+            </Link>
+            <Link
               className="icon-button app-header-account"
-              type="button"
               aria-label="Open account settings"
               title="Account"
-              onClick={() => {
-                window.location.href = '/app-preview/patient/settings'
-              }}
+              to="/app-preview/patient/settings"
             >
               <UserRound size={18} />
-            </button>
+            </Link>
             <ThemeControl compact />
           </div>
         </header>

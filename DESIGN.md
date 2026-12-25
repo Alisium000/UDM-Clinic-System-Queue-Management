@@ -1,5 +1,23 @@
 # Front-End Design Principles
 
+## Phase 03.07.1 Patient Portal Refinement
+
+Patient pages now use the shared application-shell page header as the authoritative primary-heading
+owner. Overview retains its custom greeting composition. Nested appointment, queue and visit routes
+are matched centrally for navigation, breadcrumbs and active navigation semantics.
+
+Notification preview state is shared across the sidebar badge, header indicator and notification page.
+Queue presentation is state-driven rather than a simultaneous state gallery. Development-only scenario
+controls switch one active fictional queue state at a time.
+
+The profile uses a fictional initials avatar and a cohesive information summary. Appearance choices use
+the existing theme provider and remain synchronized with the compact header theme control. Notification
+preferences use theme-aware switches with native checkbox semantics.
+
+Mobile uses the shared drawer, compact branded header, notification and account controls. Page-level
+overflow is controlled through responsive grid and card layouts. Visual verification was performed at
+representative desktop and mobile widths and in light and dark themes.
+
 ## Phase 03.07 Patient Portal
 
 The patient portal is a development-only frontend preview under `/app-preview/patient`. It preserves

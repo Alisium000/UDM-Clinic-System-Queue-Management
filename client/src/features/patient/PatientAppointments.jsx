@@ -13,18 +13,15 @@ const services = [
 
 export function PatientAppointments() {
   const [tab, setTab] = useState('upcoming')
-  const visible = tab === 'past' ? appointments.filter((item) => item.status === 'Completed') : appointments.filter((item) => item.status !== 'Completed')
+  const visible =
+    tab === 'past'
+      ? appointments.filter((item) => item.status === 'Completed')
+      : tab === 'pending'
+        ? appointments.filter((item) => item.status === 'Pending')
+        : appointments.filter((item) => item.status === 'Confirmed')
 
   return (
     <div className="patient-page">
-      <header className="patient-page__header">
-        <div>
-          <p className="patient-page__eyebrow">Care schedule</p>
-          <h1>Appointments</h1>
-          <p>Review upcoming and previous appointment previews.</p>
-        </div>
-        <Link className="button" to="/app-preview/patient/appointments/book">Book an appointment</Link>
-      </header>
       <div className="patient-tabs" role="tablist" aria-label="Appointment filters">
         {['upcoming', 'pending', 'past'].map((value) => (
           <button key={value} type="button" role="tab" aria-selected={tab === value} onClick={() => setTab(value)} className={tab === value ? 'is-active' : ''}>
@@ -72,9 +69,6 @@ export function AppointmentBooking() {
   return (
     <div className="patient-page patient-booking">
       <Link className="patient-back-link" to="/app-preview/patient/appointments"><ChevronLeft size={18} /> Appointments</Link>
-      <header className="patient-page__header">
-        <div><p className="patient-page__eyebrow">Preview flow</p><h1>Book an appointment</h1><p>Fictional availability only. No booking will be submitted.</p></div>
-      </header>
       <ol className="booking-progress" aria-label="Booking progress">
         {['Service', 'Date & window', 'Review', 'Preview'].map((label, index) => (
           <li key={label} className={step === index + 1 ? 'is-current' : step > index + 1 ? 'is-complete' : ''}><span>{index + 1}</span>{label}</li>
@@ -142,7 +136,7 @@ export function AppointmentDetails() {
   return (
     <div className="patient-page">
       <Link className="patient-back-link" to="/app-preview/patient/appointments"><ChevronLeft size={18} /> Appointments</Link>
-      <header className="patient-page__header"><div><p className="patient-page__eyebrow">Appointment details</p><h1>{appointment.service}</h1><p>Reference {reference}</p></div></header>
+      <p className="patient-detail-subtitle">Reference {reference}</p>
       <div className="appointment-detail-grid">
         <section className="detail-card"><h2>Visit information</h2><dl><div><dt>Date</dt><dd>Monday, January 28</dd></div><div><dt>Arrival window</dt><dd>{appointment.time}</dd></div><div><dt>Status</dt><dd><span className="patient-status patient-status--confirmed"><CheckCircle2 size={15} /> Confirmed</span></dd></div></dl></section>
         <section className="detail-card"><h2>Check-in preview</h2><p>Non-scannable QR placeholder.</p><div className="qr-placeholder" aria-label="Non-scannable preview QR placeholder"><span /><span /><span /><span /></div><p>Manual reference: {reference}</p><Link className="button button--secondary" to={`/app-preview/patient/appointments/${reference}/check-in`}>Open check-in preview</Link></section>
@@ -163,7 +157,7 @@ export function ReschedulePage() {
   const { reference = appointment.reference } = useParams()
   return (
     <div className="patient-page"><Link className="patient-back-link" to={`/app-preview/patient/appointments/${reference}`}><ChevronLeft size={18} /> Appointment details</Link>
-      <header className="patient-page__header"><div><p className="patient-page__eyebrow">Reschedule preview</p><h1>Choose a replacement window</h1><p>Reference {reference}</p></div></header>
+      <p className="patient-detail-subtitle">Reference {reference}</p>
       <section className="booking-section"><h2>Fictional replacement windows</h2><div className="window-selector window-selector--grid">{['January 29 - 10:30 AM', 'January 30 - 1:30 PM', 'February 1 - unavailable'].map((item) => <label key={item} className={item.includes('unavailable') ? 'is-disabled' : ''}><input type="radio" name="replacement" disabled={item.includes('unavailable')} />{item}</label>)}</div></section>
     </div>
   )
@@ -174,7 +168,6 @@ export function CheckInPage() {
   const [state, setState] = useState('Available')
   return (
     <div className="patient-page"><Link className="patient-back-link" to={`/app-preview/patient/appointments/${reference}`}><ChevronLeft size={18} /> Appointment details</Link>
-      <header className="patient-page__header"><div><p className="patient-page__eyebrow">QR check-in preview</p><h1>Check in</h1><p>Reference {reference}</p></div></header>
       <section className="checkin-card"><div className="qr-placeholder qr-placeholder--large" aria-label="Non-scannable preview QR"><span /><span /><span /><span /></div><p><strong>Token status:</strong> {state}</p><label htmlFor="qr-state">Preview state</label><select id="qr-state" value={state} onChange={(event) => setState(event.target.value)}>{['Available', 'Not yet available', 'Expired', 'Already used', 'Invalid', 'Unavailable'].map((item) => <option key={item}>{item}</option>)}</select><p>Use the manual reference if QR check-in is unavailable. No personal information is encoded.</p></section>
     </div>
   )

@@ -6,15 +6,35 @@ import { Dialog } from '../../components/ui/Dialog.jsx'
 
 export function PatientQueue() {
   const [leaveOpen, setLeaveOpen] = useState(false)
+  const [scenario, setScenario] = useState('No active queue')
+  const active = scenario !== 'No active queue'
   return (
     <div className="patient-page">
-      <header className="patient-page__header"><div><p className="patient-page__eyebrow">Walk-in tracking</p><h1>My queue</h1><p>Preview queue state and check-in guidance.</p></div><Link className="button" to="/app-preview/patient/queue/join">Join a virtual walk-in</Link></header>
-      <section className="queue-ticket">
-        <div className="queue-ticket__icon"><TicketCheck size={30} /></div>
-        <div><p>Current queue entry</p><h2>No active queue</h2><span>You are not currently waiting.</span></div>
-      </section>
-      <section className="queue-guidance"><h2>Queue state preview</h2><div className="queue-state-grid">{['Awaiting check-in', 'Waiting', 'Called', 'In consultation', 'Paused or delayed', 'Completed', 'Cancelled or expired'].map((state) => <div className="queue-state" key={state}><strong>{state}</strong><span>Fictional status</span></div>)}</div></section>
-      <button className="patient-text-button" type="button" onClick={() => setLeaveOpen(true)}>Leave queue preview</button>
+      {import.meta.env.DEV ? (
+        <div className="queue-scenario-control">
+          <label htmlFor="queue-scenario">Fictional preview state</label>
+          <select id="queue-scenario" value={scenario} onChange={(event) => setScenario(event.target.value)}>
+            {['No active queue', 'Awaiting check-in', 'Waiting', 'Called', 'In consultation', 'Paused or delayed', 'Completed', 'Cancelled or expired'].map((state) => <option key={state}>{state}</option>)}
+          </select>
+        </div>
+      ) : null}
+      {active ? (
+        <section className="queue-ticket queue-ticket--active">
+          <div className="queue-ticket__icon"><TicketCheck size={30} /></div>
+          <div>
+            <p>Queue A-104 · General consultation</p>
+            <h2>{scenario}</h2>
+            <span>{scenario === 'Awaiting check-in' ? 'Complete physical check-in at the clinic.' : scenario === 'Called' ? 'Proceed to the designated clinic area.' : 'Estimated waiting range: 30–45 minutes. Not guaranteed.'}</span>
+          </div>
+        </section>
+      ) : (
+        <section className="queue-ticket">
+          <div className="queue-ticket__icon"><TicketCheck size={30} /></div>
+          <div><p>Current queue entry</p><h2>No active queue</h2><span>You are not currently waiting.</span></div>
+          <Link className="button" to="/app-preview/patient/queue/join">Join the queue</Link>
+        </section>
+      )}
+      {active && !['Completed', 'Cancelled or expired'].includes(scenario) ? <button className="patient-text-button" type="button" onClick={() => setLeaveOpen(true)}>Leave queue preview</button> : null}
       <Dialog open={leaveOpen} onClose={() => setLeaveOpen(false)} title="Leave queue preview"><p>This action is simulated and does not remove a real queue entry.</p><div className="dialog__actions"><Button variant="secondary" onClick={() => setLeaveOpen(false)}>Keep preview</Button><Button onClick={() => setLeaveOpen(false)}>Confirm preview</Button></div></Dialog>
     </div>
   )
@@ -38,7 +58,6 @@ export function QueueJoin() {
 
   return (
     <div className="patient-page"><Link className="patient-back-link" to="/app-preview/patient/queue"><ChevronLeft size={18} /> My queue</Link>
-      <header className="patient-page__header"><div><p className="patient-page__eyebrow">Same-day walk-in preview</p><h1>Join the queue</h1><p>Virtual joining does not replace physical arrival verification.</p></div></header>
       {error ? <div className="patient-inline-error" role="alert">{error}</div> : null}
       {!confirmed ? <>
         <section className="booking-section"><h2>Walk-in availability</h2><label className="availability-select" htmlFor="walkin-availability">Preview availability</label><select id="walkin-availability" value={availability} onChange={(event) => setAvailability(event.target.value)}>{['Available', 'Unavailable', 'Appointment-only', 'Clinic closed', 'Capacity reached', 'Already holding an active queue', 'Temporary interruption'].map((item) => <option key={item}>{item}</option>)}</select></section>

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Phase 03.07.1 Patient Portal Visual Refinement
+
+- Added centralized patient page headings and corrected nested-route navigation matching.
+- Refined overview greeting, clinic availability, action cards, visit and queue summaries.
+- Added state-driven My Queue previews and development-only scenario controls.
+- Synchronized preview notification counts across the sidebar, header and notification page.
+- Added cohesive profile presentation, themed appearance selectors and accessible notification switches.
+- Improved mobile branding, account and notification controls, and removal of duplicate page headings.
+- Verified representative desktop, mobile and dark-theme renders; no page-level overflow at tested widths.
+
 ## Unreleased - Phase 03.07 Complete Patient Portal Frontend
 
 - Implemented the patient overview with a faithful forest-green, sage and organic editorial composition.
