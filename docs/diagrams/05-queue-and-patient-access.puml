@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+title Diagram 05 - Queue and Patient Access Use Cases
+
+actor "ACT-001\nPatient" as Patient
+actor "ACT-002\nClinic Personnel" as Personnel
+actor "ACT-005\nPublic Queue Viewer" as PublicViewer
+
+rectangle "UDM Clinic Appointment and Queue Management System" {
+  usecase "UC-011\nBook\nAppointment" as UC011
+  usecase "UC-017\nRegister Physical\nWalk-in" as UC017
+  usecase "UC-018\nRegister Virtual\nWalk-in" as UC018
+  usecase "UC-031\nCheck In by\nQR Pass" as UC031
+  usecase "UC-032\nCheck In by\nManual Reference" as UC032
+  usecase "UC-019\nView Queue\nStatus" as UC019
+  usecase "UC-020\nView Waiting-Time\nEstimate" as UC020
+  usecase "UC-021\nCall and Advance\nQueue" as UC021
+  usecase "UC-022\nRecall, Skip, or\nComplete Entry" as UC022
+  usecase "UC-023\nPause or Resume\nQueue" as UC023
+  usecase "UC-024\nAdjust Queue\nPriority" as UC024
+  usecase "UC-027\nRegister Urgent\nCase" as UC027
+  usecase "UC-028\nInterrupt Routine\nQueue" as UC028
+  usecase "UC-025\nView Public Queue\nStatus" as UC025
+}
+
+Patient --> UC011
+Patient --> UC018
+Patient --> UC019
+Patient --> UC020
+
+Personnel --> UC011
+Personnel --> UC017
+Personnel --> UC031
+Personnel --> UC032
+Personnel --> UC019
+Personnel --> UC020
+Personnel --> UC021
+Personnel --> UC022
+Personnel --> UC023
+Personnel --> UC024
+Personnel --> UC027
+Personnel --> UC028
+
+PublicViewer --> UC025
+@enduml

@@ -23,7 +23,7 @@ university employees.
 | Clinic personnel     | Authorized users operating appointments, check-in, and queue workflows                |
 | Clinic administrator | Users managing patient accounts, personnel, services, schedules, and clinic reporting |
 | Super administrator  | Users managing administrator privileges and system-wide configuration                 |
-| Public queue display | Privacy-safe browser display for an approved clinic monitor                           |
+| Public queue viewer | Supporting human viewer of a privacy-safe browser display inside the application        |
 
 Patient categories (student, faculty, and university employee) are distinct from system roles.
 

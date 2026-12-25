@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — Phase 02.02 Actors and Use Case Documentation
+
+- Added the four approved primary human actors and a supporting Public Queue Viewer actor.
+- Corrected the public queue display to remain an internal application interface.
+- Added a 46-use-case catalog grouped by the approved functional domains.
+- Added actor-to-use-case access boundaries and requirements traceability.
+- Added five editable PlantUML use case diagram sources.
+- Preserved unresolved lifecycle, permission, queue, estimation, and institutional decisions.
+- Phase 02.02 documentation is available for review and remains pending approval.
+- The next proposed task is Phase 02.03 — Business Rules and Workflows.
+
 ## Unreleased — Phase 02.01 Formal Requirements Documentation
 
 - Consolidated approved Phase 01 requirements into traceable system, functional, and non-functional

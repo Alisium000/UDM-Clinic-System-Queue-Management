@@ -11,7 +11,7 @@ and database preparation.
 - Phase 00: Project foundation and engineering standards — completed.
 - Phase 01: Requirements planning — approved and frozen.
 - Phase 02.01: Formal requirements documentation — work completed for user review.
-- Phase 02.02: Actors and Use Case Diagram — proposed next phase, not yet begun.
+- Phase 02.02: Actors and Use Case Diagram — work completed for user review; not yet approved.
 
 Formal requirements are maintained in `docs/requirements/`. That documentation is the traceable
 consolidation of Phase 01 decisions and distinguishes approved requirements from pending design

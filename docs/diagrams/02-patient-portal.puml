@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+title Diagram 02 - Patient Portal Use Cases
+
+actor "ACT-001\nPatient" as Patient
+
+rectangle "UDM Clinic Appointment and Queue Management System" {
+  usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
+  usecase "UC-002\nRegister and Verify\nUniversity Identity" as UC002
+  usecase "UC-006\nView Services\nand Schedules" as UC006
+  usecase "UC-010\nView Appointment\nAvailability" as UC010
+  usecase "UC-011\nBook\nAppointment" as UC011
+  usecase "UC-013\nCancel or Reschedule\nAppointment" as UC013
+  usecase "UC-016\nView Appointment\nHistory" as UC016
+  usecase "UC-018\nRegister Virtual\nWalk-in" as UC018
+  usecase "UC-019\nView Queue\nStatus" as UC019
+  usecase "UC-020\nView Waiting-Time\nEstimate" as UC020
+  usecase "UC-026\nHandle Expired or\nAbandoned Walk-in" as UC026
+  usecase "UC-030\nAccess QR\nCheck-in Pass" as UC030
+  usecase "UC-033\nView Notification\nCenter" as UC033
+  usecase "UC-034\nManage Notification\nPreferences" as UC034
+  usecase "UC-035\nReceive Approved\nNotifications" as UC035
+  usecase "UC-037\nView Personal Visit\nHistory" as UC037
+}
+
+Patient --> UC001
+Patient --> UC002
+Patient --> UC006
+Patient --> UC010
+Patient --> UC011
+Patient --> UC013
+Patient --> UC016
+Patient --> UC018
+Patient --> UC019
+Patient --> UC020
+Patient --> UC026
+Patient --> UC030
+Patient --> UC033
+Patient --> UC034
+Patient --> UC035
+Patient --> UC037
+@enduml

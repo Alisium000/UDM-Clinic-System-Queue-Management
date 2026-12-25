@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+title Diagram 03 - Clinic Personnel Use Cases
+
+actor "ACT-002\nClinic Personnel" as Personnel
+
+rectangle "UDM Clinic Appointment and Queue Management System" {
+  usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
+  usecase "UC-012\nReview\nAppointment" as UC012
+  usecase "UC-013\nCancel or Reschedule\nAppointment" as UC013
+  usecase "UC-014\nCheck In\nAppointment" as UC014
+  usecase "UC-015\nComplete or Record\nNo-Show" as UC015
+  usecase "UC-016\nView Appointment\nHistory" as UC016
+  usecase "UC-017\nRegister Physical\nWalk-in" as UC017
+  usecase "UC-019\nView Queue\nStatus" as UC019
+  usecase "UC-020\nView Waiting-Time\nEstimate" as UC020
+  usecase "UC-021\nCall and Advance\nQueue" as UC021
+  usecase "UC-022\nRecall, Skip, or\nComplete Entry" as UC022
+  usecase "UC-023\nPause or Resume\nQueue" as UC023
+  usecase "UC-024\nAdjust Queue\nPriority" as UC024
+  usecase "UC-027\nRegister Urgent\nCase" as UC027
+  usecase "UC-028\nInterrupt Routine\nQueue" as UC028
+  usecase "UC-031\nCheck In by\nQR Pass" as UC031
+  usecase "UC-032\nCheck In by\nManual Reference" as UC032
+  usecase "UC-036\nCreate or Complete\nVisit Record" as UC036
+  usecase "UC-037\nView Authorized\nVisit History" as UC037
+  usecase "UC-033\nView Notification\nCenter" as UC033
+}
+
+Personnel --> UC001
+Personnel --> UC012
+Personnel --> UC013
+Personnel --> UC014
+Personnel --> UC015
+Personnel --> UC016
+Personnel --> UC017
+Personnel --> UC019
+Personnel --> UC020
+Personnel --> UC021
+Personnel --> UC022
+Personnel --> UC023
+Personnel --> UC024
+Personnel --> UC027
+Personnel --> UC028
+Personnel --> UC031
+Personnel --> UC032
+Personnel --> UC036
+Personnel --> UC037
+Personnel --> UC033
+@enduml

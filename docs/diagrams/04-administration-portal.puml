@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+title Diagram 04 - Administration Portal Use Cases
+
+actor "ACT-003\nClinic Administrator" as ClinicAdmin
+actor "ACT-004\nSuper Administrator" as SuperAdmin
+
+rectangle "UDM Clinic Appointment and Queue Management System" {
+  usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
+  usecase "UC-003\nReview Registration\nRequest" as UC003
+  usecase "UC-004\nManage Account\nStatus" as UC004
+  usecase "UC-005\nManage Patient\nAccounts" as UC005
+  usecase "UC-038\nManage University\nDirectory Records" as UC038
+  usecase "UC-039\nManage Clinic\nPersonnel Accounts" as UC039
+  usecase "UC-040\nManage Personnel\nPermission Templates" as UC040
+  usecase "UC-041\nAssign Service-Specific\nPermissions" as UC041
+  usecase "UC-043\nManage Clinic-Level\nSettings" as UC043
+  usecase "UC-046\nView Congestion\nAnalytics" as UC046
+  usecase "UC-045\nReview Authorized\nAudit Records" as UC045
+  usecase "UC-042\nManage Administrator\nAccounts and Privileges" as UC042
+  usecase "UC-044\nManage System-Wide\nSettings" as UC044
+}
+
+ClinicAdmin --> UC001
+SuperAdmin --> UC001
+ClinicAdmin --> UC003
+ClinicAdmin --> UC004
+ClinicAdmin --> UC005
+ClinicAdmin --> UC038
+ClinicAdmin --> UC039
+ClinicAdmin --> UC040
+ClinicAdmin --> UC041
+ClinicAdmin --> UC043
+ClinicAdmin --> UC046
+ClinicAdmin --> UC045
+
+SuperAdmin --> UC042
+SuperAdmin --> UC044
+SuperAdmin --> UC045
+@enduml

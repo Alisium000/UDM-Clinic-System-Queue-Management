@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+title Diagram 01 - Overall System Use Case Diagram
+
+actor "ACT-001\nPatient" as Patient
+actor "ACT-002\nClinic Personnel" as Personnel
+actor "ACT-003\nClinic Administrator" as ClinicAdmin
+actor "ACT-004\nSuper Administrator" as SuperAdmin
+actor "ACT-005\nPublic Queue Viewer" as PublicViewer
+
+rectangle "UDM Clinic Appointment and Queue Management System" {
+  usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
+  usecase "UC-002\nRegister and Verify\nUniversity Identity" as UC002
+  usecase "UC-006\nView Services\nand Schedules" as UC006
+  usecase "UC-011\nBook\nAppointment" as UC011
+  usecase "UC-018\nRegister Virtual\nWalk-in" as UC018
+  usecase "UC-019\nView Queue\nStatus" as UC019
+  usecase "UC-025\nView Public Queue\nStatus" as UC025
+  usecase "UC-021\nCall and Advance\nQueue" as UC021
+  usecase "UC-027\nRegister Urgent\nCase" as UC027
+  usecase "UC-031\nCheck In by\nQR Pass" as UC031
+  usecase "UC-033\nView Notification\nCenter" as UC033
+  usecase "UC-036\nManage Administrative\nVisit Records" as UC036
+  usecase "UC-043\nManage Clinic-Level\nSettings" as UC043
+  usecase "UC-045\nReview Authorized\nAudit Records" as UC045
+  usecase "UC-046\nView Congestion\nAnalytics" as UC046
+  usecase "UC-042\nManage Administrator\nAccounts and Privileges" as UC042
+  usecase "UC-044\nManage System-Wide\nSettings" as UC044
+}
+
+Patient --> UC001
+Personnel --> UC001
+ClinicAdmin --> UC001
+SuperAdmin --> UC001
+
+Patient --> UC002
+Patient --> UC006
+Patient --> UC011
+Patient --> UC018
+Patient --> UC019
+Patient --> UC033
+
+Personnel --> UC019
+Personnel --> UC021
+Personnel --> UC027
+Personnel --> UC031
+Personnel --> UC033
+Personnel --> UC036
+
+ClinicAdmin --> UC043
+ClinicAdmin --> UC045
+ClinicAdmin --> UC046
+
+SuperAdmin --> UC042
+SuperAdmin --> UC044
+SuperAdmin --> UC045
+
+PublicViewer --> UC025
+@enduml

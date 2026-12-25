@@ -62,5 +62,16 @@ in `docs/requirements/`:
 These documents describe approved academic project scope. They do not establish institutional
 approval, verified clinic procedures, database schemas, or implemented features.
 
-The next proposed task is Phase 02.02 — Actors and Use Case Diagram. It is not approved or
-implemented as part of Phase 02.01.
+Phase 02.02 actor and use case documentation is available for review:
+
+- `docs/actors.md`
+- `docs/use-case.md`
+- `docs/use-case-catalog.md`
+- `docs/diagrams/01-system-overview.puml`
+- `docs/diagrams/02-patient-portal.puml`
+- `docs/diagrams/03-clinic-personnel.puml`
+- `docs/diagrams/04-administration-portal.puml`
+- `docs/diagrams/05-queue-and-patient-access.puml`
+
+These artifacts remain pending user review and do not mark Phase 02.02 as approved.
+The next proposed task after approval is Phase 02.03 — Business Rules and Workflows.
