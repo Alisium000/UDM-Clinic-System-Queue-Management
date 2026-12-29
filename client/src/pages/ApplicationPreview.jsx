@@ -189,7 +189,7 @@ export function ApplicationPreview() {
   const account = activeAccount?.id === roleKey ? activeAccount : fallbackAccount
   const accountRole = activeAccount?.id === roleKey ? account.accountType : 'Preview fallback'
 
-  if (role === 'personnel') {
+  if (role === 'personnel' || role === 'admin') {
     const path = location.pathname
     let title = 'Overview'
     let description = 'Fictional clinic operations preview.'
