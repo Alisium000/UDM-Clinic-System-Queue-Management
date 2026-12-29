@@ -1637,6 +1637,11 @@ input {
   flex: 1;
 }
 
+.mobile-drawer__account {
+  border-top: 1px solid oklch(1 0 0 / 0.12);
+  padding: 10px 12px;
+}
+
 .mobile-drawer .icon-button {
   color: #e4eee6;
   border-color: oklch(1 0 0 / 0.18);
@@ -3367,19 +3372,35 @@ input {
   .queue-lanes-toolbar {
     min-height: 112px;
     display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
     gap: 8px;
   }
 
   .queue-tabs {
     width: 100%;
+    min-width: 0;
   }
 
   .queue-tabs button {
     flex: 1;
+    min-width: 0;
   }
 
   .queue-search {
     width: 100%;
+  }
+
+  .personnel-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .personnel-tabs button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
   }
 
   .queue-lane-card {
@@ -3388,6 +3409,22 @@ input {
 
   .queue-row {
     grid-template-columns: 68px 68px 74px 28px;
+  }
+
+  .queue-all-row {
+    grid-template-columns: 82px minmax(0, 1fr) 78px;
+  }
+
+  .queue-all-row small {
+    display: none;
+  }
+
+  .queue-expanded-row {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .queue-expanded-row small {
+    display: none;
   }
 }
 
@@ -4343,6 +4380,142 @@ input {
   margin-bottom: 12px;
 }
 
+.personnel-record-toolbar,
+.personnel-service-tabs,
+.personnel-date-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.personnel-record-toolbar {
+  margin-bottom: 12px;
+}
+
+.personnel-record-filter,
+.personnel-date-filter {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  background: var(--surface);
+}
+
+.personnel-record-filter input,
+.personnel-record-filter select,
+.personnel-date-filter input {
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.personnel-record-filter select {
+  min-width: 180px;
+}
+
+.personnel-service-tabs {
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.personnel-service-tabs button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+}
+
+.personnel-service-tabs button.is-active {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.personnel-filter-tabs {
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+
+.personnel-record-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px 110px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+}
+
+.personnel-record-category {
+  justify-self: end;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.personnel-qr-registration {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+}
+
+.personnel-qr-registration__main {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.personnel-qr-registration__code {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--primary);
+  background: var(--muted);
+}
+
+.personnel-qr-registration__code span,
+.personnel-copy-status {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.personnel-qr-registration__main > div > p:not(.personnel-panel__label):not(.personnel-copy-status) {
+  max-width: 64ch;
+  color: var(--muted-foreground);
+}
+
+.personnel-qr-registration__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.personnel-qr-registration__note {
+  align-self: start;
+  padding: 16px;
+}
+
+.personnel-qr-registration__note p {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
 .personnel-record-list {
   display: grid;
   gap: 8px;
@@ -4403,6 +4576,18 @@ input {
 
   .personnel-appointment-row .personnel-status {
     display: none;
+  }
+
+  .personnel-record-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .personnel-record-row {
+    grid-template-columns: minmax(0, 1fr) 150px 100px;
+  }
+
+  .personnel-qr-registration {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -4493,6 +4678,44 @@ input {
 
   .personnel-record-row {
     align-items: flex-start;
+  }
+
+  .personnel-record-toolbar,
+  .personnel-record-filter,
+  .personnel-date-filter {
+    width: 100%;
+  }
+
+  .personnel-record-filter select,
+  .personnel-date-filter input {
+    width: 100%;
+  }
+
+  .personnel-record-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .personnel-record-category,
+  .personnel-record-row .personnel-status {
+    justify-self: start;
+  }
+
+  .personnel-qr-registration__main {
+    grid-template-columns: 1fr;
+  }
+
+  .personnel-qr-registration__code {
+    min-height: 180px;
+  }
+
+  .personnel-qr-registration__actions,
+  .personnel-qr-registration__actions .button {
+    width: 100%;
+  }
+
+  .personnel-qr-registration__actions {
+    display: grid;
   }
 }
 
@@ -4625,7 +4848,7 @@ input {
 .now-serving-card {
   position: relative;
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--border);
   padding: 20px 18px;
   color: #f8fbf9;
   background:
@@ -4961,6 +5184,63 @@ input {
   cursor: pointer;
 }
 
+.queue-all-list {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.queue-all-row {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 90px 80px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  background: var(--surface);
+}
+
+.queue-all-row strong,
+.queue-all-row small {
+  font-variant-numeric: tabular-nums;
+}
+
+.queue-all-row b {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 5px 8px;
+  color: #5d4a20;
+  background: #f8f0d1;
+  font-size: 0.6875rem;
+}
+
+.queue-all-empty,
+.queue-preview-note {
+  color: var(--muted-foreground);
+}
+
+.queue-expanded-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.queue-expanded-row {
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 70px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.queue-expanded-row strong,
+.queue-expanded-row small {
+  font-variant-numeric: tabular-nums;
+}
+
 @keyframes account-artwork-enter {
   from {
     opacity: 0.45;
@@ -5179,6 +5459,1326 @@ input {
 
 .patient-update-list > li:last-child {
   border-bottom: 0;
+}
+
+/* Clinic administrator preview */
+.admin-page {
+  min-width: 0;
+}
+
+.admin-welcome {
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.admin-welcome__date {
+  margin: 0 0 5px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-welcome h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.admin-welcome > div > p:last-child {
+  margin: 7px 0 0;
+  color: var(--muted-foreground);
+}
+
+.admin-welcome__actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.admin-stats,
+.admin-appointment-summary,
+.admin-queue-summary,
+.admin-requirement-overview,
+.admin-report-stats {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.admin-stats article {
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--surface);
+}
+
+.admin-stats__icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--navigation-selected);
+}
+
+.admin-stats p,
+.admin-stats small {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.admin-stats strong {
+  display: block;
+  margin: 3px 0 2px;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-operations,
+.admin-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.admin-operations {
+  margin-bottom: 14px;
+  padding: 14px;
+}
+
+.admin-section-header,
+.admin-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-section-header {
+  margin-bottom: 10px;
+}
+
+.admin-section-header p,
+.admin-panel__header p {
+  margin: 0 0 3px;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.admin-section-header h2,
+.admin-panel__header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-section-header a,
+.admin-panel__header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.admin-operation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-operation {
+  min-height: 130px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.admin-operation header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-operation header > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 800;
+}
+
+.admin-operation dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 8px;
+}
+
+.admin-operation dl div {
+  display: grid;
+  gap: 3px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+
+.admin-operation dl div:last-child {
+  border-right: 0;
+}
+
+.admin-operation dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.admin-operation dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-operation > p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+.admin-status {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-status--success {
+  color: var(--success);
+  background: var(--alert-success-surface);
+}
+
+.admin-status--warning {
+  color: var(--warning);
+  background: var(--alert-warning-surface);
+}
+
+.admin-status--information {
+  color: var(--information);
+  background: var(--alert-information-surface);
+}
+
+.admin-status--critical {
+  color: var(--critical);
+  background: var(--alert-critical-surface);
+}
+
+.admin-status--muted {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.admin-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-panel {
+  padding: 14px;
+}
+
+.admin-panel__header {
+  margin-bottom: 10px;
+}
+
+.admin-requirement-summary,
+.admin-personnel-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.admin-requirement-summary div,
+.admin-personnel-list div {
+  min-height: 76px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  border-right: 1px solid var(--border);
+  padding: 8px;
+  text-align: center;
+}
+
+.admin-requirement-summary div:last-child,
+.admin-personnel-list div:last-child {
+  border-right: 0;
+}
+
+.admin-requirement-summary span,
+.admin-personnel-list span {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.admin-requirement-summary strong,
+.admin-personnel-list strong {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-personnel-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-personnel-list div:nth-child(2) {
+  border-right: 0;
+}
+
+.admin-personnel-list div:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-activity ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-activity li {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-activity li:last-child {
+  border-bottom: 0;
+}
+
+.admin-activity li > span {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-activity small,
+.admin-activity time {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.admin-quick-actions > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.admin-quick-actions a {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 750;
+}
+
+.admin-toolbar,
+.admin-filter-row,
+.admin-report-toolbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.admin-search {
+  min-width: 240px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  background: var(--surface);
+}
+
+.admin-search input {
+  min-width: 0;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.admin-toolbar > label,
+.admin-filter-row > label,
+.admin-report-toolbar > label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 8px;
+  background: var(--surface);
+}
+
+.admin-toolbar select,
+.admin-filter-row select,
+.admin-filter-row input,
+.admin-report-toolbar input {
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-right: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  background: var(--surface);
+}
+
+.admin-tabs button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 5px;
+  padding: 7px 10px;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-tabs button.is-active {
+  color: var(--primary);
+  background: var(--navigation-selected);
+  font-weight: 800;
+}
+
+.admin-directory-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+}
+
+.admin-personnel-directory {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.admin-personnel-directory .admin-panel__header {
+  padding: 14px 14px 4px;
+}
+
+.admin-template-panel {
+  align-self: start;
+  display: grid;
+  gap: 8px;
+}
+
+.admin-template {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--foreground);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-template.is-active {
+  border-color: var(--primary);
+  background: var(--navigation-selected);
+}
+
+.admin-template > span {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-template small {
+  color: var(--muted-foreground);
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.admin-empty {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-detail-list {
+  margin: 0 0 12px;
+}
+
+.admin-detail-list div {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-detail-list dt {
+  color: var(--muted-foreground);
+}
+
+.admin-detail-list dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+
+.admin-permissions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin-permissions label {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-size: 0.8125rem;
+}
+
+.admin-permissions input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.admin-preview-note,
+.admin-inline-error,
+.admin-inline-success {
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+}
+
+.admin-preview-note {
+  margin: 12px 0 0;
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.admin-inline-error {
+  margin: 10px 0 0;
+  color: var(--critical);
+  background: var(--alert-critical-surface);
+}
+
+.admin-inline-success {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 0;
+  color: var(--success);
+  background: var(--alert-success-surface);
+}
+
+.admin-appointment-summary,
+.admin-queue-summary,
+.admin-requirement-overview {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.admin-appointment-summary article,
+.admin-queue-summary article,
+.admin-requirement-overview article {
+  min-height: 76px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  background: var(--surface);
+}
+
+.admin-appointment-summary span,
+.admin-queue-summary span,
+.admin-requirement-overview span {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.admin-appointment-summary strong,
+.admin-queue-summary strong,
+.admin-requirement-overview strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-queue-summary {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.admin-history-toggle {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--foreground);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.admin-history-toggle.is-active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--navigation-selected);
+}
+
+.admin-queue-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-queue-list {
+  display: grid;
+  gap: 7px;
+}
+
+.admin-queue-list article {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr) 70px 84px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+}
+
+.admin-queue-list article > div {
+  display: grid;
+  gap: 3px;
+}
+
+.admin-queue-list article > div small,
+.admin-queue-list time {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.admin-number-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.admin-number-rule__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--navigation-selected);
+}
+
+.admin-number-rule p,
+.admin-number-rule h2,
+.admin-number-rule small {
+  margin: 0;
+}
+
+.admin-number-rule p {
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+.admin-number-rule h2 {
+  margin: 3px 0;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+}
+
+.admin-number-rule small {
+  color: var(--muted-foreground);
+}
+
+.admin-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-service-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--surface);
+}
+
+.admin-service-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-category {
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+
+.admin-category--medical {
+  color: var(--success);
+  background: var(--alert-success-surface);
+}
+
+.admin-category--dental {
+  color: var(--information);
+  background: var(--alert-information-surface);
+}
+
+.admin-service-card h2 {
+  min-height: 46px;
+  margin: 12px 0 8px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.admin-service-card dl {
+  margin: 0 0 12px;
+}
+
+.admin-service-card dl div {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.admin-service-card dt {
+  color: var(--muted-foreground);
+}
+
+.admin-service-card dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+
+.admin-service-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.admin-report-toolbar {
+  flex-wrap: wrap;
+}
+
+.admin-report-toolbar .admin-tabs {
+  margin-right: 0;
+}
+
+.admin-report-toolbar > .button {
+  margin-left: auto;
+}
+
+.admin-report-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-report-stats article {
+  min-height: 96px;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background: var(--surface);
+}
+
+.admin-report-stats span,
+.admin-report-stats small {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.admin-report-stats strong {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-chart-panel {
+  min-height: 260px;
+}
+
+.admin-line-chart {
+  height: 170px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px 0;
+}
+
+.admin-line-chart__day {
+  height: 150px;
+  display: grid;
+  grid-template-rows: 1fr 20px;
+  align-items: end;
+  justify-items: center;
+  gap: 4px;
+}
+
+.admin-line-chart__bars {
+  height: 125px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+}
+
+.admin-line-chart__bars span {
+  width: 18px;
+  min-height: 8px;
+  border-radius: 4px 4px 0 0;
+}
+
+.admin-line-chart__medical,
+.admin-donut-layout i.medical,
+.admin-chart-legend i.medical {
+  background: var(--chart-1);
+}
+
+.admin-line-chart__dental,
+.admin-donut-layout i.dental,
+.admin-chart-legend i.dental {
+  background: var(--chart-2);
+}
+
+.admin-chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.admin-chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.admin-chart-legend i,
+.admin-donut-layout i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 50%;
+}
+
+.admin-donut-layout {
+  min-height: 170px;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-donut {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--chart-1) 0 58%, var(--chart-2) 58% 100%);
+}
+
+.admin-donut::before {
+  content: '';
+  width: 96px;
+  height: 96px;
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.admin-donut span {
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: grid;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.admin-donut small {
+  color: var(--muted-foreground);
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+}
+
+.admin-donut-layout dl {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-donut-layout dl div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+.admin-donut-layout dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-donut-layout dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.admin-service-volume,
+.admin-requirement-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-service-volume > div {
+  display: grid;
+  grid-template-columns: 170px minmax(60px, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  font-size: 0.75rem;
+}
+
+.admin-service-volume > div > div {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.admin-service-volume i {
+  height: 100%;
+  display: block;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--chart-1);
+}
+
+.admin-service-volume strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-requirement-bars > div {
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: 150px 40px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.admin-requirement-bars i {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--chart-1);
+}
+
+.admin-requirement-bars__success {
+  background: var(--success) !important;
+}
+
+.admin-requirement-bars__information {
+  background: var(--information) !important;
+}
+
+.admin-requirement-bars__warning {
+  background: var(--warning) !important;
+}
+
+.admin-requirement-bars__critical {
+  background: var(--critical) !important;
+}
+
+.admin-export-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin-export-options button {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.admin-settings-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.admin-settings-nav {
+  height: fit-content;
+  display: grid;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  background: var(--surface);
+}
+
+.admin-settings-nav button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: var(--foreground);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-settings-nav button.is-active {
+  color: var(--primary);
+  background: var(--navigation-selected);
+  font-weight: 800;
+}
+
+.admin-settings-content {
+  min-height: 420px;
+}
+
+.admin-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.admin-queue-settings dl {
+  margin: 0;
+}
+
+.admin-queue-settings dl div {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-queue-settings dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+
+.admin-queue-settings > p {
+  margin: 14px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 1180px) {
+  .admin-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .admin-welcome {
+    align-items: flex-start;
+  }
+
+  .admin-overview-grid,
+  .admin-queue-sections,
+  .admin-report-grid,
+  .admin-directory-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-template-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-template-panel .admin-panel__header {
+    grid-column: 1 / -1;
+  }
+
+  .admin-settings-layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .admin-toolbar,
+  .admin-filter-row,
+  .admin-report-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .admin-search {
+    flex: 1 1 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main:has(.admin-page) {
+    padding-inline: 16px;
+  }
+
+  .admin-welcome {
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .admin-welcome__actions,
+  .admin-welcome__actions .button {
+    width: 100%;
+  }
+
+  .admin-welcome__actions {
+    display: grid;
+  }
+
+  .admin-stats,
+  .admin-appointment-summary,
+  .admin-queue-summary,
+  .admin-requirement-overview,
+  .admin-report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-operation-grid,
+  .admin-overview-grid,
+  .admin-queue-sections,
+  .admin-report-grid,
+  .admin-service-grid,
+  .admin-settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-requirement-summary,
+  .admin-personnel-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-requirement-summary div:nth-child(2n),
+  .admin-personnel-list div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .admin-requirement-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-requirement-summary div {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-requirement-summary div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-quick-actions > div,
+  .admin-form-grid,
+  .admin-permissions {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-toolbar,
+  .admin-filter-row,
+  .admin-report-toolbar {
+    align-items: stretch;
+  }
+
+  .admin-toolbar > *,
+  .admin-filter-row > *,
+  .admin-report-toolbar > * {
+    width: 100%;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+  }
+
+  .admin-tabs button {
+    flex: 1 0 auto;
+  }
+
+  .admin-directory-layout {
+    display: block;
+  }
+
+  .admin-template-panel {
+    grid-template-columns: 1fr;
+    margin-top: 12px;
+  }
+
+  .admin-queue-list article {
+    grid-template-columns: 82px minmax(0, 1fr) 72px;
+  }
+
+  .admin-queue-list time {
+    display: none;
+  }
+
+  .admin-donut-layout {
+    grid-template-columns: 150px 1fr;
+  }
+
+  .admin-donut {
+    width: 140px;
+    height: 140px;
+  }
+
+  .admin-donut::before {
+    width: 88px;
+    height: 88px;
+  }
+
+  .admin-service-volume > div {
+    grid-template-columns: 130px minmax(40px, 1fr) 28px;
+  }
+
+  .admin-requirement-bars > div {
+    grid-template-columns: 120px 34px 1fr;
+  }
+
+  .admin-settings-layout {
+    display: block;
+  }
+
+  .admin-settings-nav {
+    display: flex;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+
+  .admin-settings-nav button {
+    flex: 0 0 auto;
+  }
+
+  .admin-detail-list div,
+  .admin-queue-settings dl div {
+    align-items: flex-start;
+  }
+
+  .admin-export-options {
+    grid-template-columns: 1fr;
+  }
 }
 
 .patient-update-list__icon {

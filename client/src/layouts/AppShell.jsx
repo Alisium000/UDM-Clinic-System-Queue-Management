@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, UserRound, X } from 'lucide-react'
 import { ThemeControl } from '../theme/ThemeControl.jsx'
 import { useNotifications } from '../features/patient/notificationStore.js'
+import { useSimulatedSession } from '../services/useSimulatedSession.js'
 
 const SIDEBAR_STORAGE_KEY = 'udm-clinic-sidebar-collapsed'
 
@@ -32,6 +33,7 @@ function readPreviewRole(pathname) {
 function PreviewRoleSwitcher() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const { setActiveAccount } = useSimulatedSession()
   const activeRole = readPreviewRole(pathname)
 
   return (
@@ -45,7 +47,10 @@ function PreviewRoleSwitcher() {
           value={activeRole}
           onChange={(event) => {
             const role = previewRoles.find((item) => item.value === event.target.value)
-            if (role) navigate(role.to)
+            if (role) {
+              setActiveAccount(role.value)
+              navigate(role.to)
+            }
           }}
           aria-label="Switch development preview role"
         >
@@ -123,6 +128,8 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
 }
 
 function AccountMenu({ accountName = 'Sample User', accountRole = 'Development preview' }) {
+  const navigate = useNavigate()
+  const { clearActiveAccount } = useSimulatedSession()
   const initials = accountName
     .split(' ')
     .map((part) => part[0])
@@ -144,8 +151,14 @@ function AccountMenu({ accountName = 'Sample User', accountRole = 'Development p
       <div className="account-menu__panel">
         <Link to="?section=account">Account settings</Link>
         <Link to="?section=portals">Authorized portal switching</Link>
-        <button type="button" disabled>
-          Sign out
+        <button
+          type="button"
+          onClick={() => {
+            clearActiveAccount()
+            navigate('/login')
+          }}
+        >
+          Log out
         </button>
       </div>
     </details>
@@ -377,6 +390,9 @@ export function AppShell({
               </button>
             </div>
             <NavigationList groups={groups} onNavigate={() => setDrawerOpen(false)} />
+            <div className="mobile-drawer__account">
+              <AccountMenu accountName={accountName} accountRole={accountRole} />
+            </div>
           </aside>
         </div>
       ) : null}

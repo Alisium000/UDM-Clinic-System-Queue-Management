@@ -26,6 +26,13 @@ Clinical operations may involve reception desks, staff workstations, shared disp
 and varying ambient-light conditions. The repository includes development-only frontend previews,
 including student portal and shared on-site registration examples. These are not live clinic workflows.
 
+The unified login preview provides one entry point for three fictional accounts: Alex Student
+(Patient), Jordan Reyes (Clinic Personnel), and Morgan Santos (Clinic Administrator). Selecting an
+account navigates to the corresponding preview, and a session-storage-backed frontend session keeps
+the account identity visible while navigating. Logout returns to `/login` and clears the simulated
+account. Direct portal visits use a preview fallback. This behavior is a temporary development
+simulation and must be replaced with backend-managed authentication and authorization.
+
 ## Capabilities and Constraints
 
 The approved stack is React, Vite, JavaScript/JSX, Tailwind CSS, React Router, Lucide React,
@@ -38,6 +45,17 @@ Online student appointments use STU references; physical campus visits use a new
 from the shared daily sequence for each registration. The sequence is shared by students and
 non-student admission applicants. The clinic QR is a public registration entrypoint, not a personal
 student QR code.
+
+The development-only Clinic Personnel preview covers operational overview, visit records,
+service-based appointments, shared QR registration access, queue management, manual reference
+check-in, and walk-in registration. These views use fictional records and local-only interactions;
+they do not imply live authentication, persistence, QR generation, or server-confirmed clinic actions.
+
+The development-only Clinic Administrator preview covers executive overview, personnel accounts
+and permission templates, appointment and scheduling oversight, clinic-wide queue monitoring,
+services, medical requirement verification, reporting and clinic settings. These views use
+fictional records and session-local interactions only. They do not implement authentication,
+authorization, permissions, database mutations, real report export or real-time monitoring.
 
 ## Brand Commitments
 

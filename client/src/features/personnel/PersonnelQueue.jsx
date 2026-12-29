@@ -12,6 +12,8 @@ import {
   UserRoundCheck,
 } from 'lucide-react'
 import { useState } from 'react'
+import { Dialog } from '../../components/ui/Dialog.jsx'
+import { Button } from '../../components/ui/Button.jsx'
 
 const lanes = [
   {
@@ -54,6 +56,11 @@ const lanes = [
 export function PersonnelQueue() {
   const [nowServing, setNowServing] = useState('A-014')
   const [queuePaused, setQueuePaused] = useState(false)
+  const [viewMode, setViewMode] = useState('lanes')
+  const [query, setQuery] = useState('')
+  const [expandedLane, setExpandedLane] = useState(null)
+  const allQueueRows = lanes.flatMap((lane) => lane.rows.map(([reference, wait]) => ({ reference, wait, lane: lane.title })))
+  const visibleQueueRows = allQueueRows.filter((item) => `${item.reference} ${item.lane}`.toLowerCase().includes(query.toLowerCase()))
 
   return (
     <div className="personnel-queue">
@@ -124,17 +131,17 @@ export function PersonnelQueue() {
       <section className="queue-lanes-section" aria-labelledby="queue-lanes-heading">
         <div className="queue-lanes-toolbar">
           <div className="queue-tabs" role="tablist" aria-label="Queue views">
-            <button className="queue-tab--active" type="button" role="tab" aria-selected="true">Queue lanes</button>
-            <button type="button" role="tab" aria-selected="false">All queues</button>
+            <button className={viewMode === 'lanes' ? 'queue-tab--active' : ''} type="button" role="tab" aria-selected={viewMode === 'lanes'} onClick={() => setViewMode('lanes')}>Queue lanes</button>
+            <button className={viewMode === 'all' ? 'queue-tab--active' : ''} type="button" role="tab" aria-selected={viewMode === 'all'} onClick={() => setViewMode('all')}>All queues</button>
           </div>
           <label className="queue-search">
             <Search aria-hidden="true" size={17} />
             <span className="sr-only">Search queue reference</span>
-            <input type="search" placeholder="Search queue reference..." />
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search queue reference..." />
           </label>
         </div>
 
-        <div className="queue-lanes-grid" id="queue-lanes-heading">
+        {viewMode === 'lanes' ? <div className="queue-lanes-grid" id="queue-lanes-heading">
           {lanes.map((lane) => {
             const Icon = lane.icon
             return (
@@ -157,15 +164,41 @@ export function PersonnelQueue() {
                     </div>
                   ))}
                 </div>
-                <button className="view-all-button" type="button">
+                <button className="view-all-button" type="button" onClick={() => setExpandedLane(lane)}>
                   View all ({lane.count})
                   <span aria-hidden="true">→</span>
                 </button>
               </article>
             )
           })}
-        </div>
+        </div> : (
+          <div className="queue-all-list" id="queue-lanes-heading">
+            {visibleQueueRows.length ? visibleQueueRows.map((item) => (
+              <article className="queue-all-row" key={item.reference}>
+                <strong>{item.reference}</strong>
+                <span>{item.lane}</span>
+                <b>Waiting</b>
+                <small>{item.wait}</small>
+              </article>
+            )) : <p className="queue-all-empty">No fictional queue entries match this search.</p>}
+          </div>
+        )}
       </section>
+      <Dialog open={Boolean(expandedLane)} onClose={() => setExpandedLane(null)} title={expandedLane ? `${expandedLane.title} — expanded queue preview` : 'Expanded queue preview'}>
+        {expandedLane ? (
+          <div className="queue-expanded-list">
+            {expandedLane.rows.map(([reference, wait]) => (
+              <div className="queue-expanded-row" key={reference}>
+                <strong>{reference}</strong>
+                <span>Fictional patient · Waiting</span>
+                <small>~ {wait}</small>
+              </div>
+            ))}
+          </div>
+        ) : null}
+        <p className="queue-preview-note">Fictional preview entries only. No live queue lookup is performed.</p>
+        <div className="dialog__actions"><Button variant="secondary" onClick={() => setExpandedLane(null)}>Close</Button></div>
+      </Dialog>
     </div>
   )
 }

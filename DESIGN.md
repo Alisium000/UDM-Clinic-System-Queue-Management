@@ -1,5 +1,50 @@
 # Front-End Design Principles
 
+## Unified Login Preview
+
+The account-access layout retains the Organic Editorial Healthcare identity and shared theme control.
+The login form adds a native account selector for Alex Student, Jordan Reyes and Morgan Santos. Selecting
+an account populates its fictional identifier, identifies the destination portal and submits to a brief
+frontend-only loading state. Password entry is visual-only and no credential is validated.
+
+The three portal previews share the application shell, account menu and logout action. A simulated
+session stored in session storage preserves the selected account across refreshes within the browser
+tab. Direct preview visits use a labeled preview fallback for the route role. The existing
+development-only role switcher remains separate from login and is excluded from production behavior.
+Logout clears the session and navigates to `/login`. These conventions are temporary and must be
+replaced by backend-managed sessions and authorization.
+
+## Clinic Personnel Portal Finalization
+
+The personnel preview remains an operational development-only surface inside the shared application
+shell. It uses compact panels, restrained status treatment, semantic borders and tabular queue numbers.
+Visit records use searchable and filterable fictional administrative summaries, with category and
+submission context visible only in the preview.
+
+Appointments are separated by Medical and Dental service tabs. Queue management retains its existing
+lane-based direction, while lane cards, overview panels and All Queues rows use consistent borders,
+radii and stretching alignment. View All opens a native dialog with clearly fictional expanded entries.
+
+The shared clinic QR surface is a placeholder pointing to `/clinic-registration-preview`; no QR library,
+patient data, live generation or persistence is implied. Check-in contains only manual reference lookup
+and walk-in registration previews, with UDM student and non-student applicant categories represented
+without individual QR passes.
+
+## Phase 03.09 Clinic Administrator Portal
+
+The administrator portal remains a development-only surface inside the shared application shell.
+Its modules use compact operational panels, semantic status treatment, responsive tables and
+session-local preview interactions. The shell, sidebar, breadcrumbs, account menu and theme controls
+remain shared with Patient and Clinic Personnel. The administrator overview prioritizes executive
+summaries, Medical and Dental operations, requirements, personnel and recent administrative activity.
+
+Administrator navigation uses Workspace, Insights, Configuration and Account groups. Its routes cover
+Executive Overview, Personnel Management, Appointment Management, Queue Monitoring, Services
+Management, Medical Requirements, Reports & Analytics and Clinic Settings. Permission templates,
+appointment and service settings, requirement statuses, report filters and export previews are
+fictional and session-local. No personal student QR, document upload, payment, billing or live
+clinic monitoring is represented.
+
 ## Phase 03.07.1 Patient Portal Refinement
 
 Patient pages now use the shared application-shell page header as the authoritative primary-heading

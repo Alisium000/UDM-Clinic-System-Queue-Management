@@ -93,6 +93,24 @@ official logo is claimed.
 Inter and Plus Jakarta Sans are self-hosted in `client/public/fonts/`. Their SIL Open Font License
 notice is stored alongside the WOFF2 assets.
 
+## Unified Login Preview
+
+Open `http://localhost:5173/login` and choose one of three fictional accounts:
+
+- Alex Student / `2026-00001` opens `/app-preview/patient`
+- Jordan Reyes / `EMP-001` opens `/app-preview/personnel`
+- Morgan Santos / `ADM-001` opens `/app-preview/admin`
+
+Account selection populates the identifier and the login is simulated locally. The password field
+is visual-only in this prototype and accepts any value. The selected account is stored in
+session storage so account identity survives refreshes while navigating within the portal. Logout
+clears the simulated account and returns to `/login`.
+
+Direct preview-route visits use a clearly identified preview fallback. The existing development-only
+role switcher remains available only in development and may switch the preview fallback identity.
+This is not secure authentication: real login, authorization, password validation and backend-managed
+sessions remain future backend work.
+
 ## Phase 03.07 Patient Portal and Shared Registration Previews
 
 The development-only patient portal is available at `http://localhost:5173/app-preview/patient`.
@@ -132,6 +150,39 @@ clearly marked frontend-only simulated interactions. No personal student QR is r
 generated. The shared clinic QR entrypoint is represented by the public registration preview route.
 Appointment check-in placeholders are specific to an appointment and are not permanent student QR
 codes. Patient and shared registration preview routes remain excluded from production route navigation.
+
+Clinic Personnel preview routes:
+
+- `/app-preview/personnel`
+- `/app-preview/personnel/appointments`
+- `/app-preview/personnel/qr-registration`
+- `/app-preview/personnel/queue`
+- `/app-preview/personnel/check-in`
+- `/app-preview/personnel/check-in/walk-in`
+- `/app-preview/personnel/urgent-cases`
+- `/app-preview/personnel/visit-records`
+
+The personnel preview refines operational visit, appointment, shared-registration, queue and
+check-in workflows with fictional data. It does not create real appointments, visits or queue
+entries and does not implement individual QR passes or shared QR generation.
+
+## Clinic Administrator preview
+
+The development-only administrator preview is available at:
+
+- `/app-preview/admin`
+- `/app-preview/admin/personnel`
+- `/app-preview/admin/appointments`
+- `/app-preview/admin/queue`
+- `/app-preview/admin/services`
+- `/app-preview/admin/requirements`
+- `/app-preview/admin/reports`
+- `/app-preview/admin/settings`
+
+The administrator modules provide fictional overview, personnel, appointment, queue, service,
+requirement, reporting and settings interactions. Permission templates and service, status and
+settings changes are session-local preview behavior only. They do not authenticate users, enforce
+permissions, persist data, export real reports or modify the Patient or Personnel portals.
 
 ## Verification
 

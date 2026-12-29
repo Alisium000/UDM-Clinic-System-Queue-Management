@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased - Unified Login and Connected Portal Navigation
+
+- Added a temporary Choose Account selector with Alex Student, Jordan Reyes and Morgan Santos demo accounts.
+- Connected login submissions to the Patient, Clinic Personnel and Clinic Administrator dashboard routes.
+- Added a development-only session that persists across refreshes, presents the matching account identity and supports logout.
+- Preserved direct portal preview fallbacks and the existing development-only role switcher.
+- Documented that the selector and simulated session are frontend-only prototypes, not real authentication or authorization.
+
+## Unreleased - Clinic Personnel Portal Finalization
+
+- Added shared-clinic-QR preview access for personnel and retained the public `/clinic-registration-preview` destination.
+- Finalized visit-record filtering and detail previews, including patient category and submission context.
+- Organized appointment fixtures by Medical and Dental service tabs with search, date, status, and STU reference details.
+- Refined queue borders, equal-height panels, lane and filter alignment, search, All Queues, and expanded View All preview interactions.
+- Removed the Scan the QR Pass check-in workflow while retaining manual reference and walk-in registration previews.
+- Preserved fictional-only behavior; no QR generation, queue persistence, backend mutation, payment, or document-upload functionality was implemented.
+
 ## Unreleased - Student Portal and Shared Registration Previews
 
 - Added annual medical-requirement status and verification progress with in-person submission guidance.
@@ -166,3 +183,15 @@
 - Added temporary front-end health communication.
 - Added repository instructions and project standards documentation.
 - Preserved existing external skill directories.
+## Unreleased - Clinic Administrator Portal
+
+- Added the complete development-only Clinic Administrator portal with Executive Overview,
+  Personnel, Appointments, Queue Monitoring, Services, Medical Requirements, Reports and
+  Clinic Settings modules.
+- Added fictional personnel and permission-template interactions, appointment and service
+  configuration previews, shared UDM-C queue monitoring, requirement status updates, report
+  filters/export preview, and local settings state.
+- Updated administrator navigation, routes, role switching integration and responsive preview
+  presentation. No authentication, authorization, persistence, real report export or backend
+  administrator operations were implemented.
+

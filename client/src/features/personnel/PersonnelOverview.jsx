@@ -7,6 +7,7 @@ import {
   Siren,
   Stethoscope,
   UserRoundPlus,
+  QrCode,
 } from 'lucide-react'
 
 const schedule = [
@@ -30,6 +31,9 @@ export function PersonnelOverview() {
           </Link>
           <Link className="button" to="/app-preview/personnel/check-in">
             <ClipboardCheck size={17} /> Check in patient
+          </Link>
+          <Link className="button button--secondary" to="/app-preview/personnel/qr-registration">
+            <QrCode size={17} /> Shared clinic QR
           </Link>
         </div>
       </header>

@@ -7,6 +7,7 @@ export function PasswordField({
   value,
   onChange,
   error,
+  description,
   autoComplete = 'current-password',
   placeholder = 'Enter password',
 }) {
@@ -25,7 +26,9 @@ export function PasswordField({
           autoComplete={autoComplete}
           placeholder={placeholder}
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={
+            error ? `${id}-error` : description ? `${id}-description` : undefined
+          }
         />
         <button
           type="button"
@@ -36,6 +39,11 @@ export function PasswordField({
           {visible ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
         </button>
       </div>
+      {description ? (
+        <p className="account-field__description" id={`${id}-description`}>
+          {description}
+        </p>
+      ) : null}
       {error ? (
         <p className="account-field__error" id={`${id}-error`} role="alert">
           {error}

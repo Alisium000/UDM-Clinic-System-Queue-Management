@@ -28,6 +28,17 @@ import { PersonnelAppointments } from '../features/personnel/PersonnelAppointmen
 import { PersonnelCheckIn } from '../features/personnel/PersonnelCheckIn.jsx'
 import { PersonnelUrgentCases } from '../features/personnel/PersonnelUrgentCases.jsx'
 import { PersonnelVisitRecords } from '../features/personnel/PersonnelVisitRecords.jsx'
+import { PersonnelQrRegistration } from '../features/personnel/PersonnelQrRegistration.jsx'
+import { AdminOverview } from '../features/admin/AdminOverview.jsx'
+import { AdminPersonnel } from '../features/admin/AdminPersonnel.jsx'
+import { AdminAppointments } from '../features/admin/AdminAppointments.jsx'
+import { AdminQueue } from '../features/admin/AdminQueue.jsx'
+import { AdminServices } from '../features/admin/AdminServices.jsx'
+import { AdminRequirements } from '../features/admin/AdminRequirements.jsx'
+import { AdminReports } from '../features/admin/AdminReports.jsx'
+import { AdminSettings } from '../features/admin/AdminSettings.jsx'
+import { getDemoAccount } from '../config/demoAccounts.js'
+import { useSimulatedSession } from '../services/useSimulatedSession.js'
 
 const roleRoutes = {
   patient: 'Overview',
@@ -166,6 +177,7 @@ function ComponentPreview() {
 export function ApplicationPreview() {
   const { role = 'patient' } = useParams()
   const location = useLocation()
+  const { activeAccount } = useSimulatedSession()
   if (!Object.hasOwn(roleLabels, role)) {
     return <Navigate to="/app-preview/patient" replace />
   }
@@ -173,6 +185,9 @@ export function ApplicationPreview() {
   const groups = navigationByRole[roleKey] || navigationByRole.patient
   const roleLabel = roleLabels[roleKey] || roleLabels.patient
   const navLabel = roleRoutes[role] || 'Overview'
+  const fallbackAccount = getDemoAccount(roleKey)
+  const account = activeAccount?.id === roleKey ? activeAccount : fallbackAccount
+  const accountRole = activeAccount?.id === roleKey ? account.accountType : 'Preview fallback'
 
   if (role === 'personnel') {
     const path = location.pathname
@@ -186,7 +201,7 @@ export function ApplicationPreview() {
       content = <PersonnelAppointments />
     } else if (path.endsWith('/check-in') || path.includes('/check-in/')) {
       title = 'Patient check-in'
-      description = 'Preview QR and manual patient check-in workflows.'
+      description = 'Preview manual reference and walk-in registration workflows.'
       content = <PersonnelCheckIn />
     } else if (path.endsWith('/queue')) {
       title = 'Queue management'
@@ -196,6 +211,10 @@ export function ApplicationPreview() {
       title = 'Urgent cases'
       description = 'Preview urgent-case registration and queue interruption.'
       content = <PersonnelUrgentCases />
+    } else if (path.endsWith('/qr-registration')) {
+      title = 'Shared clinic QR'
+      description = 'Display the shared public registration entrypoint.'
+      content = <PersonnelQrRegistration />
     } else if (path.endsWith('/visit-records') || path.includes('/visit-records/')) {
       title = 'Visit records'
       description = 'Review authorized fictional visit and service records.'
@@ -213,12 +232,77 @@ export function ApplicationPreview() {
       )
     }
 
+    if (role === 'admin' || location.pathname.startsWith('/app-preview/admin')) {
+      const path = location.pathname
+      let title = 'Executive Overview'
+      let description = 'Fictional clinic-wide management workspace.'
+      let content = <AdminOverview />
+
+      if (path.endsWith('/personnel') || path.includes('/personnel/')) {
+        title = 'Personnel Management'
+        description = 'Manage fictional personnel accounts, positions and preview permissions.'
+        content = <AdminPersonnel />
+      } else if (path.endsWith('/appointments') || path.includes('/appointments/')) {
+        title = 'Appointment Management'
+        description = 'Review clinic-wide appointments and preview scheduling configuration.'
+        content = <AdminAppointments />
+      } else if (path.endsWith('/queue')) {
+        title = 'Queue Monitoring'
+        description = 'Monitor shared Medical and Dental clinic queue activity.'
+        content = <AdminQueue />
+      } else if (path.endsWith('/services')) {
+        title = 'Services Management'
+        description = 'Configure fictional service catalogue and appointment availability.'
+        content = <AdminServices />
+      } else if (path.endsWith('/requirements')) {
+        title = 'Medical Requirements'
+        description = 'Review fictional annual requirement submissions and verification progress.'
+        content = <AdminRequirements />
+      } else if (path.endsWith('/reports')) {
+        title = 'Reports & Analytics'
+        description = 'Explore fictional operational summaries and reporting previews.'
+        content = <AdminReports />
+      } else if (path.includes('/settings')) {
+        title = 'Clinic Settings'
+        description = 'Preview clinic information and local administrative configuration.'
+        content = <AdminSettings />
+      } else if (path !== '/app-preview/admin') {
+        title = 'Page not found'
+        content = (
+          <div className="personnel-empty-page">
+            <h1>Page not found</h1>
+            <p>This administrator preview route is not available.</p>
+            <Link className="button" to="/app-preview/admin">
+              Return to overview
+            </Link>
+          </div>
+        )
+      }
+
+      return (
+        <AppShell
+          roleLabel="Clinic Administrator"
+          groups={groups}
+          accountName={account.name}
+          accountRole={accountRole}
+          breadcrumbs={[
+            { label: 'Clinic administrator portal', to: '/app-preview/admin' },
+            { label: title },
+          ]}
+          title={title === 'Executive Overview' ? undefined : title}
+          description={description}
+        >
+          {content}
+        </AppShell>
+      )
+    }
+
     return (
       <AppShell
         roleLabel="Clinic Personnel"
         groups={groups}
-        accountName="Nurse Preview"
-        accountRole="Clinic Personnel"
+        accountName={account.name}
+        accountRole={accountRole}
         breadcrumbs={[
           { label: 'Clinic personnel portal', to: '/app-preview/personnel' },
           { label: title },
@@ -236,7 +320,7 @@ export function ApplicationPreview() {
     let title = 'Overview'
     let description = ''
     let actions
-    let content = <PatientOverview name="Alex" />
+    let content = <PatientOverview name={account.name.split(' ')[0]} />
 
     if (path.endsWith('/appointments/book')) {
       title = 'Book an appointment'
@@ -317,8 +401,8 @@ export function ApplicationPreview() {
       <AppShell
         roleLabel="Patient portal"
         groups={groups}
-        accountName="Alex Dimas"
-        accountRole="Student"
+        accountName={account.name}
+        accountRole={accountRole}
         breadcrumbs={[{ label: 'Patient portal', to: '/app-preview/patient' }, { label: title }]}
         title={title === 'Overview' ? undefined : title}
         description={description || undefined}

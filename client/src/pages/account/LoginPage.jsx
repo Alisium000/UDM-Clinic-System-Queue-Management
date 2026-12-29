@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { AccountAccessLayout } from '../../layouts/AccountAccessLayout.jsx'
 import { PasswordField } from '../../components/account/PasswordField.jsx'
 import { Button } from '../../components/ui/Button.jsx'
 import { Alert } from '../../components/ui/Alert.jsx'
+import { demoAccounts, getDemoAccount } from '../../config/demoAccounts.js'
+import { useSimulatedSession } from '../../services/useSimulatedSession.js'
 
 export function LoginPage({ preview = false, previewState }) {
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
+  const [selectedAccountId, setSelectedAccountId] = useState('')
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const loadingTimer = useRef(null)
+  const navigate = useNavigate()
+  const { setActiveAccount } = useSimulatedSession()
 
   useEffect(
     () => () => {
@@ -23,8 +28,10 @@ export function LoginPage({ preview = false, previewState }) {
   const handleSubmit = (event) => {
     event.preventDefault()
     const nextErrors = {}
-    if (!identifier.trim()) nextErrors.identifier = 'Enter your account identifier.'
-    if (!password) nextErrors.password = 'Enter your password.'
+    if (!selectedAccountId) nextErrors.account = 'Choose a placeholder account.'
+    if (selectedAccountId && !identifier.trim()) {
+      nextErrors.identifier = 'Select an account to populate its identifier.'
+    }
     setErrors(nextErrors)
     setMessage('')
     if (Object.keys(nextErrors).length > 0) return
@@ -32,9 +39,23 @@ export function LoginPage({ preview = false, previewState }) {
     setLoading(true)
     if (loadingTimer.current) window.clearTimeout(loadingTimer.current)
     loadingTimer.current = window.setTimeout(() => {
+      const account = getDemoAccount(selectedAccountId)
       setLoading(false)
-      setMessage('Sign-in is unavailable in this frontend preview.')
+      if (!account) {
+        setErrors({ account: 'Choose a valid placeholder account.' })
+        return
+      }
+      setActiveAccount(account.id)
+      navigate(account.destination)
     }, 700)
+  }
+
+  const handleAccountChange = (event) => {
+    const accountId = event.target.value
+    const account = getDemoAccount(accountId)
+    setSelectedAccountId(accountId)
+    setIdentifier(account ? account.identifier : '')
+    setErrors((current) => ({ ...current, account: undefined, identifier: undefined }))
   }
 
   return (
@@ -55,6 +76,44 @@ export function LoginPage({ preview = false, previewState }) {
       ) : null}
       <form className="account-form" onSubmit={handleSubmit} noValidate>
         <div className="account-field">
+          <label htmlFor="demoAccount">Choose an account</label>
+          <select
+            id="demoAccount"
+            name="demoAccount"
+            value={selectedAccountId}
+            onChange={handleAccountChange}
+            aria-invalid={Boolean(errors.account)}
+            aria-describedby={errors.account ? 'demoAccount-error' : 'demoAccount-description'}
+          >
+            <option value="" disabled>
+              Select a placeholder account
+            </option>
+            {demoAccounts.map((account) => (
+              <option key={account.id} value={account.id}>
+                {account.name} - {account.accountType}
+              </option>
+            ))}
+          </select>
+          <p className="account-field__description" id="demoAccount-description">
+            Select a placeholder account to preview its portal.
+          </p>
+          {errors.account ? (
+            <p className="account-field__error" id="demoAccount-error" role="alert">
+              {errors.account}
+            </p>
+          ) : null}
+          {selectedAccountId ? (
+            <p className="account-field__description">
+              Portal:{' '}
+              {getDemoAccount(selectedAccountId)?.destination === '/app-preview/patient'
+                ? 'Patient Portal'
+                : getDemoAccount(selectedAccountId)?.destination === '/app-preview/personnel'
+                  ? 'Clinic Personnel Portal'
+                  : 'Clinic Administrator Portal'}
+            </p>
+          ) : null}
+        </div>
+        <div className="account-field">
           <label htmlFor="accountIdentifier">Account identifier</label>
           <input
             id="accountIdentifier"
@@ -64,6 +123,7 @@ export function LoginPage({ preview = false, previewState }) {
             onChange={(event) => setIdentifier(event.target.value)}
             autoComplete="username"
             placeholder="University identifier"
+            readOnly={Boolean(selectedAccountId)}
             aria-invalid={Boolean(errors.identifier)}
             aria-describedby={errors.identifier ? 'accountIdentifier-error' : undefined}
           />
@@ -78,13 +138,13 @@ export function LoginPage({ preview = false, previewState }) {
           label="Password"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          error={errors.password}
+          description="Development-only demo: any placeholder value is accepted."
         />
         <Link className="account-forgot" to="/recover">
           Forgot password?
         </Link>
         <Button className="account-submit" type="submit" loading={loading} disabled={loading}>
-          Sign in
+          Log in
         </Button>
       </form>
       <nav className="account-links" aria-label="Account access">

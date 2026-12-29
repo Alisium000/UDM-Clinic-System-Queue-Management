@@ -5,13 +5,12 @@ import {
   ClipboardList,
   History,
   LayoutDashboard,
-  ScrollText,
   Settings,
-  ShieldCheck,
   Siren,
   Stethoscope,
   UserCog,
   Users,
+  QrCode,
   FileCheck2,
   Building2,
   BarChart3,
@@ -57,6 +56,7 @@ export const navigationByRole = {
       items: [
         { label: 'Overview', icon: LayoutDashboard, to: '/app-preview/personnel' },
         { label: 'Appointments', icon: CalendarDays, to: '/app-preview/personnel/appointments' },
+        { label: 'Shared clinic QR', icon: QrCode, to: '/app-preview/personnel/qr-registration' },
         { label: 'Queue management', icon: ClipboardList, to: '/app-preview/personnel/queue' },
         { label: 'Check-in', icon: ClipboardCheck, to: '/app-preview/personnel/check-in' },
         { label: 'Urgent cases', icon: Siren, to: '/app-preview/personnel/urgent-cases' },
@@ -66,26 +66,32 @@ export const navigationByRole = {
   ],
   admin: [
     {
-      label: 'Administration',
+      label: 'Workspace',
       items: [
-        { label: 'Overview', icon: LayoutDashboard, to: '/app-preview/admin' },
-        { label: 'Accounts & registration', icon: Users, to: '/app-preview/admin/accounts' },
-        {
-          label: 'Administrator accounts',
-          icon: UserCog,
-          to: '/app-preview/admin/administrator-accounts',
-        },
-        { label: 'Clinic services', icon: Building2, to: '/app-preview/admin/services' },
-        { label: 'Schedules & capacity', icon: CalendarDays, to: '/app-preview/admin/schedules' },
-        { label: 'Personnel permissions', icon: ShieldCheck, to: '/app-preview/admin/permissions' },
-        {
-          label: 'Administrator privileges',
-          icon: ShieldCheck,
-          to: '/app-preview/admin/administrator-privileges',
-        },
+        { label: 'Executive Overview', icon: LayoutDashboard, to: '/app-preview/admin' },
+        { label: 'Personnel Management', icon: Users, to: '/app-preview/admin/personnel' },
+        { label: 'Appointment Management', icon: CalendarDays, to: '/app-preview/admin/appointments' },
+        { label: 'Queue Monitoring', icon: ClipboardList, to: '/app-preview/admin/queue' },
+        { label: 'Services Management', icon: Building2, to: '/app-preview/admin/services' },
+        { label: 'Medical Requirements', icon: FileCheck2, to: '/app-preview/admin/requirements' },
+      ],
+    },
+    {
+      label: 'Insights',
+      items: [
         { label: 'Reports & analytics', icon: BarChart3, to: '/app-preview/admin/reports' },
-        { label: 'Audit access', icon: ScrollText, to: '/app-preview/admin/audit' },
-        { label: 'System settings', icon: Settings, to: '/app-preview/admin/settings' },
+      ],
+    },
+    {
+      label: 'Configuration',
+      items: [
+        { label: 'Clinic Settings', icon: Settings, to: '/app-preview/admin/settings' },
+      ],
+    },
+    {
+      label: 'Account',
+      items: [
+        { label: 'Administrator Account', icon: UserCog, to: '/app-preview/admin/settings?section=account' },
       ],
     },
   ],
