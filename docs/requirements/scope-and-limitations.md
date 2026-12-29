@@ -31,9 +31,11 @@
 ## Academic and Institutional Assumptions
 
 - The approved requirements describe academic-project scope, not verified institutional procedure.
-- The development-only shared registration screen is a fictional example, not an authorization of
-  applicant eligibility or a clinic procedure. It displays one fixed UDM-C sample and creates no
-  account, queue entry, or record.
+- The shared clinic QR opens a public on-site registration form for UDM students and non-student
+  admission applicants. Each physical visit, including a follow-up, requires a new registration and
+  queue number from the shared UDM-C daily sequence. The frontend preview increments a local,
+  in-memory sample sequence; it creates no account, queue entry, or record and provides no
+  persistence or concurrency protection.
 - Clinic services, professional responsibilities, operating procedures, and institutional policies require
   independent verification.
 - The institution has not yet approved medical-service offerings or emergency procedures.

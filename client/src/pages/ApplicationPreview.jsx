@@ -247,8 +247,8 @@ export function ApplicationPreview() {
       description = 'Choose a fictional replacement arrival window.'
       content = <ReschedulePage />
     } else if (path.includes('/appointments/') && path.endsWith('/check-in')) {
-      title = 'QR check-in'
-      description = 'Preview-only placeholder. No real check-in token is generated.'
+      title = 'Appointment check-in'
+      description = 'One-time appointment token preview. No real token is generated.'
       content = <CheckInPage />
     } else if (path.includes('/appointments/') && path !== '/app-preview/patient/appointments') {
       title = 'General consultation'
@@ -285,8 +285,8 @@ export function ApplicationPreview() {
       description = 'Review limited, fictional patient-facing visit summaries.'
       content = <PatientHistory />
     } else if (path.endsWith('/requirements')) {
-      title = 'Medical requirements & QR'
-      description = 'Review annual in-person submission guidance and an existing student QR preview.'
+      title = 'Medical Requirements'
+      description = 'Review annual physical submission status and verification progress.'
       content = <PatientRequirements />
     } else if (path.endsWith('/events')) {
       title = 'Events & announcements'

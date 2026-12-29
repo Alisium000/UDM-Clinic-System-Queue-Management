@@ -1,10 +1,11 @@
 export const patient = {
   name: 'Alex Dimas',
   identifier: '2024-0001',
-  qrReference: 'STU-QR-018',
   category: 'UDM student',
   accountStatus: 'Active',
 }
+
+export const currentAcademicYear = '2026-2027'
 
 export const appointment = {
   reference: 'STU-001',
@@ -116,22 +117,28 @@ export const visits = [
 export const medicalRequirementPreviewStates = {
   Pending: {
     description: 'Bring the required physical documents to the campus clinic.',
+    verificationProgress: 'Verification has not started.',
     submittedAt: null,
   },
   Received: {
     description: 'The clinic has received the physical documents for this academic year.',
+    verificationProgress: 'Submitted and awaiting verification.',
     submittedAt: 'October 14, 2026',
   },
   'Under verification': {
     description: 'Clinic personnel are verifying the received physical documents.',
+    verificationProgress: 'Clinic verification is in progress.',
     submittedAt: 'October 14, 2026',
   },
   Verified: {
     description: 'The submitted physical requirements are verified for this academic year.',
+    verificationProgress: 'Physical requirements are verified for this academic year.',
     submittedAt: 'October 14, 2026',
   },
   'Requires follow-up': {
-    description: 'Visit the campus clinic with the physical documents requested by clinic personnel.',
+    description:
+      'Visit the campus clinic with the physical documents requested by clinic personnel.',
+    verificationProgress: 'Further in-person submission is needed.',
     submittedAt: 'October 14, 2026',
   },
 }
@@ -166,10 +173,7 @@ export const clinicEvents = [
   },
 ]
 
-export const onsiteRegistrationPreview = {
-  reference: 'UDM-C-024',
-  label: 'Fictional shared on-site queue reference',
-}
+export const onsiteRegistrationSequenceExamples = ['UDM-C-001', 'UDM-C-002', 'UDM-C-003']
 
 export const notifications = [
   {

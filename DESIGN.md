@@ -25,19 +25,21 @@ the reusable application shell and uses fictional student identity, appointment,
 event and notification data.
 
 The overview retains the forest-green and sage direction with a time-aware greeting, appointment
-booking entry, annual in-person medical-requirement status, the existing student QR preview, and
-recent clinic updates. It does not show live clinic hours or imply real-time availability.
+booking entry, annual medical-requirement status and recent clinic updates. It does not show live
+clinic hours or imply real-time availability. Medical Requirements presents annual submission and
+verification progress only; no personal student QR is shown.
 
 Patient pages share consistent semantic tokens, self-hosted typography, 44px controls, visible
 focus states, semantic status text, and responsive card/list presentations. The route inventory
 includes overview, appointment management and calendar booking, rescheduling and check-in previews,
-My Queue, virtual walk-in, limited patient-facing visit summaries, annual medical requirements and QR,
+My Queue, virtual walk-in, limited patient-facing visit summaries, annual medical requirements,
 events and announcements, notifications and account settings.
 
 The development-only shared registration preview at `/clinic-registration-preview` demonstrates
-students and non-student admission applicants using a shared UDM-C on-site queue format. Its sample
-reference is fixed and fictional. The student QR illustration is not scannable and does not issue or
-replace a QR. No applicant portal or account is created.
+students and non-student admission applicants using the shared clinic QR entrypoint and UDM-C daily
+sequence. Each preview submission increments an in-memory sample number starting at UDM-C-001; it
+does not create a real queue record, persist state, or provide concurrency protection. Online
+appointment references use STU and remain separate. No applicant portal or account is created.
 
 Fictional preview interactions must not be interpreted as server-confirmed clinic transactions.
 Booking, rescheduling, cancellation, queue joining, requirement statuses, shared registration,

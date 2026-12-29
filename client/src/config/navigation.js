@@ -12,9 +12,9 @@ import {
   Stethoscope,
   UserCog,
   Users,
+  FileCheck2,
   Building2,
   BarChart3,
-  TicketCheck,
 } from 'lucide-react'
 
 export const roleLabels = {
@@ -30,14 +30,14 @@ export const navigationByRole = {
       items: [
         { label: 'Dashboard', icon: LayoutDashboard, to: '/app-preview/patient' },
         { label: 'Appointments', icon: CalendarDays, to: '/app-preview/patient/appointments' },
-        { label: 'Medical history', icon: History, to: '/app-preview/patient/history' },
+        { label: 'Medical History', icon: History, to: '/app-preview/patient/history' },
         {
-          label: 'Medical requirements & QR',
-          icon: TicketCheck,
+          label: 'Medical Requirements',
+          icon: FileCheck2,
           to: '/app-preview/patient/requirements',
         },
         {
-          label: 'Events & announcements',
+          label: 'Events & Announcements',
           icon: CalendarDays,
           to: '/app-preview/patient/events',
         },
@@ -47,7 +47,7 @@ export const navigationByRole = {
       label: 'Account',
       items: [
         { label: 'Notifications', icon: Bell, to: '/app-preview/patient/notifications' },
-        { label: 'Profile & settings', icon: Settings, to: '/app-preview/patient/settings' },
+        { label: 'Profile & Settings', icon: Settings, to: '/app-preview/patient/settings' },
       ],
     },
   ],

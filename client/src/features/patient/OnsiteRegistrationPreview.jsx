@@ -4,16 +4,25 @@ import { CheckCircle2, QrCode, Users } from 'lucide-react'
 import { Button } from '../../components/ui/Button.jsx'
 import { FormField } from '../../components/ui/FormField.jsx'
 import { ThemeControl } from '../../theme/ThemeControl.jsx'
-import { ExistingStudentQrPreview } from './PatientRequirements.jsx'
-import { onsiteRegistrationPreview, patient } from './fixtures.js'
+import { onsiteRegistrationSequenceExamples } from './fixtures.js'
 
 export function OnsiteRegistrationPreview() {
   const [category, setCategory] = useState('student')
-  const [submitted, setSubmitted] = useState(false)
+  const [nextQueueNumber, setNextQueueNumber] = useState(1)
+  const [registration, setRegistration] = useState(null)
 
   function handleSubmit(event) {
     event.preventDefault()
-    setSubmitted(true)
+    const formData = new FormData(event.currentTarget)
+    const queueNumber = `UDM-C-${String(nextQueueNumber).padStart(3, '0')}`
+
+    setRegistration({
+      category,
+      visitorName: formData.get('visitorName'),
+      visitPurpose: formData.get('visitPurpose'),
+      queueNumber,
+    })
+    setNextQueueNumber((current) => current + 1)
   }
 
   return (
@@ -32,8 +41,9 @@ export function OnsiteRegistrationPreview() {
         <div className="onsite-registration-heading">
           <h1>Clinic on-site registration</h1>
           <p>
-            Students and non-student admission applicants use the same on-site clinic queue.
-            Applicants do not need a portal account to take part in the in-person process.
+            The shared clinic QR code opens this public registration form. UDM students and
+            non-student admission applicants register here for each physical visit, including
+            follow-ups. Applicants do not need a portal account.
           </p>
         </div>
 
@@ -44,33 +54,40 @@ export function OnsiteRegistrationPreview() {
           <div>
             <QrCode size={21} aria-hidden="true" />
             <p>
-              Students present their existing student QR at the clinic. This preview cannot scan or
-              replace a QR code.
+              The QR code is shared at the campus clinic; it is not an individual student code.
+              Submitting this form previews a new physical-visit registration.
             </p>
           </div>
           <div>
             <Users size={21} aria-hidden="true" />
             <p>
-              Clinic personnel help admission applicants register on site. Both categories share the
-              UDM-C queue format.
+              Both visitor categories share the daily sequence:{' '}
+              <strong>{onsiteRegistrationSequenceExamples.join(', ')}</strong>. It resets each
+              clinic day.
             </p>
           </div>
         </section>
 
-        {submitted ? (
+        {registration ? (
           <section className="onsite-registration-result" role="status" aria-live="polite">
             <CheckCircle2 size={26} aria-hidden="true" />
             <div>
-              <p>Fictional shared on-site queue reference</p>
-              <strong>{onsiteRegistrationPreview.reference}</strong>
+              <p>Preview queue number</p>
+              <strong>{registration.queueNumber}</strong>
               <p>
-                Fixed sample for a{' '}
-                {category === 'student' ? 'student' : 'non-student admission applicant'}. No
-                registration was submitted, saved, or assigned.
+                {registration.visitorName} ·{' '}
+                {registration.category === 'student'
+                  ? 'UDM student'
+                  : 'non-student admission applicant'}{' '}
+                · {registration.visitPurpose}
+              </p>
+              <p>Each physical visit, including a follow-up, requires a new registration.</p>
+              <p>
+                Simulation only. This in-memory preview did not create or save a real queue entry.
               </p>
             </div>
-            <Button variant="secondary" onClick={() => setSubmitted(false)}>
-              Return to preview form
+            <Button variant="secondary" onClick={() => setRegistration(null)}>
+              Register another visit
             </Button>
           </section>
         ) : (
@@ -113,13 +130,19 @@ export function OnsiteRegistrationPreview() {
               />
             </FormField>
             {category === 'student' ? (
-              <div className="onsite-existing-qr">
-                <ExistingStudentQrPreview />
-                <span>
-                  <strong>Existing student QR · {patient.qrReference}</strong>
-                  <small>Fictional, non-scannable illustration. No new QR code is issued.</small>
-                </span>
-              </div>
+              <FormField
+                label="Student number"
+                htmlFor="onsite-student-number"
+                description="Use a fictional student number for this preview."
+              >
+                <input
+                  id="onsite-student-number"
+                  name="studentNumber"
+                  autoComplete="off"
+                  placeholder="2024-0001"
+                  required
+                />
+              </FormField>
             ) : (
               <FormField
                 label="Admission application reference (optional)"
@@ -134,14 +157,28 @@ export function OnsiteRegistrationPreview() {
                 />
               </FormField>
             )}
+            <FormField
+              label="Visit purpose"
+              htmlFor="onsite-visit-purpose"
+              description="Use a short fictional reason for this physical visit."
+            >
+              <input
+                id="onsite-visit-purpose"
+                name="visitPurpose"
+                autoComplete="off"
+                placeholder="Medical requirements submission"
+                required
+              />
+            </FormField>
 
-            <p className="onsite-registration-disclaimer">
-              Preview only. Nothing is stored or sent, and this form does not create an appointment,
-              queue entry, or real UDM-C number.
-            </p>
-            <Button type="submit">Show shared queue preview</Button>
+            <Button type="submit">Preview queue number</Button>
           </form>
         )}
+        <p className="onsite-registration-disclaimer">
+          Simulation only. The preview starts at UDM-C-001 on page load and increments in memory. No
+          real queue record is created or persisted, and this preview does not provide concurrency
+          protection.
+        </p>
       </main>
     </div>
   )

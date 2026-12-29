@@ -34,6 +34,11 @@ simulation. Authentication, real appointments and queues, requirement submission
 migrations, operational API routes, Socket.IO behavior, and persisted clinic workflows remain out of
 scope.
 
+Online student appointments use STU references; physical campus visits use a new UDM-C queue number
+from the shared daily sequence for each registration. The sequence is shared by students and
+non-student admission applicants. The clinic QR is a public registration entrypoint, not a personal
+student QR code.
+
 ## Brand Commitments
 
 - Contemporary Hybrid visual identity.

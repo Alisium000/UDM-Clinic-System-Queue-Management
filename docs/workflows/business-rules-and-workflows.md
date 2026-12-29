@@ -56,7 +56,14 @@ an urgent interruption.
 
 ## Physical and Virtual Walk-ins
 
-- Physical walk-ins are registered by authorized clinic personnel.
+- The shared clinic QR code available at the campus clinic opens a public on-site registration form.
+- UDM students and non-student admission applicants use this form and share one daily UDM-C queue
+  sequence, which resets each clinic day.
+- Every physical visit requires a new registration and queue number, including follow-up visits.
+- Online student appointment references use the separate STU prefix; appointment and physical queue
+  references are independent.
+- The frontend preview starts its in-memory sequence at UDM-C-001 and increments on each submission.
+  It does not create queue records, persist data, or provide concurrency protection.
 - Virtual walk-ins require an authenticated eligible patient and same-day service eligibility.
 - Virtual registration does not establish physical arrival.
 - QR or manual reference check-in establishes and records the physical process.
@@ -64,10 +71,12 @@ an urgent interruption.
 
 ## QR-Assisted Check-in
 
-The QR pass is an opaque, server-validated, expiring reference. Successful validation requires the
-matching eligible registration, authorized operator, and physical identity/arrival verification.
-Unknown, expired, consumed, mismatched, or ineligible passes are rejected. A manual reference follows
-the same duplicate and identity safeguards. Final token storage and lifetime remain PD-014.
+The shared clinic QR is a public registration entrypoint, not an individual student QR or an
+appointment check-in token. Separately, an appointment or eligible registration check-in QR pass is
+an opaque, server-validated, expiring reference. Successful validation requires the matching eligible
+registration, authorized operator, and physical identity/arrival verification. Unknown, expired,
+consumed, mismatched, or ineligible passes are rejected. A manual reference follows the same
+duplicate and identity safeguards. Final token storage and lifetime remain PD-014.
 
 ## Waiting-Time Estimation
 

@@ -54,10 +54,10 @@ The public queue display itself is an internal application interface inside the 
 It is not a separate external UML actor. Public Queue Viewer is the supporting human actor associated
 with viewing that approved interface.
 
-The development-only shared on-site registration preview includes a non-student admission applicant
-as a visitor category alongside a UDM student. This does not create an authenticated actor, portal,
-or account role. Its fixed UDM-C reference is fictional and is not a queue assignment or a clinic
-procedure.
+The shared on-site registration workflow serves UDM students and non-student admission applicants
+through a public form opened by the clinic's shared QR code. An admission applicant is a visitor
+category, not an authenticated actor, portal, or account role. The frontend preview simulates the
+shared UDM-C daily sequence locally and does not create queue assignments or records.
 
 No external SMS gateway, email provider, payment system, hospital system, or AI diagnosis actor is
 included. Internal database, framework, real-time transport, notification, and estimation components

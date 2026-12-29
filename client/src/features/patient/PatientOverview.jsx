@@ -8,14 +8,13 @@ import {
   FileCheck2,
   History,
   Megaphone,
-  QrCode,
 } from 'lucide-react'
 import {
   appointment,
   clinicEvents,
+  currentAcademicYear,
   medicalRequirementPreviewStates,
   notifications,
-  patient,
   visits,
 } from './fixtures.js'
 
@@ -101,7 +100,8 @@ export function PatientOverview({ name = 'Alex' }) {
   const latestVisit = visits[0]
   const latestEvent = clinicEvents[0]
   const latestNotification = notifications[0]
-  const requirementStatus = medicalRequirementPreviewStates.Pending
+  const requirementStatus = 'Pending'
+  const requirementDetails = medicalRequirementPreviewStates[requirementStatus]
 
   return (
     <div className="patient-overview">
@@ -121,10 +121,10 @@ export function PatientOverview({ name = 'Alex' }) {
         <section className="patient-action-card patient-action-card--queue">
           <OrganicQueueArtwork />
           <div className="patient-action-card__icon">
-            <QrCode size={28} />
+            <FileCheck2 size={28} />
           </div>
-          <h2>Medical requirements &amp; QR</h2>
-          <p>Review your annual in-person submission status.</p>
+          <h2>Medical Requirements</h2>
+          <p>Review your annual submission and verification status.</p>
           <Link className="patient-action-card__button" to="/app-preview/patient/requirements">
             View requirements <ChevronRight size={18} />
           </Link>
@@ -172,18 +172,18 @@ export function PatientOverview({ name = 'Alex' }) {
         <section className="patient-summary-card" aria-labelledby="requirements-summary-heading">
           <header className="patient-summary-card__header">
             <FileCheck2 size={20} aria-hidden="true" />
-            <h2 id="requirements-summary-heading">Medical requirements</h2>
+            <h2 id="requirements-summary-heading">Medical Requirements</h2>
           </header>
           <div className="patient-requirements-summary">
             <div>
-              <span className="patient-requirements-summary__label">Current academic year</span>
-              <span className="requirements-status requirements-status--pending">Pending</span>
+              <span className="patient-requirements-summary__label">
+                Academic year {currentAcademicYear}
+              </span>
+              <span className="requirements-status requirements-status--pending">
+                {requirementStatus}
+              </span>
             </div>
-            <p>{requirementStatus.description}</p>
-            <div className="patient-requirements-summary__qr">
-              <QrCode size={18} aria-hidden="true" />
-              <span>Existing student QR · {patient.qrReference}</span>
-            </div>
+            <p>{requirementDetails.description}</p>
           </div>
           <Link className="patient-summary-card__footer" to="/app-preview/patient/requirements">
             Review status and submission steps <ChevronRight size={18} />

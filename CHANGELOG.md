@@ -2,11 +2,12 @@
 
 ## Unreleased - Student Portal and Shared Registration Previews
 
-- Added student medical-requirement status, existing QR illustration, annual in-person guidance, and shared clinic registration preview.
+- Added annual medical-requirement status and verification progress with in-person submission guidance.
 - Added fictional clinic events, announcements, and limited patient-facing visit summaries.
 - Reworked the patient overview to surface appointment, requirements, notification, event, and history previews without claiming live clinic availability.
-- Kept UDM-C on-site registration and STU appointment references separate; the shared UDM-C example is fixed preview data.
-- No applicant portal, authentication, document upload, database persistence, real QR, appointment booking, or queue assignment was implemented.
+- Removed the personal student QR illustration and shortcut while retaining the shared clinic QR registration entrypoint.
+- Demonstrated new UDM-C numbers per physical registration using an in-memory preview sequence; STU appointment references remain separate.
+- No applicant portal, authentication, document upload, database persistence, real queue entry, or concurrency protection was implemented.
 
 ## Unreleased - Three-Role Administration Model
 

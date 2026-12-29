@@ -98,13 +98,16 @@ notice is stored alongside the WOFF2 assets.
 The development-only patient portal is available at `http://localhost:5173/app-preview/patient`.
 It includes overview, appointment management and booking previews, appointment details,
 rescheduling and check-in previews, My Queue, virtual walk-in, limited patient-facing visit summaries,
-annual in-person medical requirements and student QR preview, events and announcements, notifications
+annual medical requirements and verification progress, events and announcements, notifications
 and account settings. The patient portal sample represents a fictional UDM student.
 
 The shared on-site registration preview is available at
 `http://localhost:5173/clinic-registration-preview`. It demonstrates UDM students and non-student
-admission applicants using a shared UDM-C queue format; applicants do not need a portal account.
-The displayed UDM-C reference is fixed fictional sample content, not an assigned queue number.
+admission applicants using the public form opened by the shared clinic QR; applicants do not need a
+portal account. Each physical visit receives a new UDM-C queue number from the shared daily sequence.
+Online appointment references use STU and remain separate from physical queue numbers. The local
+preview sequence starts at UDM-C-001 and increments in memory only; it creates no real queue entry
+and does not implement persistence or concurrency protection.
 
 Fictional preview routes:
 
@@ -125,9 +128,10 @@ Fictional preview routes:
 - `/clinic-registration-preview`
 
 These routes do not authenticate users or perform clinic operations. They use fictional records and
-clearly marked frontend-only simulated interactions. The existing student QR is represented by a
-non-scannable illustration; no QR is generated or replaced. Patient and shared registration preview
-routes remain excluded from production route navigation.
+clearly marked frontend-only simulated interactions. No personal student QR is represented or
+generated. The shared clinic QR entrypoint is represented by the public registration preview route.
+Appointment check-in placeholders are specific to an appointment and are not permanent student QR
+codes. Patient and shared registration preview routes remain excluded from production route navigation.
 
 ## Verification
 

@@ -5156,15 +5156,6 @@ input {
   line-height: 1.5;
 }
 
-.patient-requirements-summary__qr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
 .patient-dashboard-updates {
   margin-top: 18px;
 }
@@ -5240,7 +5231,7 @@ input {
 
 .requirements-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(220px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -5252,16 +5243,14 @@ input {
   min-width: 0;
 }
 
-.requirements-overview__heading,
-.requirements-qr-panel__title {
+.requirements-overview__heading {
   display: flex;
   align-items: center;
   gap: 12px;
   color: var(--primary);
 }
 
-.requirements-overview__heading h2,
-.requirements-qr-panel__title h3 {
+.requirements-overview__heading h2 {
   margin: 0;
   color: var(--foreground);
   font-family: var(--font-heading);
@@ -5272,15 +5261,6 @@ input {
   margin: 4px 0 0;
   color: var(--muted-foreground);
   font-size: 0.8125rem;
-}
-
-.requirements-status-copy {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 22px 0 18px;
-  line-height: 1.5;
 }
 
 .requirements-status {
@@ -5354,49 +5334,6 @@ input {
   padding: 8px 10px;
   color: var(--foreground);
   background: var(--surface);
-}
-
-.requirements-qr-panel {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 10px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  background: var(--muted);
-  text-align: center;
-}
-
-.requirements-qr-panel__title {
-  justify-self: stretch;
-  justify-content: center;
-}
-
-.requirements-qr-panel__title h3 {
-  font-size: 0.9375rem;
-}
-
-.patient-qr-symbol {
-  width: 124px;
-  height: 124px;
-  border: 8px solid white;
-  border-radius: 8px;
-  color: #172b21;
-  background: white;
-}
-
-.requirements-qr-panel > p {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 800;
-}
-
-.requirements-qr-panel > small {
-  max-width: 28ch;
-  color: var(--muted-foreground);
-  font-size: 0.6875rem;
-  line-height: 1.5;
 }
 
 .requirements-instructions {
@@ -5732,35 +5669,6 @@ input {
   outline-offset: 3px;
 }
 
-.onsite-existing-qr {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 2px 0;
-}
-
-.onsite-existing-qr .patient-qr-symbol {
-  width: 76px;
-  height: 76px;
-  flex: 0 0 auto;
-  border-width: 6px;
-}
-
-.onsite-existing-qr > span {
-  display: grid;
-  gap: 5px;
-}
-
-.onsite-existing-qr strong {
-  font-size: 0.8125rem;
-}
-
-.onsite-existing-qr small {
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
-
 .onsite-registration-disclaimer {
   margin: 0;
   color: var(--muted-foreground);
@@ -5805,31 +5713,6 @@ input {
   .requirements-overview {
     grid-template-columns: 1fr;
     padding: 18px;
-  }
-
-  .requirements-qr-panel {
-    grid-template-columns: auto 1fr;
-    justify-items: start;
-    align-items: center;
-    text-align: left;
-  }
-
-  .requirements-qr-panel__title {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  .requirements-qr-panel > p,
-  .requirements-qr-panel > small {
-    grid-column: 2;
-  }
-
-  .requirements-qr-panel > small {
-    align-self: start;
-  }
-
-  .patient-qr-symbol {
-    grid-row: span 2;
   }
 
   .requirements-instructions {

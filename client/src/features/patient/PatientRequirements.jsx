@@ -1,28 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, FileCheck2, QrCode } from 'lucide-react'
-import { patient, medicalRequirementPreviewStates } from './fixtures.js'
+import { ArrowRight, Check, FileCheck2 } from 'lucide-react'
+import { currentAcademicYear, medicalRequirementPreviewStates } from './fixtures.js'
 
 const requirementStatuses = Object.keys(medicalRequirementPreviewStates)
-
-export function ExistingStudentQrPreview() {
-  return (
-    <svg
-      className="patient-qr-symbol"
-      viewBox="0 0 21 21"
-      role="img"
-      aria-label="Fictional, non-scannable illustration of the student's existing QR code"
-    >
-      <rect width="21" height="21" fill="white" />
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M1 1h7v7H1zm2 2v3h3V3zm10-2h7v7h-7zm2 2v3h3V3zM1 13h7v7H1zm2 2v3h3v-3zm7-14h2v2h-2zm0 4h2v2h-2zm-1 3h3v2H9zm4 1h2v3h-2zm3-1h2v2h-2zm3 1h2v3h-2zm-9 4h2v2h-2zm3 1h2v2h-2zm3 1h2v2h-2zm-6 2h2v2h-2zm6 1h2v2h-2z"
-        clipRule="evenodd"
-      />
-    </svg>
-  )
-}
 
 function getStatusClass(status) {
   return status.toLowerCase().replaceAll(' ', '-')
@@ -35,8 +16,8 @@ export function PatientRequirements() {
   return (
     <div className="patient-page patient-requirements">
       <p className="patient-page-intro">
-        Medical requirements are submitted in person at the campus clinic each academic year. Online
-        document uploads are not part of this process.
+        Students must personally visit the campus clinic and submit their physical medical
+        requirements. Online document uploads are not accepted.
       </p>
       <section className="requirements-overview">
         <div className="requirements-overview__copy">
@@ -44,23 +25,27 @@ export function PatientRequirements() {
             <FileCheck2 size={22} aria-hidden="true" />
             <div>
               <h2>Current academic year</h2>
-              <p>Annual physical submission</p>
+              <p>{currentAcademicYear}</p>
             </div>
           </div>
-          <p className="requirements-status-copy" role="status" aria-live="polite">
-            <span className={`requirements-status requirements-status--${getStatusClass(status)}`}>
-              {status}
-            </span>
-            <span>{statusDetails.description}</span>
-          </p>
           <dl className="requirements-details">
+            <div>
+              <dt>Annual submission status</dt>
+              <dd role="status" aria-live="polite">
+                <span
+                  className={`requirements-status requirements-status--${getStatusClass(status)}`}
+                >
+                  {status}
+                </span>
+              </dd>
+            </div>
             <div>
               <dt>Submission date</dt>
               <dd>{statusDetails.submittedAt || 'Not submitted in this preview'}</dd>
             </div>
             <div>
-              <dt>Submission method</dt>
-              <dd>Bring physical documents to the campus clinic</dd>
+              <dt>Verification progress</dt>
+              <dd>{statusDetails.verificationProgress}</dd>
             </div>
           </dl>
           {import.meta.env.DEV ? (
@@ -78,17 +63,6 @@ export function PatientRequirements() {
             </label>
           ) : null}
         </div>
-        <div className="requirements-qr-panel">
-          <div className="requirements-qr-panel__title">
-            <QrCode size={18} aria-hidden="true" />
-            <h3>Existing patient QR</h3>
-          </div>
-          <ExistingStudentQrPreview />
-          <p>{patient.qrReference}</p>
-          <small>
-            Fictional preview only. The same student QR is used for later academic-year visits.
-          </small>
-        </div>
       </section>
 
       <section
@@ -96,10 +70,10 @@ export function PatientRequirements() {
         aria-labelledby="requirements-instructions-title"
       >
         <div>
-          <h2 id="requirements-instructions-title">Bring your documents in person</h2>
+          <h2 id="requirements-instructions-title">Annual submission instructions</h2>
           <p>
-            Visit the campus clinic with the physical documents requested for your submission.
-            Clinic personnel receive and verify them there.
+            Bring the physical medical requirements for this academic year to the campus clinic for
+            submission and verification.
           </p>
           <ol>
             <li>
@@ -112,22 +86,18 @@ export function PatientRequirements() {
               <span>
                 <Check size={15} aria-hidden="true" />
               </span>
-              Show your existing patient QR at the clinic.
-            </li>
-            <li>
-              <span>
-                <Check size={15} aria-hidden="true" />
-              </span>
-              Join the shared on-site queue for submission.
+              Submit the documents in person; online uploads are not accepted.
             </li>
           </ol>
-          <p className="requirements-follow-up">
-            Follow-up submissions use the same QR and on-site process. No new student identity or
-            annual QR code is created by this preview.
-          </p>
+          {status === 'Requires follow-up' ? (
+            <p className="requirements-follow-up">
+              Visit the campus clinic again and register through the shared clinic QR code to
+              receive a new queue number. No online appointment is required.
+            </p>
+          ) : null}
         </div>
         <Link className="requirements-registration-link" to="/clinic-registration-preview">
-          Open shared clinic registration preview <ArrowRight size={18} aria-hidden="true" />
+          Open shared registration preview <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </section>
       <p className="booking-preview-notice">

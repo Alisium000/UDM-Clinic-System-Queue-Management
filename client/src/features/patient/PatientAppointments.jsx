@@ -305,10 +305,13 @@ export function AppointmentDetails() {
   return (
     <div className="patient-page">
       <Link className="patient-back-link" to="/app-preview/patient/appointments"><ChevronLeft size={18} /> Appointments</Link>
-      <p className="patient-detail-subtitle">Reference {reference}</p>
+      <p className="patient-detail-subtitle">
+        Online appointment reference: {reference}. Students may use appointments and physical clinic
+        visits independently; physical visits use separate UDM-C queue numbers.
+      </p>
       <div className="appointment-detail-grid">
         <section className="detail-card"><h2>Visit information</h2><dl><div><dt>Date</dt><dd>Monday, January 28</dd></div><div><dt>Arrival window</dt><dd>{appointment.time}</dd></div><div><dt>Status</dt><dd><span className="patient-status patient-status--confirmed"><CheckCircle2 size={15} /> Confirmed</span></dd></div></dl></section>
-        <section className="detail-card"><h2>Check-in preview</h2><p>Non-scannable QR placeholder.</p><div className="qr-placeholder" aria-label="Non-scannable preview QR placeholder"><span /><span /><span /><span /></div><p>Manual reference: {reference}</p><Link className="button button--secondary" to={`/app-preview/patient/appointments/${reference}/check-in`}>Open check-in preview</Link></section>
+        <section className="detail-card"><h2>Appointment check-in</h2><p>One-time token preview for this appointment.</p><div className="qr-placeholder" aria-label="Non-scannable appointment token placeholder"><span /><span /><span /><span /></div><p>Manual reference: {reference}</p><Link className="button button--secondary" to={`/app-preview/patient/appointments/${reference}/check-in`}>Open check-in preview</Link></section>
       </div>
       <div className="detail-actions">
         <Link className="button button--secondary" to={`/app-preview/patient/appointments/${reference}/reschedule`}><Pencil size={16} /> Reschedule</Link>
@@ -337,7 +340,7 @@ export function CheckInPage() {
   const [state, setState] = useState('Available')
   return (
     <div className="patient-page"><Link className="patient-back-link" to={`/app-preview/patient/appointments/${reference}`}><ChevronLeft size={18} /> Appointment details</Link>
-      <section className="checkin-card"><div className="qr-placeholder qr-placeholder--large" aria-label="Non-scannable preview QR"><span /><span /><span /><span /></div><p><strong>Token status:</strong> {state}</p><label htmlFor="qr-state">Preview state</label><select id="qr-state" value={state} onChange={(event) => setState(event.target.value)}>{['Available', 'Not yet available', 'Expired', 'Already used', 'Invalid', 'Unavailable'].map((item) => <option key={item}>{item}</option>)}</select><p>Use the manual reference if QR check-in is unavailable. No personal information is encoded.</p></section>
+      <section className="checkin-card"><div className="qr-placeholder qr-placeholder--large" aria-label="Non-scannable appointment check-in token placeholder"><span /><span /><span /><span /></div><p><strong>Appointment token status:</strong> {state}</p><label htmlFor="qr-state">Preview state</label><select id="qr-state" value={state} onChange={(event) => setState(event.target.value)}>{['Available', 'Not yet available', 'Expired', 'Already used', 'Invalid', 'Unavailable'].map((item) => <option key={item}>{item}</option>)}</select><p>This one-time preview token is for appointment {reference}; it is not a permanent student QR code and contains no personal information.</p></section>
     </div>
   )
 }
