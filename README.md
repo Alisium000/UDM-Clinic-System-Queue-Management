@@ -53,7 +53,7 @@ route and is not linked from production builds.
 ## Phase 03.04-03.05 Application Shell Preview
 
 Start the frontend and open `http://localhost:5173/app-preview/patient`.
-The preview includes a shared application shell, development-only role navigation, desktop sidebar,
+The preview includes a shared application shell, a three-role development-only selector, desktop sidebar,
 mobile drawer, account menu, page primitives and reusable component examples.
 
 Development-only role routes:
@@ -61,9 +61,8 @@ Development-only role routes:
 - `http://localhost:5173/app-preview/patient`
 - `http://localhost:5173/app-preview/personnel`
 - `http://localhost:5173/app-preview/admin`
-- `http://localhost:5173/app-preview/super-admin`
 
-These routes are lazy-loaded and excluded from production navigation. The role selector does not
+These three role routes are lazy-loaded and excluded from production navigation. The role selector does not
 implement authentication or authorization. Real route protection and backend permission enforcement
 belong to Phase 04 and later functional phases.
 
@@ -94,12 +93,18 @@ official logo is claimed.
 Inter and Plus Jakarta Sans are self-hosted in `client/public/fonts/`. Their SIL Open Font License
 notice is stored alongside the WOFF2 assets.
 
-## Phase 03.07 Complete Patient Portal Frontend
+## Phase 03.07 Patient Portal and Shared Registration Previews
 
 The development-only patient portal is available at `http://localhost:5173/app-preview/patient`.
 It includes overview, appointment management and booking previews, appointment details,
-rescheduling and check-in previews, My Queue, virtual walk-in, visit history, notifications and
-account settings.
+rescheduling and check-in previews, My Queue, virtual walk-in, limited patient-facing visit summaries,
+annual in-person medical requirements and student QR preview, events and announcements, notifications
+and account settings. The patient portal sample represents a fictional UDM student.
+
+The shared on-site registration preview is available at
+`http://localhost:5173/clinic-registration-preview`. It demonstrates UDM students and non-student
+admission applicants using a shared UDM-C queue format; applicants do not need a portal account.
+The displayed UDM-C reference is fixed fictional sample content, not an assigned queue number.
 
 Fictional preview routes:
 
@@ -113,12 +118,16 @@ Fictional preview routes:
 - `/app-preview/patient/queue/join`
 - `/app-preview/patient/history`
 - `/app-preview/patient/history/:reference`
+- `/app-preview/patient/requirements`
+- `/app-preview/patient/events`
 - `/app-preview/patient/notifications`
 - `/app-preview/patient/settings`
+- `/clinic-registration-preview`
 
 These routes do not authenticate users or perform clinic operations. They use fictional records and
-clearly marked frontend-only simulated interactions. Patient preview routes remain excluded from
-production route navigation.
+clearly marked frontend-only simulated interactions. The existing student QR is represented by a
+non-scannable illustration; no QR is generated or replaced. Patient and shared registration preview
+routes remain excluded from production route navigation.
 
 ## Verification
 
@@ -195,6 +204,6 @@ The technical direction of PD-001 through PD-024 is approved as the Phase 02 pro
 Actual UDM clinic procedures, institutional policies and exact configurable values remain pending approval.
 The architecture freeze does not authorize database implementation or the start of Phase 03.
 
-These artifacts are proposed documentation, not implemented application functionality. No Prisma models,
-database tables, migrations, authentication, queue logic, or frontend and backend features have been created
-by these phases.
+These artifacts document approved academic-project scope. The development-only frontend previews are
+fictional demonstrations, not operational functionality. No Prisma models, database tables, migrations,
+authentication, persisted queue logic, or clinic-operation API endpoints have been implemented.

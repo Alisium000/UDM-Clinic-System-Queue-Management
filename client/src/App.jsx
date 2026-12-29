@@ -15,6 +15,13 @@ const ApplicationPreview = import.meta.env.DEV
       })),
     )
   : null
+const OnsiteRegistrationPreview = import.meta.env.DEV
+  ? lazy(() =>
+      import('./features/patient/OnsiteRegistrationPreview.jsx').then((module) => ({
+        default: module.OnsiteRegistrationPreview,
+      })),
+    )
+  : null
 
 const LoginPage = lazy(() =>
   import('./pages/account/LoginPage.jsx').then((module) => ({ default: module.LoginPage })),
@@ -92,27 +99,45 @@ function FoundationApp() {
             </div>
             <div className="portal-preview-grid">
               <Link className="portal-preview-card" to="/app-preview/patient">
-                <span><strong>Patient portal</strong><small>Completed preview</small></span>
+                <span>
+                  <strong>Patient portal</strong>
+                  <small>Completed preview</small>
+                </span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="portal-preview-card" to="/clinic-registration-preview">
+                <span>
+                  <strong>Shared clinic registration</strong>
+                  <small>Fictional on-site queue preview</small>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link className="portal-preview-card" to="/app-preview/personnel">
-                <span><strong>Clinic personnel portal</strong><small>Completed preview</small></span>
+                <span>
+                  <strong>Clinic personnel portal</strong>
+                  <small>Completed preview</small>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link className="portal-preview-card" to="/app-preview/admin">
-                <span><strong>Clinic administrator portal</strong><small>Under development</small></span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link className="portal-preview-card" to="/app-preview/super-admin">
-                <span><strong>Super administrator portal</strong><small>Under development</small></span>
+                <span>
+                  <strong>Clinic administrator portal</strong>
+                  <small>Under development</small>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link className="portal-preview-card" to="/login">
-                <span><strong>Account access</strong><small>Completed preview</small></span>
+                <span>
+                  <strong>Account access</strong>
+                  <small>Completed preview</small>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
               <Link className="portal-preview-card" to="/design-preview">
-                <span><strong>Design foundation</strong><small>Completed preview</small></span>
+                <span>
+                  <strong>Design foundation</strong>
+                  <small>Completed preview</small>
+                </span>
                 <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -166,6 +191,16 @@ function App() {
             element={
               <Suspense fallback={<main className="preview-loading">Loading preview...</main>}>
                 <DesignPreview />
+              </Suspense>
+            }
+          />
+        ) : null}
+        {import.meta.env.DEV ? (
+          <Route
+            path="/clinic-registration-preview"
+            element={
+              <Suspense fallback={<main className="preview-loading">Loading preview…</main>}>
+                <OnsiteRegistrationPreview />
               </Suspense>
             }
           />

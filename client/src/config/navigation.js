@@ -21,7 +21,6 @@ export const roleLabels = {
   patient: 'Patient',
   personnel: 'Clinic Personnel',
   admin: 'Clinic Administrator',
-  superAdmin: 'Super Administrator',
 }
 
 export const navigationByRole = {
@@ -29,17 +28,26 @@ export const navigationByRole = {
     {
       label: 'Main',
       items: [
-        { label: 'Overview', icon: LayoutDashboard, to: '/app-preview/patient' },
+        { label: 'Dashboard', icon: LayoutDashboard, to: '/app-preview/patient' },
         { label: 'Appointments', icon: CalendarDays, to: '/app-preview/patient/appointments' },
-        { label: 'My queue', icon: TicketCheck, to: '/app-preview/patient/queue' },
-        { label: 'Visit history', icon: History, to: '/app-preview/patient/history' },
+        { label: 'Medical history', icon: History, to: '/app-preview/patient/history' },
+        {
+          label: 'Medical requirements & QR',
+          icon: TicketCheck,
+          to: '/app-preview/patient/requirements',
+        },
+        {
+          label: 'Events & announcements',
+          icon: CalendarDays,
+          to: '/app-preview/patient/events',
+        },
       ],
     },
     {
       label: 'Account',
       items: [
         { label: 'Notifications', icon: Bell, to: '/app-preview/patient/notifications' },
-        { label: 'Account & settings', icon: Settings, to: '/app-preview/patient/settings' },
+        { label: 'Profile & settings', icon: Settings, to: '/app-preview/patient/settings' },
       ],
     },
   ],
@@ -62,35 +70,22 @@ export const navigationByRole = {
       items: [
         { label: 'Overview', icon: LayoutDashboard, to: '/app-preview/admin' },
         { label: 'Accounts & registration', icon: Users, to: '/app-preview/admin/accounts' },
+        {
+          label: 'Administrator accounts',
+          icon: UserCog,
+          to: '/app-preview/admin/administrator-accounts',
+        },
         { label: 'Clinic services', icon: Building2, to: '/app-preview/admin/services' },
         { label: 'Schedules & capacity', icon: CalendarDays, to: '/app-preview/admin/schedules' },
         { label: 'Personnel permissions', icon: ShieldCheck, to: '/app-preview/admin/permissions' },
+        {
+          label: 'Administrator privileges',
+          icon: ShieldCheck,
+          to: '/app-preview/admin/administrator-privileges',
+        },
         { label: 'Reports & analytics', icon: BarChart3, to: '/app-preview/admin/reports' },
         { label: 'Audit access', icon: ScrollText, to: '/app-preview/admin/audit' },
         { label: 'System settings', icon: Settings, to: '/app-preview/admin/settings' },
-      ],
-    },
-  ],
-  superAdmin: [
-    {
-      label: 'Administration',
-      items: [
-        { label: 'Overview', icon: LayoutDashboard, to: '/app-preview/super-admin' },
-        { label: 'Administrator accounts', icon: UserCog, to: '/app-preview/super-admin/accounts' },
-        { label: 'Clinic services', icon: Building2, to: '/app-preview/super-admin/services' },
-        {
-          label: 'Schedules & capacity',
-          icon: CalendarDays,
-          to: '/app-preview/super-admin/schedules',
-        },
-        {
-          label: 'Global permissions',
-          icon: ShieldCheck,
-          to: '/app-preview/super-admin/permissions',
-        },
-        { label: 'Reports & analytics', icon: BarChart3, to: '/app-preview/super-admin/reports' },
-        { label: 'Authorized audit', icon: ScrollText, to: '/app-preview/super-admin/audit' },
-        { label: 'System settings', icon: Settings, to: '/app-preview/super-admin/settings' },
       ],
     },
   ],

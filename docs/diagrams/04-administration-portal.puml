@@ -3,7 +3,6 @@ left to right direction
 title Diagram 04 - Administration Portal Use Cases
 
 actor "ACT-003\nClinic Administrator" as ClinicAdmin
-actor "ACT-004\nSuper Administrator" as SuperAdmin
 
 rectangle "UDM Clinic Appointment and Queue Management System" {
   usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
@@ -22,7 +21,6 @@ rectangle "UDM Clinic Appointment and Queue Management System" {
 }
 
 ClinicAdmin --> UC001
-SuperAdmin --> UC001
 ClinicAdmin --> UC003
 ClinicAdmin --> UC004
 ClinicAdmin --> UC005
@@ -34,7 +32,6 @@ ClinicAdmin --> UC043
 ClinicAdmin --> UC046
 ClinicAdmin --> UC045
 
-SuperAdmin --> UC042
-SuperAdmin --> UC044
-SuperAdmin --> UC045
+ClinicAdmin --> UC042
+ClinicAdmin --> UC044
 @enduml

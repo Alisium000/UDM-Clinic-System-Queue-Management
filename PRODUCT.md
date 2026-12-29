@@ -8,8 +8,11 @@ web
 
 ## Users
 
-The system serves Universidad de Manila clinic staff and students or patients through role-specific
-portals, with a public queue viewer for an internal application display.
+The system has exactly three authenticated roles: Patient, Clinic Personnel, and Clinic Administrator.
+The current patient portal preview demonstrates a fictional UDM student. A non-student admission
+applicant appears only as a visitor category in the shared on-site registration preview; this does
+not create an applicant portal or a fourth role. A Public Queue Viewer is a supporting unauthenticated
+viewer, not a system role.
 
 ## Product Purpose
 
@@ -20,15 +23,16 @@ friction, and remain accessible in light or dark working environments.
 ## Operating Context
 
 Clinical operations may involve reception desks, staff workstations, shared displays, mobile devices,
-and varying ambient-light conditions. The approved first implementation is a frontend foundation,
-not a complete portal or live clinic workflow.
+and varying ambient-light conditions. The repository includes development-only frontend previews,
+including student portal and shared on-site registration examples. These are not live clinic workflows.
 
 ## Capabilities and Constraints
 
 The approved stack is React, Vite, JavaScript/JSX, Tailwind CSS, React Router, Lucide React,
-Express, Prisma, PostgreSQL, and Socket.IO. This phase establishes visual identity and theme
-foundation only. Authentication, appointments, queues, database models, migrations, API routes,
-Socket.IO behavior, and complete portals are explicitly out of scope.
+Express, Prisma, PostgreSQL, and Socket.IO. Frontend previews use fictional data and local-only
+simulation. Authentication, real appointments and queues, requirement submissions, database models,
+migrations, operational API routes, Socket.IO behavior, and persisted clinic workflows remain out of
+scope.
 
 ## Brand Commitments
 

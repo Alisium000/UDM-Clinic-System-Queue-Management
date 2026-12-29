@@ -7,7 +7,6 @@ skinparam shadowing false
 actor "Patient" as Patient
 actor "Clinic Personnel" as Personnel
 actor "Clinic Administrator" as Admin
-actor "Super Administrator" as SuperAdmin
 actor "Public Queue Viewer" as Public
 
 rectangle "UDM Clinic System" {
@@ -56,13 +55,10 @@ Admin --> P2 : Registration and directory decisions
 P2 --> Admin : Registration review records
 Admin --> P3 : Service and schedule configuration
 P3 --> Admin : Configuration status
-Admin --> P10 : Account, permission and settings requests
+Admin --> P10 : Account, permission, and clinic/system settings requests
 P10 --> Admin : Administrative and audit views
 Admin --> P9 : Reporting requests
 P9 --> Admin : Aggregate reports
-
-SuperAdmin --> P10 : Global setting and privilege requests
-P10 --> SuperAdmin : Authorized administrative status
 
 Public --> P7 : Public display request
 P7 --> Public : Privacy-safe public status

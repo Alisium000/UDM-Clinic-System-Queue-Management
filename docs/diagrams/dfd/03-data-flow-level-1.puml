@@ -6,7 +6,6 @@ skinparam shadowing false
 actor "Patient" as Patient
 actor "Clinic Personnel" as Personnel
 actor "Clinic Administrator" as Admin
-actor "Super Administrator" as SuperAdmin
 actor "Public Queue Viewer" as Public
 
 rectangle "1.0 Identity and Registration" {
@@ -105,7 +104,7 @@ D5 --> 2_8 : Public-safe state
 Admin --> 3_1 : Directory maintenance
 3_1 --> D2 : Directory record
 D2 --> 3_1 : Directory status
-Admin --> 3_2 : Permission request
+Admin --> 3_2 : Administrator account and permission request
 3_2 --> D1 : Permission change
 3_2 --> 3_6 : Permission audit
 
@@ -125,11 +124,9 @@ D5 --> 3_5 : Aggregate source
 D6 --> 3_5 : Aggregate source
 3_5 --> Admin : Aggregated report
 
+Admin --> 3_6 : Authorized audit request
 3_6 --> D6 : Audit entry
 D6 --> 3_6 : Authorized audit view
-
-SuperAdmin --> 3_2 : Administrator privilege request
-SuperAdmin --> 3_6 : Audit request
-3_6 --> SuperAdmin : Authorized system audit
+3_6 --> Admin : Authorized audit results
 
 @enduml

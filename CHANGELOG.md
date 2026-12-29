@@ -1,9 +1,24 @@
 # Changelog
 
+## Unreleased - Student Portal and Shared Registration Previews
+
+- Added student medical-requirement status, existing QR illustration, annual in-person guidance, and shared clinic registration preview.
+- Added fictional clinic events, announcements, and limited patient-facing visit summaries.
+- Reworked the patient overview to surface appointment, requirements, notification, event, and history previews without claiming live clinic availability.
+- Kept UDM-C on-site registration and STU appointment references separate; the shared UDM-C example is fixed preview data.
+- No applicant portal, authentication, document upload, database persistence, real QR, appointment booking, or queue assignment was implemented.
+
+## Unreleased - Three-Role Administration Model
+
+- Removed the retired administrator preview, route access, selector option, and navigation.
+- Consolidated the existing administrator preview responsibilities under Clinic Administrator.
+- Updated product, role, requirements, and architecture documentation to the three-role model.
+- No database role implementation, user records, models, or migrations exist or were changed.
+
 ## Unreleased - Development Role Switcher
 
 - Added a compact development-only role selector to the shared application header.
-- Added direct Patient, Clinic Personnel, Clinic Administrator and Super Administrator preview switching.
+- Added direct Patient, Clinic Personnel and Clinic Administrator preview switching.
 - Updated the temporary homepage with a Portal Previews section and completed/development status labels.
 - Preserved sidebar, breadcrumb, account presentation, theme and sidebar preferences during role changes.
 - Kept preview switching excluded from production routes and modules.
@@ -61,7 +76,7 @@
 ## Unreleased - Phase 03.04-03.05 Application Shell
 
 - Added a reusable application shell with desktop sidebar, top header, breadcrumbs and page header.
-- Added centralized patient, personnel, administrator and super-administrator navigation configurations.
+- Added centralized patient, personnel and clinic administrator navigation configurations.
 - Added persisted collapsed-sidebar preference and a responsive, focus-managed mobile drawer.
 - Added account menu, dialog, form field, alert, empty-state and table foundation examples.
 - Added development-only application preview routes with fictional role selection.

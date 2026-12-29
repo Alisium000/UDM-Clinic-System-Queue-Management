@@ -32,9 +32,8 @@ urgent administrative cases, permitted visit records, and assigned notifications
 
 ### Administration portal
 
-Clinic administrators receive account, directory, personnel, service, schedule, capacity, reporting, and
-audit capabilities within their authority. Super administrators receive administrator-privilege and
-global-setting capabilities without implicit clinic operational access.
+Clinic Administrators receive account, directory, personnel, service, schedule, capacity, reporting,
+audit, administrator-privilege, and system-setting capabilities within their authorized scope.
 
 ### Public interface
 

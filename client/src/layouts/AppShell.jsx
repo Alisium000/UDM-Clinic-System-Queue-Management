@@ -20,18 +20,11 @@ const previewRoles = [
     shortLabel: 'Admin',
     to: '/app-preview/admin',
   },
-  {
-    value: 'superAdmin',
-    label: 'Super Administrator',
-    shortLabel: 'Super Admin',
-    to: '/app-preview/super-admin',
-  },
 ]
 
 function readPreviewRole(pathname) {
   if (pathname.startsWith('/app-preview/personnel')) return 'personnel'
   if (pathname.startsWith('/app-preview/admin')) return 'admin'
-  if (pathname.startsWith('/app-preview/super-admin')) return 'superAdmin'
   if (pathname.startsWith('/app-preview/patient')) return 'patient'
   return 'patient'
 }
@@ -83,13 +76,16 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
     if (to === '/app-preview/patient') return pathname === to
     if (to === '/app-preview/personnel') return pathname === to
     if (to === '/app-preview/admin') return pathname === to
-    if (to === '/app-preview/super-admin') return pathname === to
-    if (to.includes('/appointments')) return pathname === to || pathname.startsWith('/app-preview/patient/appointments/')
-    if (pathname.startsWith('/app-preview/personnel')) return pathname === to || pathname.startsWith(`${to}/`)
-    if (pathname.startsWith('/app-preview/admin')) return pathname === to || pathname.startsWith(`${to}/`)
-    if (pathname.startsWith('/app-preview/super-admin')) return pathname === to || pathname.startsWith(`${to}/`)
-    if (to.includes('/queue')) return pathname === to || pathname.startsWith('/app-preview/patient/queue/')
-    if (to.includes('/history')) return pathname === to || pathname.startsWith('/app-preview/patient/history/')
+    if (to.includes('/appointments'))
+      return pathname === to || pathname.startsWith('/app-preview/patient/appointments/')
+    if (pathname.startsWith('/app-preview/personnel'))
+      return pathname === to || pathname.startsWith(`${to}/`)
+    if (pathname.startsWith('/app-preview/admin'))
+      return pathname === to || pathname.startsWith(`${to}/`)
+    if (to.includes('/queue'))
+      return pathname === to || pathname.startsWith('/app-preview/patient/queue/')
+    if (to.includes('/history'))
+      return pathname === to || pathname.startsWith('/app-preview/patient/history/')
     return pathname === to
   }
   return (
@@ -111,7 +107,10 @@ function NavigationList({ groups, collapsed = false, onNavigate }) {
               <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
               {!collapsed ? <span>{label}</span> : null}
               {label === 'Notifications' && unreadCount > 0 ? (
-                <span className="navigation-notification-badge" aria-label={`${unreadCount} unread notifications`}>
+                <span
+                  className="navigation-notification-badge"
+                  aria-label={`${unreadCount} unread notifications`}
+                >
                   {unreadCount}
                 </span>
               ) : null}
@@ -171,14 +170,11 @@ export function AppShell({
   const notifications = useNotifications()
   const unreadCount = notifications.filter((item) => item.unread).length
   const { pathname } = useLocation()
-  const activePreviewRoute =
-    pathname.startsWith('/app-preview/personnel')
-      ? '/app-preview/personnel'
-      : pathname.startsWith('/app-preview/admin')
-        ? '/app-preview/admin'
-        : pathname.startsWith('/app-preview/super-admin')
-          ? '/app-preview/super-admin'
-          : '/app-preview/patient'
+  const activePreviewRoute = pathname.startsWith('/app-preview/personnel')
+    ? '/app-preview/personnel'
+    : pathname.startsWith('/app-preview/admin')
+      ? '/app-preview/admin'
+      : '/app-preview/patient'
 
   useEffect(() => {
     try {
@@ -272,9 +268,16 @@ export function AppShell({
           >
             {collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
           </button>
-          <Link className="app-mobile-brand" to={activePreviewRoute} aria-label="UDM Clinic portal preview">
+          <Link
+            className="app-mobile-brand"
+            to={activePreviewRoute}
+            aria-label="UDM Clinic portal preview"
+          >
             <span aria-hidden="true">UDM</span>
-            <span><strong>UDM Clinic</strong><small>Patient portal</small></span>
+            <span>
+              <strong>UDM Clinic</strong>
+              <small>Patient portal</small>
+            </span>
           </Link>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             {breadcrumbs.map((item, index) => (
@@ -297,7 +300,9 @@ export function AppShell({
               to={activePreviewRoute}
             >
               <Bell size={19} />
-              {unreadCount > 0 ? <span className="header-notification-badge">{unreadCount}</span> : null}
+              {unreadCount > 0 ? (
+                <span className="header-notification-badge">{unreadCount}</span>
+              ) : null}
             </Link>
             <Link
               className="icon-button app-header-account"

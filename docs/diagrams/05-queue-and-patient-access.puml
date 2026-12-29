@@ -4,7 +4,7 @@ title Diagram 05 - Queue and Patient Access Use Cases
 
 actor "ACT-001\nPatient" as Patient
 actor "ACT-002\nClinic Personnel" as Personnel
-actor "ACT-005\nPublic Queue Viewer" as PublicViewer
+actor "ACT-004\nPublic Queue Viewer" as PublicViewer
 
 rectangle "UDM Clinic Appointment and Queue Management System" {
   usecase "UC-011\nBook\nAppointment" as UC011

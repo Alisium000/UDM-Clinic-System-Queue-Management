@@ -21,22 +21,28 @@ representative desktop and mobile widths and in light and dark themes.
 ## Phase 03.07 Patient Portal
 
 The patient portal is a development-only frontend preview under `/app-preview/patient`. It preserves
-the reusable application shell and uses fictional identity, appointment, queue and visit data.
+the reusable application shell and uses fictional student identity, appointment, visit, requirement,
+event and notification data.
 
-The overview recreates the approved desktop and mobile reference direction: compact forest-green
-branding, an editorial greeting, clinic availability, distinctive appointment and walk-in action
-cards, and paired next-visit and queue panels. Original inline SVG artwork provides restrained
-organic clinic and waiting-area decoration.
+The overview retains the forest-green and sage direction with a time-aware greeting, appointment
+booking entry, annual in-person medical-requirement status, the existing student QR preview, and
+recent clinic updates. It does not show live clinic hours or imply real-time availability.
 
 Patient pages share consistent semantic tokens, self-hosted typography, 44px controls, visible
 focus states, semantic status text, and responsive card/list presentations. The route inventory
-includes overview, appointment management and booking, rescheduling and check-in previews,
-My Queue, virtual walk-in, visit history, notifications and account settings.
+includes overview, appointment management and calendar booking, rescheduling and check-in previews,
+My Queue, virtual walk-in, limited patient-facing visit summaries, annual medical requirements and QR,
+events and announcements, notifications and account settings.
+
+The development-only shared registration preview at `/clinic-registration-preview` demonstrates
+students and non-student admission applicants using a shared UDM-C on-site queue format. Its sample
+reference is fixed and fictional. The student QR illustration is not scannable and does not issue or
+replace a QR. No applicant portal or account is created.
 
 Fictional preview interactions must not be interpreted as server-confirmed clinic transactions.
-Booking, rescheduling, cancellation, queue joining, notification reads and preference controls are
-frontend-only simulations. Exact operational values and policies remain pending institutional
-approval and are not implemented.
+Booking, rescheduling, cancellation, queue joining, requirement statuses, shared registration,
+notification reads and preference controls are frontend-only simulations. No data is submitted or
+persisted. Exact operational values and policies remain pending institutional approval.
 
 ## Phase 03.01-03.03 Visual Foundation
 
@@ -133,8 +139,8 @@ production routing, and demonstrates palette, typography, surfaces, controls, fo
 loading, empty and error states.
 
 The temporary homepage and shared application header also provide development-only portal switching.
-The role selector navigates among `/app-preview/patient`, `/app-preview/personnel`,
-`/app-preview/admin` and `/app-preview/super-admin` while preserving theme and sidebar preferences.
+The role selector navigates among `/app-preview/patient`, `/app-preview/personnel` and
+`/app-preview/admin` while preserving theme and sidebar preferences.
 
 ### Phase 03.01.1 refinement measurements
 
@@ -196,9 +202,9 @@ The shared shell uses one composed `AppShell` for every preview role. Desktop na
 appears below 960px, contains the same navigation configuration, dismisses with Escape or backdrop,
 manages focus and locks page scrolling while open.
 
-Navigation is centralized in `client/src/config/navigation.js`. Patient, clinic personnel,
-clinic administrator and super-administrator labels reconcile against approved use cases and
-preserve the public queue viewer outside authentication roles.
+Navigation is centralized in `client/src/config/navigation.js`. Patient, clinic personnel and clinic
+administrator labels reconcile against the three approved roles and keep the public queue viewer
+outside authentication roles.
 
 Minimal reusable primitives include the existing button and status indicator plus form-field,
 alert, empty-state, dialog and icon-button conventions. Native HTML semantics and native dialog

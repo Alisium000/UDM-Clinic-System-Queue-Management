@@ -35,24 +35,16 @@ service-restricted where assigned.
 
 ### ACT-003 — Clinic Administrator
 
-An authorized clinic-level administrator. Responsibilities include patient and registration account
-management, university directory records, personnel accounts and permitted permissions, clinic
-services and schedules, admission and capacity settings, reports, and clinic-level settings.
-
-Clinic administrators do not automatically receive confidential health information or
-super-administrator privileges.
-
-### ACT-004 — Super Administrator
-
-A system-wide administrator responsible for administrator accounts, authorized administrative
-privileges, global security and system settings, and authorized system-wide audit access.
-
-Super administrators do not automatically inherit clinic personnel operations or unrestricted patient
-information access.
+An authorized administrator responsible for patient and registration account management, university
+directory records, personnel accounts and permissions, clinic services and schedules, admission and
+capacity settings, reports, clinic and system settings, administrator accounts and privileges, and
+authorized audit access. Administrative actions remain subject to approved permissions, scope checks,
+and auditing. This role does not imply unrestricted access to confidential patient information or
+clinic personnel operations.
 
 ## Supporting Human Actor
 
-### ACT-005 — Public Queue Viewer
+### ACT-004 — Public Queue Viewer
 
 A person viewing the privacy-safe public queue interface. This actor can view only approved queue
 numbers and service or delay status. Public Queue Viewer is not an authenticated account role, does
@@ -62,27 +54,31 @@ The public queue display itself is an internal application interface inside the 
 It is not a separate external UML actor. Public Queue Viewer is the supporting human actor associated
 with viewing that approved interface.
 
+The development-only shared on-site registration preview includes a non-student admission applicant
+as a visitor category alongside a UDM student. This does not create an authenticated actor, portal,
+or account role. Its fixed UDM-C reference is fictional and is not a queue assignment or a clinic
+procedure.
+
 No external SMS gateway, email provider, payment system, hospital system, or AI diagnosis actor is
 included. Internal database, framework, real-time transport, notification, and estimation components
 remain inside the system boundary.
 
 ## Classification and Specialization
 
-| Actor | Classification | Rationale |
-| --- | --- | --- |
-| ACT-001 Patient | Primary human actor | Directly initiates patient portal goals. |
-| ACT-002 Clinic Personnel | Primary human actor | Directly initiates authorized operational goals. |
-| ACT-003 Clinic Administrator | Primary human actor | Directly initiates clinic administration goals. |
-| ACT-004 Super Administrator | Primary human actor | Directly initiates system-wide administration goals. |
-| ACT-005 Public Queue Viewer | Supporting human actor | Views only the privacy-safe public interface; no account or authorization role. |
+| Actor                        | Classification         | Rationale                                                                       |
+| ---------------------------- | ---------------------- | ------------------------------------------------------------------------------- |
+| ACT-001 Patient              | Primary human actor    | Directly initiates patient portal goals.                                        |
+| ACT-002 Clinic Personnel     | Primary human actor    | Directly initiates authorized operational goals.                                |
+| ACT-003 Clinic Administrator | Primary human actor    | Directly initiates clinic administration goals.                                 |
+| ACT-004 Public Queue Viewer  | Supporting human actor | Views only the privacy-safe public interface; no account or authorization role. |
 
 Student, faculty, and university employee are patient categories, not actors. Physician, dentist,
-nurse, clinic assistant, and custom permission profiles are not actors. No generalization is used:
-super administrator is not modeled as an unrestricted subtype of clinic administrator, and
-administrators do not inherit clinic personnel operations automatically.
+nurse, clinic assistant, and custom permission profiles are not actors. No actor generalization is
+used. Administrative authority belongs to the single Clinic Administrator role; permissions still
+limit access to approved administrative functions and scopes.
 
 ## Portal Relationships
 
 The unified login routes an authenticated account to the patient, clinic personnel, or administration
-portal according to role and permissions. Clinic administrator and super administrator share the
-administration portal but have distinct authorized boundaries.
+portal according to role and permissions. Clinic Administrator is the only administrative role and
+holds the approved clinic and system administration responsibilities.

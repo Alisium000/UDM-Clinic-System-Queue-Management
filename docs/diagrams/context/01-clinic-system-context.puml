@@ -6,8 +6,7 @@ left to right direction
 actor "Patient\n(ACT-001)" as Patient
 actor "Clinic Personnel\n(ACT-002)" as Personnel
 actor "Clinic Administrator\n(ACT-003)" as Admin
-actor "Super Administrator\n(ACT-004)" as SuperAdmin
-actor "Public Queue Viewer\n(ACT-005)" as PublicViewer
+actor "Public Queue Viewer\n(ACT-004)" as PublicViewer
 
 rectangle "UDM Clinic Appointment and Queue\nManagement System" as System {
 }
@@ -18,11 +17,8 @@ System --> Patient : Authorized portal information,\nstatus updates, estimates,\
 Personnel --> System : Operational appointments,\nwalk-ins, check-in, urgent cases,\nqueue actions, visit records
 System --> Personnel : Authorized queue and\noperational information
 
-Admin --> System : Accounts, directory, personnel,\nservices, schedules, capacity,\nreports, audit review
-System --> Admin : Administrative status,\naggregates, audit views
-
-SuperAdmin --> System : Administrator privileges,\nglobal settings, audit review
-System --> SuperAdmin : System-wide authorized status\nand audit views
+Admin --> System : Accounts, directory, personnel,\nservices, schedules, capacity,\nadministrator privileges, system settings,\nreports, audit review
+System --> Admin : Administrative status,\naggregates, authorized audit views
 
 PublicViewer --> System : Requests public display page
 System --> PublicViewer : Privacy-safe queue numbers,\nservice and delay status

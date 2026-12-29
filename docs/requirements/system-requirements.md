@@ -5,7 +5,9 @@
 The UDM Clinic Appointment and Queue Management System is a responsive web-based academic project
 for Universidad de Manila. It supports clinic access, advance appointments, walk-in participation,
 physical queue operations, and administrative management for eligible students, faculty, and
-university employees.
+university employees. The current patient portal frontend preview demonstrates a UDM student. A
+non-student admission applicant appears only as a visitor category in a development-only shared
+on-site registration preview, not as a separate account role or portal.
 
 ## Objectives
 
@@ -17,21 +19,24 @@ university employees.
 
 ## Intended Users
 
-| Actor                | Scope                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------- |
-| Patient              | Eligible enrolled or employed university patients using the patient portal            |
-| Clinic personnel     | Authorized users operating appointments, check-in, and queue workflows                |
-| Clinic administrator | Users managing patient accounts, personnel, services, schedules, and clinic reporting |
-| Super administrator  | Users managing administrator privileges and system-wide configuration                 |
-| Public queue viewer | Supporting human viewer of a privacy-safe browser display inside the application        |
+| Actor                | Scope                                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Patient              | Eligible enrolled or employed university patients using the patient portal                                        |
+| Clinic personnel     | Authorized users operating appointments, check-in, and queue workflows                                            |
+| Clinic administrator | Users managing clinic operations, accounts, permissions, administrator privileges, system settings, and reporting |
+| Public queue viewer  | Supporting human viewer of a privacy-safe browser display inside the application                                  |
 
-Patient categories (student, faculty, and university employee) are distinct from system roles.
+Patient categories (student, faculty, and university employee) are distinct from system roles. The
+development preview's admission-applicant category is not an authenticated user role and does not
+change the approved system-wide eligibility rules.
 
 ## System Boundaries
 
 The approved system is an appointment and queue management application, not a complete electronic
-medical records system. It manages administrative visit records only. Clinical urgency decisions
-remain with appropriately qualified personnel.
+medical records system. It manages administrative visit records only. A limited patient-facing
+summary may show service, date, attending personnel, status, and a brief nonclinical summary; detailed
+clinical notes and full medical histories are out of scope. Clinical urgency decisions remain with
+appropriately qualified personnel.
 
 ## Approved Modules
 
@@ -47,7 +52,7 @@ remain with appropriately qualified personnel.
 10. Waiting-time estimation
 11. Congestion analytics
 12. Personnel permissions
-13. Administrative hierarchy
+13. Administration and permissions
 14. Notifications
 15. Administrative visit records
 16. Audit logging

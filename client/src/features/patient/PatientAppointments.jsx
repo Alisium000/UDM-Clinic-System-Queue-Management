@@ -3,13 +3,51 @@ import { Link, useParams } from 'react-router-dom'
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Pencil, X } from 'lucide-react'
 import { Button } from '../../components/ui/Button.jsx'
 import { Dialog } from '../../components/ui/Dialog.jsx'
-import { FormField } from '../../components/ui/FormField.jsx'
-import { appointments, appointment } from './fixtures.js'
+import {
+  appointment,
+  appointmentAvailability,
+  appointmentServices,
+  appointments,
+} from './fixtures.js'
 
-const services = [
-  { name: 'General consultation', description: 'Fictional preview service', availability: 'Available', confirmation: 'Automatic preview' },
-  { name: 'Medical certificate review', description: 'Fictional preview service', availability: 'Limited', confirmation: 'Manual preview' },
-]
+const previewMonth = new Date(2027, 0, 1)
+const weekdayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+function getDateKey(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
+}
+
+function getDateAvailability(serviceId, date) {
+  if (date.getDay() === 0) return { status: 'closed', slots: [], sunday: true }
+
+  const record = appointmentAvailability[serviceId]?.[getDateKey(date)]
+  if (!record) return { status: 'closed', slots: [] }
+  if (record.closed) return { status: 'closed', slots: record.slots }
+
+  const remainingAppointments = record.slots.reduce((total, slot) => total + slot.remaining, 0)
+  const availableSlots = record.slots.filter((slot) => slot.remaining > 0).length
+  if (remainingAppointments === 0) return { status: 'fully-booked', slots: record.slots }
+  if (availableSlots === 1 || remainingAppointments <= 2) {
+    return { status: 'limited', slots: record.slots, remainingAppointments }
+  }
+  return { status: 'available', slots: record.slots, remainingAppointments }
+}
+
+function formatBookingDate(dateKey) {
+  const [year, month, day] = dateKey.split('-').map(Number)
+  return new Intl.DateTimeFormat('en-PH', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date(year, month - 1, day))
+}
+
+function changeMonth(date, offset) {
+  return new Date(date.getFullYear(), date.getMonth() + offset, 1)
+}
 
 export function PatientAppointments() {
   const [tab, setTab] = useState('upcoming')
@@ -55,76 +93,207 @@ export function AppointmentBooking() {
   const [step, setStep] = useState(1)
   const [service, setService] = useState('')
   const [date, setDate] = useState('')
-  const [window, setWindow] = useState('')
-  const [reason, setReason] = useState('')
+  const [timeSlotId, setTimeSlotId] = useState('')
   const [error, setError] = useState('')
+  const [month, setMonth] = useState(() => new Date(previewMonth))
 
   const advance = () => {
     if (step === 1 && !service) return setError('Choose a fictional service to continue.')
-    if (step === 2 && (!date || !window)) return setError('Choose a date and arrival window.')
+    if (step === 2 && (!date || !timeSlotId || !selectedSlot || selectedSlot.remaining < 1)) {
+      return setError('Choose an available date and time to continue.')
+    }
     setError('')
     setStep((value) => Math.min(value + 1, 4))
   }
+
+  const serviceDetails = appointmentServices.find((item) => item.id === service)
+  const dateDetails = date ? formatBookingDate(date) : ''
+  const selectedAvailability = date
+    ? getDateAvailability(service, new Date(`${date}T12:00:00`))
+    : null
+  const selectedSlot = selectedAvailability?.slots.find((slot) => slot.id === timeSlotId)
+  const monthLabel = new Intl.DateTimeFormat('en-PH', { month: 'long', year: 'numeric' }).format(
+    month,
+  )
+  const year = month.getFullYear()
+  const monthIndex = month.getMonth()
+  const leadingDays = (new Date(year, monthIndex, 1).getDay() + 6) % 7
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate()
+  const calendarCells = [
+    ...Array.from({ length: leadingDays }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, index) => index + 1),
+  ]
+  while (calendarCells.length % 7 !== 0) calendarCells.push(null)
 
   return (
     <div className="patient-page patient-booking">
       <Link className="patient-back-link" to="/app-preview/patient/appointments"><ChevronLeft size={18} /> Appointments</Link>
       <ol className="booking-progress" aria-label="Booking progress">
-        {['Service', 'Date & window', 'Review', 'Preview'].map((label, index) => (
+        {['Service', 'Date & time', 'Review', 'Preview'].map((label, index) => (
           <li key={label} className={step === index + 1 ? 'is-current' : step > index + 1 ? 'is-complete' : ''}><span>{index + 1}</span>{label}</li>
         ))}
       </ol>
       {error ? <div className="patient-inline-error" role="alert">{error}</div> : null}
+      <p className="booking-preview-notice" role="note">Fictional availability preview. Dates and capacity are examples, not live clinic data; this flow does not reserve a real appointment.</p>
       {step === 1 ? (
         <section className="booking-section">
-          <h2>Choose a service</h2>
+          <h2>Choose a clinic service</h2>
           <div className="service-selector">
-            {services.map((item) => (
-              <label className={`service-option${service === item.name ? ' is-selected' : ''}`} key={item.name}>
-                <input type="radio" name="service" value={item.name} checked={service === item.name} onChange={() => setService(item.name)} />
-                <span><strong>{item.name}</strong><small>{item.description}</small><em>{item.availability} - {item.confirmation}</em></span>
+            {appointmentServices.map((item) => (
+              <label className={`service-option${service === item.id ? ' is-selected' : ''}`} key={item.id}>
+                <input
+                  type="radio"
+                  name="service"
+                  value={item.id}
+                  checked={service === item.id}
+                  onChange={() => {
+                    setService(item.id)
+                    setDate('')
+                    setTimeSlotId('')
+                    setError('')
+                  }}
+                />
+                <span><strong>{item.name}</strong><small>{item.description}</small><em>Appointment reference prefix: STU</em></span>
               </label>
             ))}
           </div>
         </section>
       ) : null}
       {step === 2 ? (
-        <section className="booking-section">
-          <h2>Choose date and arrival window</h2>
-          <div className="booking-fields">
-            <FormField label="Fictional date" htmlFor="booking-date">
-              <input id="booking-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
-            </FormField>
-            <fieldset className="window-selector"><legend>Arrival window</legend>
-              {['9:00 AM - 9:30 AM', '10:30 AM - 11:00 AM', '1:30 PM - 2:00 PM'].map((item) => (
-                <label key={item} className={window === item ? 'is-selected' : ''}>
-                  <input type="radio" name="window" checked={window === item} onChange={() => setWindow(item)} />
-                  {item}
-                </label>
-              ))}
-            </fieldset>
+        <section className="booking-section booking-date-section">
+          <h2>Choose an available date and time</h2>
+          <p className="booking-service-name">Service: <strong>{serviceDetails?.name}</strong></p>
+          <div className="booking-calendar">
+            <div className="booking-calendar__header">
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Previous month"
+                onClick={() => {
+                  setMonth((value) => changeMonth(value, -1))
+                  setDate('')
+                  setTimeSlotId('')
+                }}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <h3 aria-live="polite">{monthLabel}</h3>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Next month"
+                onClick={() => {
+                  setMonth((value) => changeMonth(value, 1))
+                  setDate('')
+                  setTimeSlotId('')
+                }}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+            <div className="booking-calendar__weekdays" aria-hidden="true">
+              {weekdayLabels.map((label) => <span key={label}>{label}</span>)}
+            </div>
+            <div className="booking-calendar__days" role="group" aria-label={`Appointment dates for ${monthLabel}`}>
+              {calendarCells.map((day, index) => {
+                if (!day) {
+                  return <span className="booking-calendar__empty" aria-hidden="true" key={`empty-${index}`} />
+                }
+                const dayDate = new Date(year, monthIndex, day)
+                const dayKey = getDateKey(dayDate)
+                const availability = getDateAvailability(service, dayDate)
+                const selected = date === dayKey
+                const dayLabel = new Intl.DateTimeFormat('en-PH', {
+                  weekday: 'long',
+                  month: 'long',
+                  day: 'numeric',
+                }).format(dayDate)
+                const statusLabel = availability.status === 'fully-booked'
+                  ? 'fully booked'
+                  : availability.status === 'closed'
+                    ? availability.sunday
+                      ? 'closed, UDM does not operate on Sundays'
+                      : 'closed, no preview availability'
+                    : `${availability.remainingAppointments} appointments remaining`
+                const statusText = availability.status === 'fully-booked'
+                  ? 'Full'
+                  : availability.status === 'closed'
+                    ? 'Closed'
+                    : availability.status === 'limited'
+                      ? 'Limited'
+                      : `${availability.remainingAppointments} left`
+
+                return (
+                  <button
+                    className={`booking-calendar__day booking-calendar__day--${availability.status}${selected ? ' is-selected' : ''}`}
+                    type="button"
+                    key={dayKey}
+                    disabled={availability.status === 'fully-booked' || availability.status === 'closed'}
+                    aria-label={`${dayLabel}, ${statusLabel}`}
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setDate(dayKey)
+                      setTimeSlotId('')
+                      setError('')
+                    }}
+                  >
+                    <span>{day}</span>
+                    <small>{statusText}</small>
+                  </button>
+                )
+              })}
+            </div>
+            <ul className="booking-calendar__legend" aria-label="Date availability key">
+              <li><span className="booking-calendar__legend-mark booking-calendar__legend-mark--available" />Available</li>
+              <li><span className="booking-calendar__legend-mark booking-calendar__legend-mark--limited" />Limited</li>
+              <li><span className="booking-calendar__legend-mark booking-calendar__legend-mark--full" />Fully booked</li>
+              <li><span className="booking-calendar__legend-mark booking-calendar__legend-mark--closed" />Closed</li>
+            </ul>
           </div>
-          <FormField label="General visit reason (optional)" htmlFor="booking-reason" description="Use only minimal fictional information.">
-            <input id="booking-reason" value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Example: general health concern" />
-          </FormField>
+          {date ? (
+            <fieldset className="window-selector booking-time-selector">
+              <legend>Available times for {dateDetails}</legend>
+              {selectedAvailability.slots.length > 0 ? selectedAvailability.slots.map((slot) => {
+                const full = slot.remaining === 0
+                return (
+                  <label
+                    key={slot.id}
+                    className={`${timeSlotId === slot.id ? 'is-selected' : ''}${full ? ' is-disabled' : ''}`}
+                  >
+                    <input
+                      type="radio"
+                      name="appointment-time"
+                      value={slot.id}
+                      disabled={full}
+                      checked={timeSlotId === slot.id}
+                      onChange={() => setTimeSlotId(slot.id)}
+                    />
+                    <span>{slot.start} - {slot.end}</span>
+                    <small>{full ? 'Fully booked' : `${slot.remaining} of ${slot.capacity} appointments remaining`}</small>
+                  </label>
+                )
+              }) : <p>No appointments are available for this date.</p>}
+            </fieldset>
+          ) : <p className="booking-calendar__hint">Select an available date to see its appointment times and remaining capacity.</p>}
         </section>
       ) : null}
       {step === 3 ? (
         <section className="booking-section booking-review">
-          <h2>Review information</h2>
-          <dl><div><dt>Service</dt><dd>{service}</dd></div><div><dt>Date</dt><dd>{date || 'January 28 preview date'}</dd></div><div><dt>Arrival window</dt><dd>{window}</dd></div></dl>
-          <p>Arrival windows indicate admission timing and are not guaranteed consultation times.</p>
+          <h2>Review your appointment</h2>
+          <dl><div><dt>Service</dt><dd>{serviceDetails?.name}</dd></div><div><dt>Date</dt><dd>{dateDetails}</dd></div><div><dt>Time</dt><dd>{selectedSlot?.start} - {selectedSlot?.end}</dd></div><div><dt>Remaining capacity in this time</dt><dd>{selectedSlot?.remaining} of {selectedSlot?.capacity}</dd></div></dl>
+          <p>This appointment reference is separate from the shared UDM-C on-site queue.</p>
         </section>
       ) : null}
       {step === 4 ? (
         <section className="booking-section">
-          <h2>Preview confirmation</h2>
-          <div className="patient-preview-result"><CheckCircle2 size={24} /><div><strong>Automatically confirmed preview</strong><p>This is a simulated result and has not been sent to a server.</p></div></div>
+          <h2>Appointment preview</h2>
+          <div className="patient-preview-result"><CheckCircle2 size={24} /><div><strong>Fictional appointment reference: STU-001</strong><p>No appointment was submitted or reserved. Actual availability and concurrent booking protection must be enforced by the future server and database.</p></div></div>
+          <p>STU-001 is an appointment reference example. Physical clinic registration uses the separate UDM-C sequence.</p>
         </section>
       ) : null}
       <div className="booking-actions">
         {step > 1 ? <Button variant="secondary" onClick={() => setStep((value) => value - 1)}>Back</Button> : null}
-        {step < 4 ? <Button onClick={advance}>{step === 3 ? 'Preview confirmation' : 'Continue'}</Button> : <Link className="button" to="/app-preview/patient/appointments">Return to appointments</Link>}
+        {step < 4 ? <Button onClick={advance}>{step === 3 ? 'Show confirmation preview' : 'Continue'}</Button> : <Link className="button" to="/app-preview/patient/appointments">Return to appointments</Link>}
       </div>
     </div>
   )

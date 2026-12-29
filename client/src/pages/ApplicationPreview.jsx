@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { AppShell } from '../layouts/AppShell.jsx'
 import { navigationByRole, roleLabels } from '../config/navigation.js'
 import { Button } from '../components/ui/Button.jsx'
@@ -9,6 +9,8 @@ import { FormField } from '../components/ui/FormField.jsx'
 import { Dialog } from '../components/ui/Dialog.jsx'
 import { StatusIndicator } from '../components/ui/StatusIndicator.jsx'
 import { PatientOverview } from '../features/patient/PatientOverview.jsx'
+import { PatientRequirements } from '../features/patient/PatientRequirements.jsx'
+import { PatientEvents } from '../features/patient/PatientEvents.jsx'
 import {
   AppointmentBooking,
   AppointmentDetails,
@@ -31,7 +33,6 @@ const roleRoutes = {
   patient: 'Overview',
   personnel: 'Overview',
   admin: 'Overview',
-  'super-admin': 'Overview',
 }
 
 function ComponentPreview() {
@@ -165,7 +166,10 @@ function ComponentPreview() {
 export function ApplicationPreview() {
   const { role = 'patient' } = useParams()
   const location = useLocation()
-  const roleKey = role === 'super-admin' ? 'superAdmin' : role
+  if (!Object.hasOwn(roleLabels, role)) {
+    return <Navigate to="/app-preview/patient" replace />
+  }
+  const roleKey = role
   const groups = navigationByRole[roleKey] || navigationByRole.patient
   const roleLabel = roleLabels[roleKey] || roleLabels.patient
   const navLabel = roleRoutes[role] || 'Overview'
@@ -202,7 +206,9 @@ export function ApplicationPreview() {
         <div className="personnel-empty-page">
           <h1>Page not found</h1>
           <p>This personnel preview route is not available.</p>
-          <Link className="button" to="/app-preview/personnel">Return to overview</Link>
+          <Link className="button" to="/app-preview/personnel">
+            Return to overview
+          </Link>
         </div>
       )
     }
@@ -251,7 +257,11 @@ export function ApplicationPreview() {
     } else if (path.endsWith('/appointments')) {
       title = 'Appointments'
       description = 'Review upcoming and previous appointment previews.'
-      actions = <Link className="button" to="/app-preview/patient/appointments/book">Book an appointment</Link>
+      actions = (
+        <Link className="button" to="/app-preview/patient/appointments/book">
+          Book an appointment
+        </Link>
+      )
       content = <PatientAppointments />
     } else if (path.endsWith('/queue/join')) {
       title = 'Join the queue'
@@ -260,16 +270,28 @@ export function ApplicationPreview() {
     } else if (path.endsWith('/queue')) {
       title = 'My queue'
       description = 'Preview queue state and check-in guidance.'
-      actions = <Link className="button" to="/app-preview/patient/queue/join">Join a virtual walk-in</Link>
+      actions = (
+        <Link className="button" to="/app-preview/patient/queue/join">
+          Join a virtual walk-in
+        </Link>
+      )
       content = <PatientQueue />
     } else if (path.includes('/history/')) {
       title = 'Visit details'
-      description = 'Administrative visit-record preview.'
+      description = 'Limited patient-facing visit summary preview.'
       content = <VisitDetails />
     } else if (path.endsWith('/history')) {
       title = 'Visit history'
-      description = 'Review fictional completed or cancelled visits.'
+      description = 'Review limited, fictional patient-facing visit summaries.'
       content = <PatientHistory />
+    } else if (path.endsWith('/requirements')) {
+      title = 'Medical requirements & QR'
+      description = 'Review annual in-person submission guidance and an existing student QR preview.'
+      content = <PatientRequirements />
+    } else if (path.endsWith('/events')) {
+      title = 'Events & announcements'
+      description = 'Review fictional clinic events and announcements.'
+      content = <PatientEvents />
     } else if (path.endsWith('/notifications')) {
       title = 'Notifications'
       description = 'Fictional appointment, queue and clinic updates.'
@@ -284,7 +306,9 @@ export function ApplicationPreview() {
         <div className="patient-page">
           <h1>Page not found</h1>
           <p>This preview route is not available.</p>
-          <Link className="button" to="/app-preview/patient">Return to overview</Link>
+          <Link className="button" to="/app-preview/patient">
+            Return to overview
+          </Link>
         </div>
       )
     }
@@ -295,10 +319,7 @@ export function ApplicationPreview() {
         groups={groups}
         accountName="Alex Dimas"
         accountRole="Student"
-        breadcrumbs={[
-          { label: 'Patient portal', to: '/app-preview/patient' },
-          { label: title },
-        ]}
+        breadcrumbs={[{ label: 'Patient portal', to: '/app-preview/patient' }, { label: title }]}
         title={title === 'Overview' ? undefined : title}
         description={description || undefined}
         actions={actions}
@@ -312,13 +333,7 @@ export function ApplicationPreview() {
     <AppShell
       roleLabel={roleLabel}
       groups={groups}
-      accountName={
-        roleKey === 'admin'
-          ? 'Clinic Administrator'
-          : roleKey === 'superAdmin'
-            ? 'Super Administrator'
-            : 'Sample User'
-      }
+      accountName={roleKey === 'admin' ? 'Clinic Administrator' : 'Sample User'}
       accountRole={roleLabel}
       breadcrumbs={[
         { label: 'Application preview', to: '/app-preview/patient' },

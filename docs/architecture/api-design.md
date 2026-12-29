@@ -41,35 +41,35 @@ Error responses use:
 
 ## Proposed endpoint groups
 
-| Area | Proposed operations |
-| --- | --- |
-| Authentication | `POST /auth/login`, `POST /auth/logout`, `GET /auth/session`, `POST /auth/recovery`, `POST /auth/recovery/confirm` |
-| Registration | `POST /registrations`, `GET /registrations/:id`, `POST /registrations/:id/decision`, `POST /registrations/:id/activate` |
-| Directory | `GET /directory/records`, `POST /directory/records`, `POST /directory/import`, `PATCH /directory/records/:id` |
-| Accounts | `GET /accounts`, `PATCH /accounts/:id/status`, `PATCH /accounts/:id/profile` |
-| Services | `GET /services`, `POST /services`, `PATCH /services/:id`, `GET /services/:id/schedules`, `PUT /services/:id/schedules`, `POST /services/:id/schedule-exceptions` |
-| Appointments | `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `POST /appointments/:id/cancel`, `POST /appointments/:id/reschedule`, `POST /appointments/:id/check-in` |
-| Queues | `GET /queues/:serviceId/current`, `POST /services/:serviceId/walk-ins/physical`, `POST /services/:serviceId/walk-ins/virtual`, `POST /queue-entries/:id/call`, `POST /queue-entries/:id/skip`, `POST /queue-entries/:id/recall`, `POST /queue-entries/:id/complete`, `POST /queue-entries/:id/priority`, `POST /queues/:serviceId/pause`, `POST /queues/:serviceId/resume` |
-| Check-in | `POST /check-in/passes`, `POST /check-in/qr`, `POST /check-in/manual` |
-| Urgent cases | `POST /urgent-cases`, `PATCH /urgent-cases/:id`, `POST /urgent-cases/:id/complete` |
-| Notifications | `GET /notifications`, `PATCH /notifications/:id/read`, `GET /notification-preferences`, `PUT /notification-preferences` |
-| Visits | `POST /visits`, `GET /visits/:id`, `GET /visits/mine`, `GET /visits/authorized` |
-| Administration | `GET /permissions`, `PUT /personnel/:id/permissions`, `PUT /administrators/:id/privileges` |
-| Reports | `GET /reports/congestion`, `GET /audit-logs` |
-| Public queue | `GET /public/queue` |
+| Area           | Proposed operations                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication | `POST /auth/login`, `POST /auth/logout`, `GET /auth/session`, `POST /auth/recovery`, `POST /auth/recovery/confirm`                                                                                                                                                                                                                                                         |
+| Registration   | `POST /registrations`, `GET /registrations/:id`, `POST /registrations/:id/decision`, `POST /registrations/:id/activate`                                                                                                                                                                                                                                                    |
+| Directory      | `GET /directory/records`, `POST /directory/records`, `POST /directory/import`, `PATCH /directory/records/:id`                                                                                                                                                                                                                                                              |
+| Accounts       | `GET /accounts`, `PATCH /accounts/:id/status`, `PATCH /accounts/:id/profile`                                                                                                                                                                                                                                                                                               |
+| Services       | `GET /services`, `POST /services`, `PATCH /services/:id`, `GET /services/:id/schedules`, `PUT /services/:id/schedules`, `POST /services/:id/schedule-exceptions`                                                                                                                                                                                                           |
+| Appointments   | `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `POST /appointments/:id/cancel`, `POST /appointments/:id/reschedule`, `POST /appointments/:id/check-in`                                                                                                                                                                                   |
+| Queues         | `GET /queues/:serviceId/current`, `POST /services/:serviceId/walk-ins/physical`, `POST /services/:serviceId/walk-ins/virtual`, `POST /queue-entries/:id/call`, `POST /queue-entries/:id/skip`, `POST /queue-entries/:id/recall`, `POST /queue-entries/:id/complete`, `POST /queue-entries/:id/priority`, `POST /queues/:serviceId/pause`, `POST /queues/:serviceId/resume` |
+| Check-in       | `POST /check-in/passes`, `POST /check-in/qr`, `POST /check-in/manual`                                                                                                                                                                                                                                                                                                      |
+| Urgent cases   | `POST /urgent-cases`, `PATCH /urgent-cases/:id`, `POST /urgent-cases/:id/complete`                                                                                                                                                                                                                                                                                         |
+| Notifications  | `GET /notifications`, `PATCH /notifications/:id/read`, `GET /notification-preferences`, `PUT /notification-preferences`                                                                                                                                                                                                                                                    |
+| Visits         | `POST /visits`, `GET /visits/:id`, `GET /visits/mine`, `GET /visits/authorized`                                                                                                                                                                                                                                                                                            |
+| Administration | `GET /permissions`, `PUT /personnel/:id/permissions`, `PUT /administrators/:id/privileges`                                                                                                                                                                                                                                                                                 |
+| Reports        | `GET /reports/congestion`, `GET /audit-logs`                                                                                                                                                                                                                                                                                                                               |
+| Public queue   | `GET /public/queue`                                                                                                                                                                                                                                                                                                                                                        |
 
 The exact endpoint set requires implementation-phase validation against use cases and authorization tests.
 
 ## Authorization matrix
 
-| Operation type | Minimum server guard |
-| --- | --- |
-| Patient own records | Authenticated patient, account ownership, active account |
-| Appointment and virtual walk-in | Active patient and eligible service scope |
-| Clinic personnel action | Assigned role or granular permission, service scope |
-| Clinic administration | Clinic-administrator authority and audit context |
-| Super-administrator action | Super-administrator authority for global privilege scope |
-| Public queue | No account data, no privileged fields, public display projection |
+| Operation type                   | Minimum server guard                                                        |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| Patient own records              | Authenticated patient, account ownership, active account                    |
+| Appointment and virtual walk-in  | Active patient and eligible service scope                                   |
+| Clinic personnel action          | Assigned role or granular permission, service scope                         |
+| Clinic administration            | Clinic-administrator authority and audit context                            |
+| Clinic and system administration | Authorized Clinic Administrator role and applicable permission/scope checks |
+| Public queue                     | No account data, no privileged fields, public display projection            |
 
 ## Concurrency rules
 

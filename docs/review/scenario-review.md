@@ -34,7 +34,7 @@ operational details. Realtime public rooms use the same privacy-safe payload.
 ## Permission escalation
 
 Account roles and granular service-specific permissions are separate. Administrative actions are audited
-and clinic and super-administrator authorities remain distinct.
+and the Clinic Administrator holds the approved clinic and system administration responsibilities.
 
 ## Reporting
 

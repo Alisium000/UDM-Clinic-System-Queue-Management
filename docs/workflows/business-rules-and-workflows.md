@@ -83,10 +83,10 @@ numbers and service or delay status; names and identifiers are excluded.
 
 ## Administrative Operations
 
-Clinic administrators manage directory, patient accounts, personnel scope, clinic services, schedules,
-reporting, and authorized clinic settings. Super administrators manage administrator authority and
-global system settings. Both authority boundaries are audited and remain distinct. Sensitive permission
-changes use authorization, confirmation, and audit records.
+Clinic Administrators manage directory and patient accounts, personnel scope, clinic services,
+schedules, reporting, administrator accounts and privileges, and authorized clinic and system
+settings. The role consolidates the administrative responsibilities under one approved role; sensitive
+changes remain subject to authorization, scope checks, confirmation where appropriate, and audit records.
 
 Administrative visit records contain only permitted identity, service, general reason, status, and
 responsible-personnel information. Detailed clinical notes, diagnoses, prescriptions, and histories are
@@ -94,15 +94,15 @@ excluded.
 
 ## Workflow Cross References
 
-| Workflow | Primary use cases | Related requirements | Pending decisions |
-| --- | --- | --- | --- |
-| Authentication and registration | UC-001 to UC-005 | FR-001 to FR-013 | PD-003 to PD-006 |
-| Services and schedules | UC-006 to UC-009 | FR-014 to FR-020 | PD-001 |
-| Appointment lifecycle | UC-010 to UC-016 | FR-021 to FR-031 | PD-007 to PD-009 |
-| Walk-in and queue | UC-017 to UC-026 | FR-032 to FR-057 | PD-010 to PD-013 |
-| Urgent cases | UC-027 to UC-029 | FR-051 to FR-057 | PD-002 |
-| QR check-in | UC-030 to UC-032 | FR-058 to FR-064 | PD-014 |
-| Public queue and estimation | UC-019 to UC-020, UC-025 | FR-038, FR-065 to FR-074 | PD-015 to PD-016 |
-| Notifications | UC-033 to UC-035 | FR-088 to FR-095 | PD-019 |
-| Visit records | UC-036 to UC-037 | FR-096 to FR-101 | PD-022 |
-| Administration and analytics | UC-038 to UC-046 | FR-075 to FR-087, FR-102 to FR-106 | PD-017 to PD-024 |
+| Workflow                        | Primary use cases        | Related requirements               | Pending decisions |
+| ------------------------------- | ------------------------ | ---------------------------------- | ----------------- |
+| Authentication and registration | UC-001 to UC-005         | FR-001 to FR-013                   | PD-003 to PD-006  |
+| Services and schedules          | UC-006 to UC-009         | FR-014 to FR-020                   | PD-001            |
+| Appointment lifecycle           | UC-010 to UC-016         | FR-021 to FR-031                   | PD-007 to PD-009  |
+| Walk-in and queue               | UC-017 to UC-026         | FR-032 to FR-057                   | PD-010 to PD-013  |
+| Urgent cases                    | UC-027 to UC-029         | FR-051 to FR-057                   | PD-002            |
+| QR check-in                     | UC-030 to UC-032         | FR-058 to FR-064                   | PD-014            |
+| Public queue and estimation     | UC-019 to UC-020, UC-025 | FR-038, FR-065 to FR-074           | PD-015 to PD-016  |
+| Notifications                   | UC-033 to UC-035         | FR-088 to FR-095                   | PD-019            |
+| Visit records                   | UC-036 to UC-037         | FR-096 to FR-101                   | PD-022            |
+| Administration and analytics    | UC-038 to UC-046         | FR-075 to FR-087, FR-102 to FR-106 | PD-017 to PD-024  |

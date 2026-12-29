@@ -5,8 +5,7 @@ title Diagram 01 - Overall System Use Case Diagram
 actor "ACT-001\nPatient" as Patient
 actor "ACT-002\nClinic Personnel" as Personnel
 actor "ACT-003\nClinic Administrator" as ClinicAdmin
-actor "ACT-004\nSuper Administrator" as SuperAdmin
-actor "ACT-005\nPublic Queue Viewer" as PublicViewer
+actor "ACT-004\nPublic Queue Viewer" as PublicViewer
 
 rectangle "UDM Clinic Appointment and Queue Management System" {
   usecase "UC-001\nAuthenticate and\nAccess Portal" as UC001
@@ -31,7 +30,6 @@ rectangle "UDM Clinic Appointment and Queue Management System" {
 Patient --> UC001
 Personnel --> UC001
 ClinicAdmin --> UC001
-SuperAdmin --> UC001
 
 Patient --> UC002
 Patient --> UC006
@@ -51,9 +49,8 @@ ClinicAdmin --> UC043
 ClinicAdmin --> UC045
 ClinicAdmin --> UC046
 
-SuperAdmin --> UC042
-SuperAdmin --> UC044
-SuperAdmin --> UC045
+ClinicAdmin --> UC042
+ClinicAdmin --> UC044
 
 PublicViewer --> UC025
 @enduml

@@ -23,7 +23,7 @@ baseline remains the 46-use-case catalog. No workflow finalizes a pending instit
 ## 2. Authentication and portal access
 
 - Trigger: An account submits credentials through the unified login.
-- Actors: Patient, clinic personnel, clinic administrator, super administrator.
+- Actors: Patient, clinic personnel, Clinic Administrator.
 - Preconditions: Valid account status is available.
 - Main flow: Validate credentials, retrieve active roles and permissions, create server-managed session,
   and route to permitted portal.
@@ -170,14 +170,14 @@ baseline remains the 46-use-case catalog. No workflow finalizes a pending instit
 
 ## 13. Account and permission administration
 
-- Trigger: Authorized clinic or super administrator changes account or permission state.
+- Trigger: Authorized Clinic Administrator changes account or permission state.
 - Main flow: Validate authority and target scope, apply account status or permission assignment, revoke
   affected sessions where policy requires, and write audit.
-- Alternatives: Clinic personnel account, patient account, clinic administrator, super administrator,
-  service-scoped permission, permission template.
+- Alternatives: Clinic personnel account, patient account, administrator account, service-scoped
+  permission, permission template.
 - Exceptions: Unauthorized escalation, scope mismatch, self-privilege attempt, invalid target.
 - State transitions: Account active/suspended/reactivated; permission assigned/revoked.
-- Authorization: Clinic admins manage approved clinic scope; super admins manage administrator privileges.
+- Authorization: Clinic Administrator manages approved clinic and system scope.
 - Data changes: Account, Role, AccountRole, Permission, PermissionAssignment, Session, AuditLog.
 - Postcondition: User access and privilege audit reflect the same transaction.
 - Decisions: PD-017, PD-018.

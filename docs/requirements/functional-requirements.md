@@ -15,16 +15,16 @@ not resolve detailed business-rule design.
 
 ## FR-006 to FR-013: Registration and Identity Verification
 
-| ID     | Requirement                                                      | Actors                                    | Priority | Status   | Acceptance Criteria                                                                                | Related Rules |
-| ------ | ---------------------------------------------------------------- | ----------------------------------------- | -------- | -------- | -------------------------------------------------------------------------------------------------- | ------------- |
-| FR-006 | Support preloaded university directory records.                  | Administrator                             | High     | Approved | Authorized administrators can identify records that are preloaded but not yet claimed.             | BR-004        |
-| FR-007 | Support authorized CSV directory import.                         | Administrator                             | High     | Approved | An authorized import process adds directory records without automatically granting accounts.       | BR-004        |
-| FR-008 | Support authorized manual directory record creation and review.  | Administrator                             | High     | Approved | Staff with authority can create or review records for manual registration review.                  | BR-004        |
-| FR-009 | Verify applicant identity against an existing university record. | Patient, Administrator                    | High     | Approved | A matching process is supported, while unresolved matches enter review.                            | BR-005        |
-| FR-010 | Support registration approval or rejection.                      | Administrator                             | High     | Approved | A reviewer can approve or reject a request with a recorded outcome.                                | BR-004        |
-| FR-011 | Support account activation, suspension, and reactivation.        | Administrator                             | High     | Approved | Authorized status changes affect subsequent access and are auditable.                              | BR-006        |
-| FR-012 | Prevent duplicate identities and accounts.                       | All users, Administrator                  | High     | Approved | The system detects duplicate or conflicting identity attempts for review.                          | BR-004        |
-| FR-013 | Restrict assignment of privileged roles.                         | Clinic administrator, Super administrator | High     | Approved | Only an authorized super or clinic administrator role level can assign permitted privileged roles. | BR-007        |
+| ID     | Requirement                                                      | Actors                   | Priority | Status   | Acceptance Criteria                                                                          | Related Rules |
+| ------ | ---------------------------------------------------------------- | ------------------------ | -------- | -------- | -------------------------------------------------------------------------------------------- | ------------- |
+| FR-006 | Support preloaded university directory records.                  | Administrator            | High     | Approved | Authorized administrators can identify records that are preloaded but not yet claimed.       | BR-004        |
+| FR-007 | Support authorized CSV directory import.                         | Administrator            | High     | Approved | An authorized import process adds directory records without automatically granting accounts. | BR-004        |
+| FR-008 | Support authorized manual directory record creation and review.  | Administrator            | High     | Approved | Staff with authority can create or review records for manual registration review.            | BR-004        |
+| FR-009 | Verify applicant identity against an existing university record. | Patient, Administrator   | High     | Approved | A matching process is supported, while unresolved matches enter review.                      | BR-005        |
+| FR-010 | Support registration approval or rejection.                      | Administrator            | High     | Approved | A reviewer can approve or reject a request with a recorded outcome.                          | BR-004        |
+| FR-011 | Support account activation, suspension, and reactivation.        | Administrator            | High     | Approved | Authorized status changes affect subsequent access and are auditable.                        | BR-006        |
+| FR-012 | Prevent duplicate identities and accounts.                       | All users, Administrator | High     | Approved | The system detects duplicate or conflicting identity attempts for review.                    | BR-004        |
+| FR-013 | Restrict assignment of privileged roles.                         | Clinic administrator     | High     | Approved | Only an authorized Clinic Administrator can assign permitted roles and permissions.          | BR-007        |
 
 ## FR-014 to FR-020: Dynamic Clinic Services
 
@@ -139,16 +139,16 @@ not resolve detailed business-rule design.
 
 ## FR-080 to FR-087: Permissions and Administration
 
-| ID     | Requirement                                                                 | Actors                                    | Priority | Status   | Acceptance Criteria                                                              | Related Rules |
-| ------ | --------------------------------------------------------------------------- | ----------------------------------------- | -------- | -------- | -------------------------------------------------------------------------------- | ------------- |
-| FR-080 | Use granular role-based access control for clinic personnel.                | Administrator, Clinic personnel           | High     | Approved | Backend authorization checks each protected action and resource scope.           | BR-036        |
-| FR-081 | Provide predefined personnel permission templates with customization.       | Administrator                             | High     | Approved | Authorized administrators can assign or customize approved permission templates. | BR-036        |
-| FR-082 | Prevent personnel from granting themselves additional privileges.           | Clinic personnel                          | High     | Approved | Self-service privilege escalation is rejected.                                   | BR-036        |
-| FR-083 | Audit sensitive personnel permission changes.                               | Administrator                             | High     | Approved | Permission changes identify the actor, affected account, and change.             | BR-037        |
-| FR-084 | Support service-specific personnel access restrictions.                     | Administrator, Clinic personnel           | High     | Approved | Personnel cannot operate outside assigned services where restrictions apply.     | BR-036        |
-| FR-085 | Revoke authorized access when an account is suspended.                      | Administrator, System                     | High     | Approved | Suspended accounts cannot perform protected actions or retain active sessions.   | BR-006        |
-| FR-086 | Support clinic and super administrator authority levels.                    | Administrator                             | High     | Approved | Each administrator level is enforced by backend authorization boundaries.        | BR-038        |
-| FR-087 | Prevent clinic administrators from granting super-administrator privileges. | Clinic administrator, Super administrator | High     | Approved | Only an authorized super administrator can manage higher authority.              | BR-038        |
+| ID     | Requirement                                                                               | Actors                          | Priority | Status   | Acceptance Criteria                                                                         | Related Rules |
+| ------ | ----------------------------------------------------------------------------------------- | ------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------- | ------------- |
+| FR-080 | Use granular role-based access control for clinic personnel.                              | Administrator, Clinic personnel | High     | Approved | Backend authorization checks each protected action and resource scope.                      | BR-036        |
+| FR-081 | Provide predefined personnel permission templates with customization.                     | Administrator                   | High     | Approved | Authorized administrators can assign or customize approved permission templates.            | BR-036        |
+| FR-082 | Prevent personnel from granting themselves additional privileges.                         | Clinic personnel                | High     | Approved | Self-service privilege escalation is rejected.                                              | BR-036        |
+| FR-083 | Audit sensitive personnel permission changes.                                             | Administrator                   | High     | Approved | Permission changes identify the actor, affected account, and change.                        | BR-037        |
+| FR-084 | Support service-specific personnel access restrictions.                                   | Administrator, Clinic personnel | High     | Approved | Personnel cannot operate outside assigned services where restrictions apply.                | BR-036        |
+| FR-085 | Revoke authorized access when an account is suspended.                                    | Administrator, System           | High     | Approved | Suspended accounts cannot perform protected actions or retain active sessions.              | BR-006        |
+| FR-086 | Assign clinic and system administration responsibilities to Clinic Administrator.         | Clinic administrator            | High     | Approved | The Clinic Administrator role supports approved clinic and system administration functions. | BR-038        |
+| FR-087 | Restrict administrator account and privilege changes to authorized Clinic Administrators. | Clinic administrator            | High     | Approved | Administrator account and privilege changes require authorization, scope checks, and audit. | BR-038        |
 
 ## FR-088 to FR-095: Notifications
 
@@ -171,7 +171,7 @@ not resolve detailed business-rule design.
 | FR-097 | Record general reason for visit.                                        | Clinic personnel                | Medium   | Approved | A general reason can be recorded without detailed clinical notes.                                               | BR-041        |
 | FR-098 | Record visit date, appointments, queue history, and timestamps.         | Clinic personnel                | High     | Approved | Relevant administrative history is linked to the visit.                                                         | BR-041        |
 | FR-099 | Record attending personnel and visit status.                            | Clinic personnel                | High     | Approved | The record identifies the authorized personnel associated with the visit and its status.                        | BR-041        |
-| FR-100 | Prevent inclusion of detailed clinical records.                         | System                          | High     | Approved | The system has no approved fields or workflows for diagnoses, prescriptions, medical histories, or attachments. | BR-041        |
+| FR-100 | Prevent inclusion of detailed clinical records.                         | System                          | High     | Approved | Full clinical histories, detailed notes, diagnoses, prescriptions, and attachments are excluded. Summaries may show service, date, attending personnel, status, and a brief nonclinical summary. | BR-041        |
 | FR-101 | Restrict sensitive visit-record access.                                 | Clinic personnel, Administrator | High     | Approved | Backend permissions and resource scope determine which authorized roles can view a record.                      | BR-041        |
 
 ## FR-102 to FR-106: Audit Logging
