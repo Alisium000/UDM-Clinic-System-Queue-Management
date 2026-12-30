@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prisma:contract": "prisma contract emit",
+    "prisma:contract:print": "prisma contract print"
   },
   "dependencies": {
     "@prisma/orm-family-sql": "^8.0.1",

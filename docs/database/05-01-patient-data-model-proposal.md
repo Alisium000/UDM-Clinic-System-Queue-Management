@@ -18,8 +18,9 @@ does not approve their implementation or a physical schema.
 ## Approved baseline rules
 
 - Patient identity is durable, UUID-based, and independent of Account or credentials.
-- `Patient.sex` records the value declared or documented during clinic registration for clinic
-  registration and recordkeeping. It represents sex, not gender identity.
+- `Patient.sex` records the sex value declared or documented during clinic registration for clinic
+  recordkeeping. It represents sex, not gender identity. Its only permitted values are `MALE` and
+  `FEMALE`, as approved by the user for the current project scope.
 - The four patient categories are `STUDENT`, `ADMISSION_APPLICANT`, `FACULTY`, and
   `UNIVERSITY_EMPLOYEE`; category is not an authentication role.
 - Names and other personal details are not unique identity or automatic merge keys.
@@ -70,7 +71,7 @@ and patient history.
 - `suffix`: optional; null or empty is allowed.
 - `dateOfBirth`: required date-only value.
 - `sex`: required; stores the sex value declared or documented during clinic registration. It is not
-  gender identity. Its allowed values remain to be confirmed.
+  gender identity. The only permitted values are `MALE` and `FEMALE`.
 - `contactNumber`: required text value.
 - `emailAddress`: optional; null or empty is allowed.
 - `currentCategory`: one of `STUDENT`, `ADMISSION_APPLICANT`, `FACULTY`, or
@@ -97,8 +98,10 @@ is proposed.
 **Uniqueness**
 
 - `patientId` is unique.
-- Names, date of birth, contact number, email address, and university identifiers are not unique
-  patient identity keys.
+- Names, date of birth, contact number, and email address are not unique Patient identity keys.
+- University-issued identifiers are permanently unique within their `identityCategory` namespace as
+  defined by Decision 03, but remain external references rather than the Patient primary key; their use
+  to locate a returning Patient still requires manual identity confirmation.
 - No automatic identity match or merge may rely on any one or combination of those personal fields.
 - The generated Patient UUID remains the internal patient identity.
 
@@ -108,12 +111,12 @@ is proposed.
 - Required personal fields must be present; optional fields may be null or empty. Input normalization
   and field-specific validation details remain implementation considerations, not additional policy.
 - Store date of birth as a date-only value and contact number as text.
-- `sex` must be supplied or documented through the clinic registration and verification process. Do
-  not infer it from a name, appearance, identity number, or other personal information, and do not
-  assign a default.
-- Its definition is approved, but do not invent allowed values; the value set requires confirmation.
-- If no value has been supplied or documented, the required Patient registration remains incomplete.
-  Do not create a substitute `UNKNOWN`, `UNSPECIFIED`, or similar value without approval.
+- `sex` must be selected by Clinic Personnel from `MALE` or `FEMALE` based on the value provided or
+  documented during registration. It must not be inferred from a name, appearance, identity number,
+  or other unrelated personal information.
+- A valid value must be selected before Patient registration can be completed. Do not assign a default.
+- Store the value in uppercase and reject any value other than `MALE` or `FEMALE`.
+- Corrections must be deliberate and authorized; do not silently change historical Patient information.
 - Do not apply an unapproved age limit, contact-number format, or email-presence requirement.
 - Category changes must preserve the existing patient and create category history.
 - A patient can be registered before, and remain usable without, an account.
@@ -134,16 +137,19 @@ is proposed.
 
 **Purpose**
 
-`UniversityIdentity` records the university credential information retained for a patient after
-authorized Clinic Personnel manually inspect a presented student, faculty, or employee credential.
-It is not a directory, university database copy, or external identity source.
+`UniversityIdentity` stores the actual university-issued identifier for a patient after authorized
+Clinic Personnel manually inspect and verify a presented student, faculty, or employee credential.
+It identifies the affiliation type and records verification details. It is not a directory, university
+database copy, or external identity source.
 
 **Important fields**
 
 - `universityIdentityId`: generated UUID primary key.
 - `patientId`: foreign key to `Patient`.
 - `identityCategory`: `STUDENT`, `FACULTY`, or `UNIVERSITY_EMPLOYEE`.
-- `universityIdentifier`: the minimum identifier required to identify the credential.
+- `universityIdentifier`: the actual identifier shown on the verified university-issued credential:
+  student number, faculty ID or university-issued faculty identifier, or employee ID or
+  university-issued employee identifier. Do not invent or generate a replacement university ID.
 - `verificationStatus`: verification state; exact allowed lifecycle values remain an implementation
   decision.
 - `verifiedAt`: timestamp of manual verification.
@@ -156,8 +162,10 @@ It is not a directory, university database copy, or external identity source.
 
 **Relationships and cardinality**
 
-- Many `UniversityIdentity` records may belong to one `Patient`; this representation permits history
-  and avoids assuming identifier reissuance rules.
+- Many distinct `UniversityIdentity` records may belong to one `Patient` to preserve historical
+  affiliations or identifiers. This does not permit an identifier to be reassigned to another Patient.
+- A `Patient` may exist with no `UniversityIdentity`; admission applicants do not need a student
+  number or university identity to register.
 - `patientId` is a required foreign key.
 - `verifiedByActorId` is unresolved until the personnel/actor model is approved. A verified record must
   have a responsible actor once verification is enabled; an unverified record may have no verifying actor.
@@ -166,16 +174,34 @@ It is not a directory, university database copy, or external identity source.
 **Uniqueness constraints**
 
 - `universityIdentityId` is unique.
-- Identifier uniqueness, namespace rules, and handling of identifier reissuance remain unresolved.
-- The proposed logical model does not assume that a university identifier can be globally unique.
+- A university-issued identifier is permanently unique within its identifier namespace. In this model,
+  `identityCategory` identifies the namespace; the proposed alternate key is
+  `(identityCategory, universityIdentifier)` across all retained identity records.
+- Once associated with a Patient, an identifier remains historically owned by that Patient and must
+  never be assigned to another Patient. Departure, graduation, employment termination, or affiliation
+  change does not release it.
+- Do not automatically transfer an identifier or update its Patient owner. Retain historical ownership
+  records; prevent duplicate assignments. A distinct identifier later issued to the same person must
+  not overwrite the prior identifier record.
+- The UniversityIdentity UUID remains the internal identity of each credential record. The actual
+  university-issued identifier is an external reference, not a replacement for `Patient.patientId`.
 - Verification data must not be used to automatically create or merge patients.
+
+The approved permanent-uniqueness rule constrains duplicate assignments and returning-patient lookup.
+The proposed database constraint is `UNIQUE (identity_category, university_identifier)` and applies
+across all retained records, not only current or active identities. An authorized lookup may locate the
+historical owner; personnel must still manually confirm identity and must not merge Patients
+automatically. This is the system's approved identity-management policy, not a claim that UDM's
+administrative identifier policy has been independently verified.
 
 **Validation**
 
-- Student, faculty, and employee categories may use this model.
+- Student, faculty, and employee categories use this model to retain the actual identifier after
+  manual credential verification.
 - Admission applicants have no required university identity.
-- A verified identity requires `verifiedAt` and an authorized verifying actor in the implemented
-  workflow.
+- Store the actual university-issued identifier as verified only after authorized Clinic Personnel
+  inspect the presented credential. A verified identity requires `verifiedAt` and a responsible
+  verifying actor when the actor relationship is implemented.
 - `UniversityIdentity` must record manual inspection. It must never claim automated official-directory
   validation.
 - No credential photographs or scans are stored.
@@ -183,9 +209,10 @@ It is not a directory, university database copy, or external identity source.
 **Privacy**
 
 - University identifiers are confidential.
-- Only minimum required credential information is stored.
-- Access is restricted to authorized Clinic Personnel and, when account linkage is approved, the
-  patient's own authorized account view.
+- Store only the actual identifier, affiliation type, and verification details required by this
+  workflow; do not duplicate Patient personal information.
+- Access is restricted to authorized Clinic Personnel and Clinic Administrators according to their
+  approved responsibilities.
 - Do not expose university identifiers in public views or routine logs.
 
 ### PatientCategoryHistory
@@ -259,6 +286,7 @@ erDiagram
         uuid university_identity_id PK
         uuid patient_id FK
         string identity_category
+        %% Actual university-issued identifier retained after manual verification
         string university_identifier
         string verification_status
         timestamp verified_at
@@ -277,6 +305,11 @@ erDiagram
     }
 ```
 
+    `UNIVERSITY_IDENTITY.university_identifier` represents the actual verified university-issued
+    identifier, not merely a flag that a credential was presented. It remains distinct from the Patient
+    UUID. The approved alternate key is `(identity_category, university_identifier)` across all
+    retained records; this project policy does not assert UDM's administrative policy.
+
 Account and role entities are intentionally excluded from this baseline. Future authorized operations may
 reference the Patient through a separately approved account association, but the Patient must not depend
 on Account. Future patient-specific appointments, physical visits, queue entries, medical requirements,
@@ -292,16 +325,19 @@ These are logical recommendations for later implementation review, not physical 
 - **Data types:** PostgreSQL `UUID` is appropriate for model IDs; `TEXT` for names, the controlled Sex
   code, contact number,
   email, categories, and identifiers; `DATE` for date of birth; and `TIMESTAMPTZ` for event and audit
-  timestamps. Contact number must remain text. No text length limits are proposed. A database
-  constraint for Sex cannot be finalized until its allowed values are approved.
+  timestamps. Contact number must remain text. No text length limits are proposed. For Sex, propose
+  `TEXT NOT NULL` with a database `CHECK` constraint restricting values to `MALE` and `FEMALE`, plus
+  backend validation enforcing the same uppercase values. Do not define a default.
 - **Required/nullable values:** Patient required and optional attributes are listed in the data
   dictionary. Verification timestamps/actors are nullable until verified and actor identity is available.
   `previousCategory` may be nullable only if an initial-classification history row is approved.
 - **Foreign keys and deletion:** `UniversityIdentity.patientId` and `PatientCategoryHistory.patientId`
   reference Patient. Future patient-specific operations should reference its UUID. Avoid cascade deletion
   of history; final foreign-key deletion behavior awaits the retention/disposal policy.
-- **Uniqueness:** Primary keys are required. No uniqueness constraint is proposed for personal fields or
-  university identifiers until lifecycle and reissue decisions are confirmed.
+- **Uniqueness:** No personal-field uniqueness constraint is proposed. Permanently enforce
+  `UNIQUE (identity_category, university_identifier)` for all retained UniversityIdentity records;
+  never release or transfer an assigned identifier. This project policy does not claim independent
+  verification of UDM administrative policy.
 - **Search indexes (recommendation):** Review actual Patient History smart-filter query patterns before
   adding indexes. Non-unique indexes on name fields may help candidate retrieval; they must not turn
   search results into identity proof. Do not index every sensitive field by default. If an
@@ -328,9 +364,9 @@ These are logical recommendations for later implementation review, not physical 
 
 ## Patient data dictionary
 
-Types below are logical proposals to clarify data shape, not final PostgreSQL or Prisma declarations.
-No length limits or enumerated Sex values are invented. Required means the value is required for a
-Patient record; it does not define an institutional verification policy.
+Types below are logical proposals to clarify data shape, not final Prisma declarations. No length
+limits are proposed. The Sex values are approved for this project scope; required means the value is
+required for a Patient record.
 
 | Field | Description | Required? | Proposed logical type | Notes |
 | --- | --- | --- | --- | --- |
@@ -340,7 +376,7 @@ Patient record; it does not define an institutional verification policy.
 | `lastName` | Patient's last name | Yes | Text | Stored separately; not unique |
 | `suffix` | Name suffix, if applicable | No | Nullable text | Null or empty allowed |
 | `dateOfBirth` | Patient's date of birth | Yes | Date-only | Not a timestamp; not an identity-matching key |
-| `sex` | Value declared or documented during clinic registration for clinic recordkeeping | Yes | Controlled text value; allowed-value constraint pending | Sex, not gender identity; do not infer or default; value set requires institutional confirmation |
+| `sex` | Sex value declared or documented during clinic registration for clinic recordkeeping | Yes | PostgreSQL `TEXT NOT NULL` | Only `MALE` or `FEMALE`; uppercase; proposed `CHECK (sex IN ('MALE', 'FEMALE'))` and matching backend validation; no default; not gender identity |
 | `contactNumber` | Patient contact number | Yes | Text | Preserves leading zeros and international dialing prefixes |
 | `emailAddress` | Patient email address, if available | No | Nullable text | Null or empty allowed; no email account is assumed |
 | `currentCategory` | Current approved patient category | Yes | Controlled text value | `STUDENT`, `ADMISSION_APPLICANT`, `FACULTY`, or `UNIVERSITY_EMPLOYEE` |
@@ -353,48 +389,24 @@ patient identity.
 
 ### Sex field decision
 
-The approved definition is: `Patient.sex` records the sex value declared or documented during clinic
-registration for the clinic's registration and recordkeeping process. It is not gender identity. The
-value must come from the registration/verification process; it must not be inferred or silently defaulted.
+The user approved the following final decision for the current project scope:
 
-No approved value set was found in the reviewed project requirements, business rules, workflows, or
-forms. The shared on-site form currently collects a visitor name, category, visit purpose, and (for an
-applicant) an optional admission reference; the account registration preview collects university
-identifier, name, and category. Neither form contains a Sex field or defines its values. These are
-development previews, not institutional policy: [OnsiteRegistrationPreview.jsx](../../client/src/features/patient/OnsiteRegistrationPreview.jsx)
-and [RegistrationPage.jsx](../../client/src/pages/account/RegistrationPage.jsx). The written
-[business rules](../requirements/business-rules.md) and [functional requirements](../requirements/functional-requirements.md)
-also do not define a value set.
+- `Patient.sex` records the sex value declared or documented during clinic registration for clinic
+  recordkeeping; it is not gender identity.
+- The field is required. Clinic Personnel must select the value provided or documented during
+  registration before completing Patient registration.
+- The only permitted values are `MALE` and `FEMALE`, stored consistently in uppercase.
+- Do not infer a value from a name, appearance, identity document number, or other unrelated personal
+  information. Do not assign a default.
 
-The following are candidate options for institutional review, not selected or approved values:
+**Proposed database design:** PostgreSQL `TEXT NOT NULL` with a `CHECK` constraint conceptually
+enforcing `sex IN ('MALE', 'FEMALE')`. Backend validation must enforce the same two uppercase values.
+No lookup table or additional model is needed. This is a design proposal only; no SQL or Prisma schema
+was changed.
 
-| Candidate | Illustrative set | Registration, validation, reporting, and history implications |
-| --- | --- | --- |
-| A. Two-value controlled set | `FEMALE`, `MALE` | Straightforward validation and reporting. It cannot record a documented value outside this set; personnel need an approved resolution path rather than choosing an inaccurate value. Keep existing codes stable if the set later expands; do not remap historical records silently. |
-| B. Expanded controlled set | `FEMALE`, `MALE`, plus any further values explicitly confirmed for the clinic's registration source (for example, `INTERSEX` only if confirmed) | Can represent a broader set of documented values. The institution must confirm each code and source mapping before validation and reporting; preserve previously stored codes and do not reclassify historical records without an approved mapping. |
-| C. Expanded set with a non-response state | Candidate B plus a distinct `NOT_RECORDED`-type value, only if explicitly approved | Allows a record to represent absent/unconfirmed source data, but that code means “no value recorded,” not a sex value. Reports must distinguish it from actual values. If information is later confirmed, correction of the old record needs an approved history/audit rule; the code must never be silently assigned as a default. |
-
-No candidate has been chosen. Candidate C's non-response code is not approved merely by appearing here.
-Until confirmation, missing or unconfirmed Sex information leaves the required Patient registration
-incomplete; do not use a placeholder or infer a value.
-
-The proposed logical/database type is `TEXT`, with a controlled allowed-value constraint once the value
-set is confirmed. A direct controlled column is the simplest option for a small, stable list. Server-side
-validation plus a database constraint can reject invalid values at both application and persistence
-boundaries. Exact Prisma 8 mapping and constraint syntax must be validated during the later physical
-schema phase.
-
-A lookup table would support centrally managed labels, activation state, and relationships to other
-metadata, but adds a model, joins, and lifecycle rules. It is not justified unless the approved values
-need independent administration or metadata. **Recommendation, not approval:** prefer a direct
-constrained text field if the confirmed set is small and stable; revisit a lookup table only if a concrete
-maintenance requirement warrants it.
-
-Allowed-value changes should not silently rewrite historical Patient records or change the meaning of
-existing stored codes. Prefer stable codes; add or retire values through reviewed, versioned migrations
-while retaining codes already used by records. Any mapping/reclassification of historical values needs
-an explicitly approved rule and audit. No separate Sex history model is proposed; whether corrections
-to an individual Patient's recorded Sex require history is not approved by this phase.
+Existing values must remain valid under the approved two-value set. Corrections must be deliberate and
+authorized; the system must not silently change historical patient information. No separate Sex
+correction/history model is proposed unless a future approved requirement establishes that need.
 
 ### UniversityIdentity attributes
 
@@ -403,7 +415,7 @@ to an individual Patient's recorded Sex require history is not approved by this 
 | `universityIdentityId` | Stable credential-record identity | Yes | Generated UUID | Primary key |
 | `patientId` | Owning Patient | Yes | UUID foreign key | Each identity belongs to one Patient |
 | `identityCategory` | Credential category | Yes | Controlled text value | `STUDENT`, `FACULTY`, or `UNIVERSITY_EMPLOYEE` |
-| `universityIdentifier` | Relevant identifier shown on the credential | Yes | Text | Confidential; uniqueness and reissue rules unresolved |
+| `universityIdentifier` | Actual university-issued identifier retained after manual credential verification | Yes | `TEXT` | Confidential; unique permanently within `identityCategory`; never reassigned or transferred; used by authorized Clinic Personnel to locate returning Patients |
 | `verificationStatus` | Current manual inspection status | Yes | Controlled text value | Allowed lifecycle values unresolved |
 | `verifiedAt` | Time the credential was manually verified | No until verified | `TIMESTAMPTZ` | Required when status is verified |
 | `verifiedByActorId` | Responsible Clinic Personnel actor | No until actor model is available | UUID foreign key, target unresolved | Must identify the responsible authorized actor when verified |
@@ -411,8 +423,9 @@ to an individual Patient's recorded Sex require history is not approved by this 
 | `updatedAt` | Latest record update time | Yes | `TIMESTAMPTZ` | Audit metadata |
 
 Each Patient may have zero or more UniversityIdentity records, and each UniversityIdentity belongs to
-exactly one Patient. No credential image is stored. A unique constraint on `universityIdentifier` or
-an active-identity constraint is not approved.
+exactly one Patient. No credential image is stored. Permanently enforce the composite uniqueness of
+`(identityCategory, universityIdentifier)` across historical and current records, not only active records.
+Do not change the owner of an assigned identifier.
 
 ### PatientCategoryHistory attributes
 
@@ -444,18 +457,22 @@ Administrator.
 
 ## Manual university credential workflow
 
-1. A student presents student credentials or a student ID; faculty present faculty/university
-   credentials or a faculty ID; university employees present employee/university credentials or an
-   employee ID.
-2. Authorized Clinic Personnel inspect the credential.
-3. Personnel search for an existing `Patient` or register a new `Patient`.
-4. Personnel record the minimum university identifier and identity category.
-5. Personnel mark the identity verified only after manual inspection.
-6. The system records the verification timestamp and responsible personnel reference when that
-   actor model is available.
+1. A student, faculty member, or university employee presents their university-issued credential.
+2. Authorized Clinic Personnel manually inspect the presented credential.
+3. Personnel identify the actual relevant identifier: student number, faculty ID or university-issued
+   faculty identifier, or employee ID or university-issued employee identifier.
+4. Personnel search for an existing Patient using the verified identifier and confirm any possible
+   match, or create a Patient when appropriate. A match is not automatic identity confirmation.
+5. Personnel associate the actual identifier and affiliation type with the correct Patient in
+   `UniversityIdentity`.
+6. Personnel record the verification timestamp and responsible verification details according to the
+   approved system design; the verifying actor/account relationship remains unresolved.
+7. Authorized Clinic Personnel can subsequently use the stored identifier to locate a returning
+   Patient, while manually confirming the correct record if results are ambiguous.
 
-This process is manual evidence inspection. It does not imply that the system validated the
-credential against an official university source.
+Only after manual inspection is the actual university-issued identifier retained as verified
+UniversityIdentity data. No university API or directory integration is assumed, and no ID is invented
+or generated by the system.
 
 ## Admission applicant smart-filter workflow
 
@@ -474,18 +491,25 @@ The smart filter is staff-assisted lookup:
 No `ApplicantIdentity` entity is required by the current workflow. The admission/application number and
 lookup behavior can remain an unresolved implementation detail unless future approved requirements
 require durable separate applicant identity records or lifecycle rules.
+An admission/application number is not a student number and does not require a `UniversityIdentity`
+record.
 
 ## Applicant-to-student continuity
 
 When an applicant becomes a student:
 
-1. preserve the existing `Patient`;
-2. attach a verified `UniversityIdentity` of type `STUDENT`;
-3. change `currentCategory` from `ADMISSION_APPLICANT` to `STUDENT`;
-4. append a `PatientCategoryHistory` row for the change;
-5. preserve all prior clinic visits and historical records.
+1. locate the applicant by admission/application number when available, or use the staff-assisted
+   Patient History smart filter; manually confirm the match;
+2. preserve the existing `Patient` UUID;
+3. manually verify the presented student credential and record its actual student number in a new or
+   appropriate `UniversityIdentity` of type `STUDENT`;
+4. change `currentCategory` from `ADMISSION_APPLICANT` to `STUDENT`;
+5. append a `PatientCategoryHistory` row for the change;
+6. preserve all prior clinic visits and historical records.
 
 Enrollment or category change must not create a replacement Patient.
+The admission/application number must not be treated as the student number. Names and other personal
+information must not trigger automatic matching or merging.
 
 ## Records not included
 
@@ -500,16 +524,20 @@ appointments and slots, queues and visits, medical requirements, notifications, 
 - Required personal information: first name, last name, date of birth, sex, and contact number.
 - Optional personal information: middle name, suffix, and email address.
 - Name components are stored separately; a full name is derived for display when needed.
-- Names, dates of birth, contact numbers, email addresses, and university identifiers are not unique
-  identity keys or automatic match/merge criteria.
+- Names, dates of birth, contact numbers, and email addresses are not unique identity keys or automatic
+  match/merge criteria.
+- University identifiers are unique within their approved namespace, but do not replace the Patient UUID
+  or authorize automatic matching or merging.
 - Date of birth is date-only; contact number is text.
 - The approved Sex definition is the declared or documented value at clinic registration for clinic
   recordkeeping; it is not gender identity.
-- The Sex field is required, but no allowed-value set is approved; no default or inferred value is permitted.
+- The required Sex field permits only `MALE` and `FEMALE`, stored uppercase, with no default or inference.
 - There are four patient categories.
 - Category is separate from authentication role.
 - `UniversityIdentity` replaces university-directory integration assumptions.
-- University credential verification is manual by Clinic Personnel.
+- Authorized Clinic Personnel manually verify university credentials and retain the actual
+  university-issued identifier on `UniversityIdentity`; identifiers are permanently unique within
+  their namespace and are never reassigned to another Patient.
 - Admission applicants may exist without university credentials or accounts.
 - The smart filter is lookup assistance, not identity verification or merging.
 - Applicant-to-student continuity preserves the Patient and appends category history.
@@ -521,8 +549,9 @@ appointments and slots, queues and visits, medical requirements, notifications, 
 
 ## Unresolved decisions
 
-The remaining decisions are the Sex allowed-value set and change/correction handling; admission/application-number storage and
-lifecycle; university identifier uniqueness, reissue, and credential-state lifecycle; verification actor
+The remaining decisions include admission/application-number storage and lifecycle; UniversityIdentity
+verification/credential-state lifecycle and handling of distinct replacement identifiers for the same
+Patient; verification actor
 relationship; Patient/Account and identity/history cardinalities; UUID generation ownership; retention,
 archival, and disposal; Prisma 8 schema/config compatibility; and the actual PostgreSQL server
 capability. Their rationale, required confirmation, and implementation impact follow.
@@ -531,16 +560,22 @@ capability. Their rationale, required confirmation, and implementation impact fo
 
 | Remaining issue | What remains unresolved and why it matters | Confirm before implementation | Classification and scope |
 | --- | --- | --- | --- |
-| Sex allowed values and correction/history handling | The field definition is approved, but no allowed values or process for correcting/reclassifying prior values is. Without these, validation constraints and historical mappings would be invented. | Confirm the allowed value set, whether an explicit non-response state is permitted, and how later code/value changes or individual corrections are handled. | **Blocking** for the Sex database constraint and validation. The field remains required; do not default or infer a value. |
 | UUID generation ownership | The primary key must be a generated UUID, but whether generation is performed by the application or database affects defaults and Prisma mapping. | Confirm the UUID generation owner while reviewing the physical schema. | **Deferrable** for logical design; resolve before implementing physical UUID defaults. |
 | Admission/application number | No storage location, format, lifecycle, or reissue rule is approved. It affects number-based Patient lookup but does not justify a separate `ApplicantIdentity` by default. | Confirm whether the number is persisted, its scope/lifecycle, and whether it can be reissued. | **Deferrable** for the core Patient structure; **blocking** for number-based lookup. The approved staff-assisted smart filter remains an identification path. |
-| University identifier uniqueness and reissue lifecycle | Namespace, cross-category uniqueness, and reissue handling are unknown; a unique constraint could incorrectly prevent valid history or allow collisions if omitted. | Confirm identifier scope, uniqueness, and reissue rules before adding uniqueness constraints or automated conflict behavior. | **Blocking** for uniqueness/conflict constraints; base credential capture can be modeled without assuming uniqueness. |
-| UniversityIdentity status and credential lifecycle | The allowed verification states and handling of replaced, superseded, or no-longer-valid credentials are not approved. These affect status checks, timestamp/actor requirements, and preservation of prior evidence. | Confirm the status lifecycle and when a credential record remains current or historical. | **Blocking** for verified-state constraints and lifecycle transitions; it can be deferred for Patient-only implementation. |
+| UniversityIdentity verification/credential lifecycle | Allowed verification states and handling of a distinct replacement identifier for the same Patient remain open. These affect status checks and how historical records are preserved, but do not allow an identifier to be reassigned to another Patient. | Confirm verification states and how additional identifiers issued to the same Patient are represented and retired without overwriting prior ownership. | **Blocking** for credential-state constraints and lifecycle transitions; permanent namespace-scoped uniqueness and no reassignment are resolved. |
 | Verification actor/account relationship | The actor model and whether a responsible actor is an Account or another personnel identity are not finalized. Verification must remain attributable. | Approve the actor reference and require an authorized actor when marking an identity verified. | **Blocking** for enabling the verified workflow/audit FK. It is deferrable for unverified credential capture and the independent Patient table. |
 | Retention, archival, and disposal | No institutional period or archival/anonymization/deletion process is approved. This affects deletion behavior and long-term handling of patient-linked history. | Obtain the applicable institutional policy before implementing disposal or archival automation. | **Deferrable** for initial model creation if records are preserved and no automatic deletion is implemented; **blocking** for disposal automation and production retention rules. |
 | PostgreSQL server capability | The current config requires PostgreSQL 18 capability, but the actual server version is unverified. | Verify the target development server version without assuming the config proves compatibility. | **Environmental verification** before schema/migration execution. |
 | Remaining relationship cardinalities | Account-to-Patient association, multiple active identities of one category, whether initial category is recorded in history, and actor optionality outside verified status are undecided. Each choice affects nullable FKs, uniqueness, and history constraints. | Confirm each cardinality before implementing its corresponding FK/unique/check constraints. | **Blocking** for the affected relationship constraints; core Patient columns and the required Patient-to-child ownership direction can be reviewed independently. |
 | Prisma 8 schema/config compatibility | Manifest version is `^8.0.1`, but the config helper name is `prisma7Schema` and schema generator is `prisma-client-js`; static review cannot prove compatibility. | Validate the configuration and generator against the actual supported Prisma 8 toolchain, without assuming older commands. | **Blocking** for Prisma schema generation/migrations; does not alter this logical proposal. |
+
+### Resolved Phase 05.01 decisions
+
+| Decision | Approved outcome | Status | Implementation implication |
+| --- | --- | --- | --- |
+| Patient Sex allowed values | Required declared/documented clinic-registration value; only `MALE` or `FEMALE`; uppercase; no default | **RESOLVED** | Specify PostgreSQL `TEXT NOT NULL` with `CHECK (sex IN ('MALE', 'FEMALE'))` and matching backend validation. |
+| UniversityIdentity identifier storage | Store the actual university-issued identifier after manual credential verification by authorized Clinic Personnel | **RESOLVED** | Include required `university_identifier TEXT` and verification details; permanent namespace-scoped uniqueness is resolved separately by Decision 03. |
+| Decision 03: identifier uniqueness and reassignment | Permanently unique within the `identityCategory` namespace; historical ownership stays with the Patient and identifiers are never reassigned or transferred | **RESOLVED** | Propose `UNIQUE (identity_category, university_identifier)` across all retained UniversityIdentity records. This is the system's policy, not independently verified UDM administrative policy. |
 
 ### Readiness outcome
 

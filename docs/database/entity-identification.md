@@ -9,7 +9,7 @@ represent created Prisma models or database tables.
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------- |
 | Account                   | Server authentication identity and account status                         | Credential and authorization state |
 | Patient                  | Durable central clinic identity and approved minimum personal information independent of authentication | Clinic patient identity |
-| UniversityIdentity       | Manual university credential evidence for a patient                      | Credential identity and verification |
+| UniversityIdentity       | Actual university-issued identifier retained for a patient after manual credential verification | External identity reference and verification |
 | PatientCategoryHistory   | Append-only patient category transition record                           | Category continuity                 |
 | RegistrationRequest       | Future account registration outcome and review state                      | Account registration process        |
 | Role                      | Named authorization role: Patient, Clinic Personnel, Clinic Administrator | Role boundary                      |
@@ -67,8 +67,15 @@ represent created Prisma models or database tables.
 - Patient identity is owned once by `Patient`; UniversityIdentity and category history reference it.
 - Patient name components, date of birth, sex, contact number, and optional email are stored on Patient;
   names are assembled for display rather than duplicated as a full-name field.
-- UniversityIdentity records manually inspected student, faculty, or employee credentials; no external
-  university directory is assumed.
+- UniversityIdentity stores the actual student, faculty, or employee identifier from the credential
+  after authorized Clinic Personnel manually inspect it; it does not merely record presentation.
+- The UniversityIdentity identifier is an external reference, not a replacement for the Patient UUID.
+  It is confidential and must not be duplicated into Patient or public queue records.
+- No external university directory/API is assumed. Decision 03 makes each university identifier
+  permanently unique within its `identityCategory` namespace; retain historical ownership and never
+  reassign or transfer an identifier to another Patient. The proposed composite constraint applies to
+  all retained records, not only active credentials. This is system policy and does not verify UDM's
+  administrative identifier policy.
 - Account credentials and authorization state are owned by `Account` and permission entities.
 - Appointment state is owned by `Appointment`; queue state is owned by `QueueEntry`.
 - Public queue data is derived and must not create patient names or identifiers in public projection entities.

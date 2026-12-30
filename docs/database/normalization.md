@@ -79,7 +79,7 @@ functional dependencies. It does not treat a surrogate key as automatic normaliz
 | --- | --- | --- | --- |
 | Account | account_id | account_id -> credentials/status/timestamps | Atomic and separate from the independent Patient identity. 3NF. |
 | Patient | patient_id | patient_id -> separate name components/date_of_birth/sex/contact_number/email_address/current_category/timestamps | Atomic attributes; optional fields remain nullable; no personal field is a candidate key. 3NF. |
-| UniversityIdentity | university_identity_id; unresolved identifier candidate key | university_identity_id -> patient/category/identifier/verification/actor/timestamps | 1NF. Identifier uniqueness and lifecycle remain unresolved. 3NF at the proposed entity level. |
+| UniversityIdentity | university_identity_id; alternate key (identity_category, university_identifier) | university_identity_id -> patient/category/actual university-issued identifier/verification/actor/timestamps | 1NF. The actual identifier is stored after manual verification; the alternate key is permanently unique within its namespace and historical ownership is retained. 3NF at the proposed entity level. |
 | PatientCategoryHistory | category_history_id; (patient_id, changed_at) candidate pending sequence policy | id -> patient/previous/new/category timestamp/actor | Append-only and atomic. 3NF. |
 | RegistrationRequest | registration_request_id; one pending review per account/identity under policy | id -> submitted values/review/actor/timestamps | Future account registration process; Patient relationship remains subject to approval. 3NF. |
 | Role | role_id; code | role_id/code -> name | Atomic reference entity. 3NF. |

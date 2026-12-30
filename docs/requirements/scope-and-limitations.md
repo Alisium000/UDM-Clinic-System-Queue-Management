@@ -66,7 +66,7 @@
 | ------ | -------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
 | PD-001 | Actual UDM clinic service offerings and procedures       | Scope and dynamic services                           | Phase 02.03 business-rule design                |
 | PD-002 | Institutional emergency contacts and referral procedures | Urgent case handling                                 | Institutional verification / later design       |
-| PD-003 | University credential lifecycle and identifier uniqueness | Manual verification via UniversityIdentity | Phase 05.01 identity model review / later implementation |
+| PD-003 | UniversityIdentity credential-status lifecycle and verification actor relationship | Store the actual identifier after manual verification; Decision 03 requires permanent uniqueness within the identity namespace and prohibits reassignment. This is system policy, not verified UDM administrative policy. | Phase 05.01 identity model review / later implementation |
 | PD-004 | Account recovery process                                 | Security and authentication                          | Phase 02.03 security design                     |
 | PD-005 | Multi-role account behavior                              | Unified authentication                               | Phase 02.03 authorization design                |
 | PD-006 | Registration and account lifecycle statuses              | Registration                                         | Phase 02.03 business-rule design                |

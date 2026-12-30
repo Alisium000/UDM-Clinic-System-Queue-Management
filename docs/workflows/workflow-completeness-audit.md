@@ -8,8 +8,10 @@ baseline remains the 46-use-case catalog. No workflow finalizes a pending instit
 - Trigger: Clinic Personnel search for or register a patient for a clinic visit.
 - Actors: Clinic Personnel.
 - Preconditions: The person is present or their approved clinic history is available.
-- Main flow: Search or create `Patient`, inspect university credentials where applicable, record
-  `UniversityIdentity`, and perform staff-assisted applicant lookup when no credential is available.
+- Main flow: Manually inspect the presented credential, identify its actual university-issued
+  identifier, search for and manually confirm a possible Patient or create one when appropriate, then
+  store the identifier and verification details in `UniversityIdentity`. Perform staff-assisted
+  applicant lookup when no university credential is available.
 - Alternatives: No existing match, admission number unavailable, uncertain smart-filter match, or a
   manually confirmed category transition when presented credentials support a new category.
 - Exceptions: Unauthorized verification, uncertain identity, conflicting matches, or invalid data.
@@ -18,7 +20,9 @@ baseline remains the 46-use-case catalog. No workflow finalizes a pending instit
 - Data changes: Patient, UniversityIdentity, PatientCategoryHistory, and later authorization/audit records.
 - Notifications: Patient notifications remain a future account-and-event phase.
 - Postcondition: One confirmed Patient is reused or created; uncertain matches are not merged.
-- Decisions: PD-003 credential lifecycle remains unresolved; exact actor and account linkage remains future authorization work.
+- Decisions: Actual identifier storage and permanent namespace-scoped uniqueness without reassignment
+  are approved system decisions. Credential-status lifecycle and exact actor/account linkage remain
+  unresolved; UDM administrative policy is not claimed as independently verified.
 
 ## 2. Authentication and portal access
 

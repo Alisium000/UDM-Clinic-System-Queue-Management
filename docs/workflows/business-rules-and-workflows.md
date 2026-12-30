@@ -15,16 +15,35 @@ pending. State transitions below are design baselines for future implementation 
 
 ### Patient identity and university credential verification
 
-1. Clinic Personnel search for an existing Patient or register a durable Patient identity.
-2. For a student, faculty member, or employee, Personnel manually inspect the presented university
-   credential.
-3. Personnel record the minimum university identifier and credential category on UniversityIdentity.
-4. Personnel mark the identity verified and record the verification timestamp and responsible actor
-   when supported by the later authorization model.
+1. A student, faculty member, or university employee presents their university-issued credential.
+2. Authorized Clinic Personnel manually inspect the credential and identify the actual student number,
+   faculty identifier, or employee identifier shown on it.
+3. Personnel search for an existing Patient using the identifier and manually confirm any possible
+   match, or create a Patient when appropriate. A match is not automatic identity confirmation.
+4. Personnel associate the actual identifier and affiliation category with the correct Patient in
+   `UniversityIdentity` after verification.
+5. Personnel record the verification timestamp and responsible actor details according to the approved
+   system design; the verifying actor/account relationship remains unresolved.
+6. Authorized Clinic Personnel may use the stored identifier to locate a returning Patient. Ambiguous
+   results require further manual confirmation; they must not trigger an automatic merge.
 
-The system does not claim independent validation against an official university directory. Admission
-applicants may be registered without credentials or an account. PD-003 is resolved for this project scope
-as manual credential inspection; exact identifier lifecycle and institutional policy remain unresolved.
+University identifiers are permanently unique within their `identityCategory` namespace across retained
+records. Once associated with a Patient, an identifier remains historically owned by that Patient; it
+must not be reassigned, transferred, or released when the person's affiliation ends. This is the system's
+identity-management policy, not a claim about independently verified UDM administrative policy.
+
+No official university API or directory integration is assumed, and the system does not generate
+replacement university IDs. Admission applicants may be registered without credentials, a student number,
+or a `UniversityIdentity`.
+
+### Applicant-to-student transition
+
+An admission applicant may be located by admission/application number when available or through the
+staff-assisted Patient History smart filter. Possible matches require manual identity confirmation.
+After enrollment and the student credential are manually verified, retain the same Patient UUID, record
+the actual student number in a `STUDENT` UniversityIdentity, change the category to `STUDENT`, append a
+PatientCategoryHistory transition, and preserve all prior clinic history. An admission/application number
+is not a student number; do not automatically merge Patients based on names or other personal information.
 
 ## Clinic Services and Schedules
 

@@ -4,16 +4,26 @@ This is a proposed 3NF logical design for future approval. It contains no physic
 
 ## Identity and authorization
 
-- `Patient(patient_id, first_name, middle_name?, last_name, suffix?, date_of_birth, sex [controlled
-  text; allowed values pending], contact_number,
+- `Patient(patient_id, first_name, middle_name?, last_name, suffix?, date_of_birth, sex [required
+  uppercase `MALE` or `FEMALE`], contact_number,
   email_address?, current_category, created_at, updated_at)`
 - `UniversityIdentity(university_identity_id, patient_id, identity_category, university_identifier,
   verification_status, verified_at?, verified_by_actor_id?, created_at, updated_at)`
 - `PatientCategoryHistory(category_history_id, patient_id, previous_category?, new_category, changed_at,
   changed_by_actor_id?)`
 - `Patient.sex` is the value declared or documented during clinic registration for clinic recordkeeping,
-  not gender identity. It is required, must not be inferred or defaulted, and needs institutional
-  confirmation of its allowed values before a database constraint or validation set is finalized.
+  not gender identity. It is required, must not be inferred or defaulted, and permits only `MALE` or
+  `FEMALE`. Propose PostgreSQL `TEXT NOT NULL` with `CHECK (sex IN ('MALE', 'FEMALE'))` and matching
+  backend validation. Clinic Personnel must select a value before completing Patient registration.
+  Corrections must be deliberate and authorized; do not silently change historical values.
+- `UniversityIdentity.university_identifier` stores the actual student number, faculty ID/faculty
+  identifier, or employee ID/employee identifier from the credential after manual verification. Propose
+  `TEXT NOT NULL`; `verified_at` is `TIMESTAMPTZ?`, and `verified_by_actor_id` is a nullable UUID
+  reference until the actor relationship is approved. Do not duplicate Patient personal information.
+  Decision 03 resolves permanent uniqueness within the `identity_category` namespace: propose
+  `UNIQUE (identity_category, university_identifier)` across all retained records. Never reassign an
+  identifier or change its historical Patient owner. This is system policy, not independently verified
+  UDM administrative policy.
 - `Account(account_id, password_hash, account_status, created_at, updated_at)` (future authentication
   entity; no required Patient dependency)
 - `RegistrationRequest(registration_request_id, account_id?, patient_id?, submitted_identity?, review_status,
@@ -73,10 +83,13 @@ This is a proposed 3NF logical design for future approval. It contains no physic
 
 - One Patient is a durable clinic identity and may exist without an Account.
 - A Patient may have zero or more UniversityIdentity records and category-history records.
+- Admission applicants may have no UniversityIdentity; the verified university-issued identifier is
+  retained on UniversityIdentity, not used as the Patient primary key.
 - Account and Patient relationship details remain outside this baseline unless future account approval
   introduces a required or optional link.
 - Patient category is separate from the top-level authentication roles.
-- UniversityIdentity represents manual credential inspection, not an official university directory.
+- UniversityIdentity stores the actual credential identifier after manual inspection, not merely that an
+  ID was presented. It does not represent an official university directory or API integration.
 - Future patient-specific appointments and queue entries reference `patient_id`; visit and urgent-case
   records reference Patient when a patient is identified. Account references, where retained for
   authentication or operation ownership, do not replace the Patient relationship. Exact account-to-Patient

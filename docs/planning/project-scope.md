@@ -52,6 +52,15 @@ No production schema, migration, or database reset is approved.
 - Database entity relationships
 - Production hosting and deployment
 
+## Database and authentication readiness
+
+- The Prisma 8.0.1 contract workflow is available, but live PostgreSQL 18.7 connectivity still requires
+  the developer to replace the local `DATABASE_URL` password placeholder.
+- Authentication and authorization remain a separate approved implementation milestone. Fictional
+  frontend demo sessions are previews only and must not provide security controls.
+- Phase 05.01 - Patient Data Model / Patient Module remains blocked until database foundation and the
+  separate Authentication and Authorization Foundation milestone are completed and approved.
+
 ## Approval Rule
 
 Implement and verify one approved phase at a time. Stop for review before the next phase.

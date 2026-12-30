@@ -41,7 +41,7 @@ the development baseline only; it does not approve actual UDM clinic procedures 
 | -------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
 | PD-001   | Configurable clinic services, schedules and admission policies                                   | Exact institutional service catalogue and procedures                  |
 | PD-002   | Qualified personnel-directed urgent cases, optional queue interruption and controlled resumption | Institutional urgent/emergency policy and exact referral instructions |
-| PD-003   | Manual credential inspection for student, faculty, and employee identities; no directory integration | Credential lifecycle, identifier uniqueness, and exact evidence policy |
+| PD-003   | Manual credential inspection, actual identifier retention, and permanent namespace-scoped uniqueness without reassignment; no directory integration | Credential-status lifecycle and verification actor relationship; this system policy does not verify UDM administrative policy |
 | PD-004   | Administrator-assisted recovery with verification and audit                                      | Exact recovery channel and implementation detail                      |
 | PD-005   | Explicit multiple-role assignments with controlled switching                                     | Final role combinations and UI behavior                               |
 | PD-006   | Separate directory, registration and account lifecycles                                          | Exact status values and configuration                                 |
