@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { ThemeControl } from './theme/ThemeControl.jsx'
+import { EntryRoute, AuthenticatedPortal } from './pages/AuthenticatedPortal.jsx'
+import { useAuth } from './services/use-auth.js'
 
 const DesignPreview = import.meta.env.DEV
   ? lazy(() =>
@@ -148,19 +150,40 @@ function FoundationApp() {
   )
 }
 
+function LoginRoute() {
+  const { status, user } = useAuth()
+  if (status === 'loading') return <main className="account-loading">Checking your session…</main>
+  if (user) {
+    const destination = {
+      PATIENT: '/portal/patient',
+      CLINIC_PERSONNEL: '/portal/personnel',
+      CLINIC_ADMINISTRATOR: '/portal/admin',
+    }[user.activeRole]
+    return <Navigate to={destination} replace />
+  }
+
+  return (
+    <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
+      <LoginPage />
+    </Suspense>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<FoundationApp />} />
+        <Route path="/" element={<EntryRoute />} />
+        <Route path="/login" element={<LoginRoute />} />
         <Route
-          path="/login"
+          path="/portal/:role"
           element={
-            <Suspense fallback={<main className="account-loading">Loading account access…</main>}>
-              <LoginPage />
+            <Suspense fallback={<main className="account-loading">Loading your portal…</main>}>
+              <AuthenticatedPortal />
             </Suspense>
           }
         />
+        {import.meta.env.DEV ? <Route path="/foundation-preview" element={<FoundationApp />} /> : null}
         <Route
           path="/activate"
           element={
@@ -225,7 +248,7 @@ function App() {
             }
           />
         ) : null}
-        <Route path="*" element={<FoundationApp />} />
+        <Route path="*" element={<EntryRoute />} />
       </Routes>
     </BrowserRouter>
   )

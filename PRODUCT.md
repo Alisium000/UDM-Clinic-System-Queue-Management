@@ -27,20 +27,21 @@ Clinical operations may involve reception desks, staff workstations, shared disp
 and varying ambient-light conditions. The repository includes development-only frontend previews,
 including student portal and shared on-site registration examples. These are not live clinic workflows.
 
-The unified login preview provides one entry point for three fictional accounts: Alex Student
-(Patient), Jordan Reyes (Clinic Personnel), and Morgan Santos (Clinic Administrator). Selecting an
-account navigates to the corresponding preview, and a session-storage-backed frontend session keeps
-the account identity visible while navigating. Logout returns to `/login` and clears the simulated
-account. Direct portal visits use a preview fallback. This behavior is a temporary development
-simulation and must be replaced with backend-managed authentication and authorization.
+The development-only Patient, Clinic Personnel, and Clinic Administrator previews use fictional data
+and local-only interactions. They remain separate from the live account-access routes. `/login` uses
+server-managed authentication, and `/portal/:role` requires a server session and matching role. Direct
+preview visits remain labeled and isolated under `/app-preview/:role`.
 
 ## Capabilities and Constraints
 
 The approved stack is React, Vite, JavaScript/JSX, Tailwind CSS, React Router, Lucide React,
 Express, Prisma, PostgreSQL, and Socket.IO. Frontend previews use fictional data and local-only
-simulation. Authentication, real appointments and queues, requirement submissions, database models,
-migrations, operational API routes, Socket.IO behavior, and persisted clinic workflows remain out of
-scope.
+simulation. An approved Authentication and Patient foundation has implementation source and an
+additive migration plan. The migration has not been applied because the application database role
+lacks the database-level CREATE privilege required by the migration tool. Until an approved migration
+role is available and the schema is verified, the foundation is not an operational live service. Real
+appointments and queues, requirement submissions, Socket.IO behavior, and persisted clinic workflows
+remain out of scope.
 
 Online student appointments use STU references; physical campus visits use a new UDM-C queue number
 from the shared daily sequence for each registration. The sequence is shared by students and

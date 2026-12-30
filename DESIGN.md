@@ -1,18 +1,16 @@
 # Front-End Design Principles
 
-## Unified Login Preview
+## Server-Managed Account Access and Separate Previews
 
-The account-access layout retains the Organic Editorial Healthcare identity and shared theme control.
-The login form adds a native account selector for Alex Student, Jordan Reyes and Morgan Santos. Selecting
-an account populates its fictional identifier, identifies the destination portal and submits to a brief
-frontend-only loading state. Password entry is visual-only and no credential is validated.
+The `/login` account-access layout retains the Organic Editorial Healthcare identity and shared theme
+control. It submits the account identifier, password, and requested portal to the server. The server
+checks the requested role against the account's assignments and enforces the active role on
+authenticated routes.
 
-The three portal previews share the application shell, account menu and logout action. A simulated
-session stored in session storage preserves the selected account across refreshes within the browser
-tab. Direct preview visits use a labeled preview fallback for the route role. The existing
-development-only role switcher remains separate from login and is excluded from production behavior.
-Logout clears the session and navigates to `/login`. These conventions are temporary and must be
-replaced by backend-managed sessions and authorization.
+The `/account-preview/:view` and `/app-preview/:role` routes remain development-only and fictional;
+their simulated interactions and data do not establish an authenticated session or provide server
+authorization. The live authentication and Patient foundation is implemented in source, but its
+database migration is not applied, so it is not yet an operational live service.
 
 ## Clinic Personnel Portal Finalization
 

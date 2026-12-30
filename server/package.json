@@ -8,7 +8,10 @@
     "start": "node src/server.js",
     "test": "vitest run",
     "prisma:contract": "prisma contract emit",
-    "prisma:contract:print": "prisma contract print"
+    "prisma:contract:print": "prisma contract print",
+    "prisma:migration:status": "prisma migration status",
+    "prisma:db:verify": "prisma db verify",
+    "seed:development": "node src/scripts/seed-development.js"
   },
   "dependencies": {
     "@prisma/orm-family-sql": "^8.0.1",
@@ -16,6 +19,7 @@
     "@prisma/orm-postgres": "^8.0.1",
     "@prisma/orm-target-postgres": "^8.0.1",
     "@prisma/orm-toolchain": "^8.0.1",
+    "argon2": "^0.44.0",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "pg": "^8.23.1",

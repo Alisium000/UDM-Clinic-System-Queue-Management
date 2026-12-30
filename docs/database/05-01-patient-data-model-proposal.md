@@ -2,18 +2,20 @@
 
 ## Status
 
-This document proposes the logical patient identity baseline for Phase 05.01. It is documentation and
-design only. It does not create Prisma models, database tables, migrations, routes, or application code.
+This document records the logical patient identity baseline for Phase 05.01. The approved foundation
+implementation has since added Prisma contract, application, and additive migration source. The
+migration has not been applied because the application database role lacks the database-level CREATE
+privilege required by the migration tool. No live Patient schema is available yet.
 
-The proposal is ready for user review, but the physical database schema remains blocked until it is
-explicitly approved.
+Implementation does not resolve the institutional and policy decisions below; those remain pending
+unless explicitly marked resolved in this proposal.
 
 ## Purpose and scope
 
-This proposal defines only the logical patient-identity baseline. It covers `Patient`,
+This proposal defines the logical patient-identity baseline. It covers `Patient`,
 `UniversityIdentity`, and `PatientCategoryHistory`. Accounts, authentication, registration requests,
-appointments, queues, visits, and medical requirements remain separate future concerns. This document
-does not approve their implementation or a physical schema.
+appointments, queues, visits, and medical requirements remain separate concerns. The approved
+foundation implementation prepared its contract and migration source; the migration remains unapplied.
 
 ## Approved baseline rules
 
@@ -579,8 +581,8 @@ capability. Their rationale, required confirmation, and implementation impact fo
 
 ### Readiness outcome
 
-**Not ready for Phase 05.02 implementation.** The Patient identity fields and the three-model logical
-structure are prepared for user review, but this proposal is not approved by this review. Resolve the
-blocking decisions for the affected constraints and verification behavior, verify PostgreSQL and Prisma
-toolchain compatibility, and obtain the user's explicit approval before physical schema work. Deferrable
-items must remain unimplemented until their listed scope is approved.
+**Not ready for operational Phase 05.01 completion or Phase 05.02 implementation.** The contract and
+additive migration source exist, and the Prisma 8 contract workflow was verified. The migration has not
+been applied because the application role lacks the required database-level CREATE privilege. Obtain an
+approved migration role, apply and verify the migration, and resolve blocking policy decisions before
+enabling affected workflows. Deferrable items remain subject to their listed approval boundaries.

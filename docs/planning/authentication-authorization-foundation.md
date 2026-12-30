@@ -2,9 +2,11 @@
 
 ## Status and objective
 
-**Planning proposal only; not implemented.** Replace client-side demo identity with server-managed
-accounts and enforce authentication, role, permission, ownership, and staff-actor boundaries before
-protected Patient functionality is built.
+**Approved implementation in progress.** The source now includes server-managed authentication,
+sessions, authorization, and Patient foundation behavior. The additive migration is prepared but has
+not been applied because the application database role lacks the database-level CREATE privilege
+required by the migration tool. Unresolved institutional and policy decisions in this proposal remain
+unresolved.
 
 The follow-up [architecture and decision review](./authentication-architecture-decision-review.md)
 adds decision options/consequences and supplemental AUTH-06 through AUTH-09 questions; those
@@ -22,7 +24,9 @@ the limited QR queue form is not account registration.
 
 ## Proposed data model
 
-All models below are proposals. Their migrations require a separate implementation approval.
+The models below record the design basis for the approved implementation. Contract and additive
+migration source now exist, but the migration remains unapplied pending an approved migration role.
+Unresolved policy decisions remain subject to their stated implementation boundaries.
 
 | Entity                                    | Purpose and proposed relationships                                                                                                                       | Constraints and security considerations                                                                                                                                                                                                                                                                               |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -223,17 +227,17 @@ error/loading states. Browser automation is not currently configured.
 
 ### Architectural blockers
 
-- No runtime persistence client/repository, Account model, auth route, session store, middleware, audit
-  writer, or authorization tests exist.
-- Prisma 8 contract/database verification works, but the implementation must choose and validate a
-  runtime persistence integration without modifying the current database prematurely.
-- PD decisions listed above affect schema and security behavior.
-- `server/.env` is configured and protected; future Express auth configuration still needs deliberate
-  runtime dotenv loading and required-variable validation.
+- The additive migration has not been applied. The application role cannot create the migration
+  metadata schema; do not grant permissions or retry with a workaround. Obtain an approved migration
+  role from the database administrator.
+- Database-backed authentication and Patient behavior cannot be verified until the migration is
+  applied and the resulting schema is checked.
+- Institutional decisions listed above, including production identity, recovery, role assignments,
+  permission scope, and retention, remain open and must not be inferred from the development
+  implementation.
 
 ### Recommended next task
 
-Obtain approval for the blocking decisions and the phase-0 implementation contract, then authorize a
-separate Authentication and Authorization Foundation implementation. Do not begin Phase 05.01 Patient
-operations until the authenticated actor and server authorization prerequisites are implemented and
-verified.
+Obtain an approved migration role, then apply and verify the prepared additive migration and run
+database-backed tests. Keep the application role and database permissions unchanged. Stop before
+expanding operational clinic functionality or making production-policy assumptions.

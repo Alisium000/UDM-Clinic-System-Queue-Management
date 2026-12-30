@@ -6,8 +6,9 @@ import { Button } from '../../components/ui/Button.jsx'
 import { Alert } from '../../components/ui/Alert.jsx'
 import { demoAccounts, getDemoAccount } from '../../config/demoAccounts.js'
 import { useSimulatedSession } from '../../services/useSimulatedSession.js'
+import { useAuth } from '../../services/use-auth.js'
 
-export function LoginPage({ preview = false, previewState }) {
+function LoginPreviewPage({ preview = true, previewState }) {
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [selectedAccountId, setSelectedAccountId] = useState('')
@@ -151,6 +152,110 @@ export function LoginPage({ preview = false, previewState }) {
         <Link to="/activate">Activate account</Link>
         <Link to="/register">Request registration</Link>
       </nav>
+    </AccountAccessLayout>
+  )
+}
+
+const portalOptions = [
+  { value: 'PATIENT', label: 'Patient portal' },
+  { value: 'CLINIC_PERSONNEL', label: 'Clinic Personnel portal' },
+  { value: 'CLINIC_ADMINISTRATOR', label: 'Clinic Administrator portal' },
+]
+
+const portalPaths = {
+  PATIENT: '/portal/patient',
+  CLINIC_PERSONNEL: '/portal/personnel',
+  CLINIC_ADMINISTRATOR: '/portal/admin',
+}
+
+export function LoginPage({ preview = false, previewState }) {
+  const [identifier, setIdentifier] = useState('')
+  const [password, setPassword] = useState('')
+  const [role, setRole] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
+  const { signIn } = useAuth()
+
+  if (preview) {
+    return <LoginPreviewPage previewState={previewState} />
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setError('')
+    setLoading(true)
+
+    try {
+      const user = await signIn({ identifier, password, role })
+      navigate(portalPaths[user.activeRole], { replace: true })
+    } catch (requestError) {
+      setError(requestError.message || 'Sign-in failed. Check your details and try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <AccountAccessLayout
+      title="Sign in"
+      description="Use your UDM Clinic account to continue to an authorized portal."
+    >
+      {previewState ? (
+        <Alert tone="critical" title="Preview state">
+          No account was checked.
+        </Alert>
+      ) : null}
+      {error ? (
+        <Alert tone="critical" title="Unable to sign in">
+          {error}
+        </Alert>
+      ) : null}
+      <form className="account-form" onSubmit={handleSubmit}>
+        <div className="account-field">
+          <label htmlFor="portalRole">Choose a portal</label>
+          <select
+            id="portalRole"
+            name="role"
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+            required
+            autoComplete="off"
+          >
+            <option value="" disabled>
+              Select your authorized portal
+            </option>
+            {portalOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="account-field">
+          <label htmlFor="accountIdentifier">Account identifier</label>
+          <input
+            id="accountIdentifier"
+            name="identifier"
+            type="text"
+            value={identifier}
+            onChange={(event) => setIdentifier(event.target.value)}
+            autoComplete="username"
+            maxLength={200}
+            required
+          />
+        </div>
+        <PasswordField
+          id="loginPassword"
+          label="Password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          description="Your password is checked securely by the clinic server."
+        />
+        <Button className="account-submit" type="submit" loading={loading} disabled={loading}>
+          Sign in
+        </Button>
+      </form>
     </AccountAccessLayout>
   )
 }

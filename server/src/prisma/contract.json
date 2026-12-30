@@ -3,11 +3,1712 @@
   "targetFamily": "sql",
   "target": "postgres",
   "profileHash": "920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7",
-  "roots": {},
+  "roots": {
+    "account_roles": {
+      "model": "AccountRole",
+      "namespace": "public"
+    },
+    "account_sessions": {
+      "model": "AccountSession",
+      "namespace": "public"
+    },
+    "accounts": {
+      "model": "Account",
+      "namespace": "public"
+    },
+    "audit_logs": {
+      "model": "AuditLog",
+      "namespace": "public"
+    },
+    "password_credentials": {
+      "model": "PasswordCredential",
+      "namespace": "public"
+    },
+    "patient_category_assignments": {
+      "model": "PatientCategoryAssignment",
+      "namespace": "public"
+    },
+    "patient_category_history": {
+      "model": "PatientCategoryHistory",
+      "namespace": "public"
+    },
+    "patients": {
+      "model": "Patient",
+      "namespace": "public"
+    },
+    "permissions": {
+      "model": "Permission",
+      "namespace": "public"
+    },
+    "role_permissions": {
+      "model": "RolePermission",
+      "namespace": "public"
+    },
+    "university_identities": {
+      "model": "UniversityIdentity",
+      "namespace": "public"
+    },
+    "university_identity_verification_history": {
+      "model": "UniversityIdentityVerificationHistory",
+      "namespace": "public"
+    }
+  },
   "domain": {
     "namespaces": {
       "public": {
-        "models": {}
+        "enum": {
+          "PatientCategory": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "STUDENT",
+                "value": "STUDENT"
+              },
+              {
+                "name": "ADMISSION_APPLICANT",
+                "value": "ADMISSION_APPLICANT"
+              },
+              {
+                "name": "FACULTY",
+                "value": "FACULTY"
+              },
+              {
+                "name": "UNIVERSITY_EMPLOYEE",
+                "value": "UNIVERSITY_EMPLOYEE"
+              }
+            ]
+          },
+          "PatientCategoryAction": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "ACTIVATED",
+                "value": "ACTIVATED"
+              },
+              {
+                "name": "DEACTIVATED",
+                "value": "DEACTIVATED"
+              }
+            ]
+          },
+          "RoleName": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "PATIENT",
+                "value": "PATIENT"
+              },
+              {
+                "name": "CLINIC_PERSONNEL",
+                "value": "CLINIC_PERSONNEL"
+              },
+              {
+                "name": "CLINIC_ADMINISTRATOR",
+                "value": "CLINIC_ADMINISTRATOR"
+              }
+            ]
+          },
+          "UniversityIdentityCategory": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "STUDENT",
+                "value": "STUDENT"
+              },
+              {
+                "name": "FACULTY",
+                "value": "FACULTY"
+              },
+              {
+                "name": "UNIVERSITY_EMPLOYEE",
+                "value": "UNIVERSITY_EMPLOYEE"
+              }
+            ]
+          },
+          "UniversityIdentityRecordStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "ACTIVE",
+                "value": "ACTIVE"
+              },
+              {
+                "name": "SUPERSEDED",
+                "value": "SUPERSEDED"
+              },
+              {
+                "name": "INACTIVE",
+                "value": "INACTIVE"
+              }
+            ]
+          },
+          "UniversityIdentityVerificationAction": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "VERIFIED",
+                "value": "VERIFIED"
+              },
+              {
+                "name": "REVERSED",
+                "value": "REVERSED"
+              }
+            ]
+          },
+          "UniversityIdentityVerificationStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "UNVERIFIED",
+                "value": "UNVERIFIED"
+              },
+              {
+                "name": "VERIFIED",
+                "value": "VERIFIED"
+              }
+            ]
+          }
+        },
+        "models": {
+          "Account": {
+            "fields": {
+              "accountId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "developmentAccount": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "displayName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "enabled": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "loginIdentifier": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "patientId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "auditEvents": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "actorAccountId"
+                  ]
+                },
+                "to": {
+                  "model": "AuditLog",
+                  "namespace": "public"
+                }
+              },
+              "categoryEvents": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "actorAccountId"
+                  ]
+                },
+                "to": {
+                  "model": "PatientCategoryHistory",
+                  "namespace": "public"
+                }
+              },
+              "passwordCredential": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "PasswordCredential",
+                  "namespace": "public"
+                }
+              },
+              "patient": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "Patient",
+                  "namespace": "public"
+                }
+              },
+              "roleAssignments": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "AccountRole",
+                  "namespace": "public"
+                }
+              },
+              "sessions": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "AccountSession",
+                  "namespace": "public"
+                }
+              },
+              "verificationEvents": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "actorAccountId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentityVerificationHistory",
+                  "namespace": "public"
+                }
+              },
+              "verifiedIdentities": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "verifiedByAccountId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentity",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "accountId": {
+                  "column": "accountId"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "developmentAccount": {
+                  "column": "developmentAccount"
+                },
+                "displayName": {
+                  "column": "displayName"
+                },
+                "enabled": {
+                  "column": "enabled"
+                },
+                "loginIdentifier": {
+                  "column": "loginIdentifier"
+                },
+                "patientId": {
+                  "column": "patientId"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "accounts"
+            }
+          },
+          "AccountRole": {
+            "fields": {
+              "accountId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "accountRoleId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "active": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "assignedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "RoleName",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "account": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "accountId": {
+                  "column": "accountId"
+                },
+                "accountRoleId": {
+                  "column": "accountRoleId"
+                },
+                "active": {
+                  "column": "active"
+                },
+                "assignedAt": {
+                  "column": "assignedAt"
+                },
+                "role": {
+                  "column": "role"
+                }
+              },
+              "namespaceId": "public",
+              "table": "account_roles"
+            }
+          },
+          "AccountSession": {
+            "fields": {
+              "accountId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "activeRole": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "RoleName",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "expiresAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "lastUsedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "revokedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "sessionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "tokenHash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "account": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "accountId": {
+                  "column": "accountId"
+                },
+                "activeRole": {
+                  "column": "activeRole"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "expiresAt": {
+                  "column": "expiresAt"
+                },
+                "lastUsedAt": {
+                  "column": "lastUsedAt"
+                },
+                "revokedAt": {
+                  "column": "revokedAt"
+                },
+                "sessionId": {
+                  "column": "sessionId"
+                },
+                "tokenHash": {
+                  "column": "tokenHash"
+                }
+              },
+              "namespaceId": "public",
+              "table": "account_sessions"
+            }
+          },
+          "AuditLog": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "actorAccountId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "auditLogId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "occurredAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "targetId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "targetType": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "actor": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "actorAccountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "actorAccountId": {
+                  "column": "actorAccountId"
+                },
+                "auditLogId": {
+                  "column": "auditLogId"
+                },
+                "occurredAt": {
+                  "column": "occurredAt"
+                },
+                "targetId": {
+                  "column": "targetId"
+                },
+                "targetType": {
+                  "column": "targetType"
+                }
+              },
+              "namespaceId": "public",
+              "table": "audit_logs"
+            }
+          },
+          "PasswordCredential": {
+            "fields": {
+              "accountId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "algorithm": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "credentialId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "passwordHash": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "account": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "accountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "accountId": {
+                  "column": "accountId"
+                },
+                "algorithm": {
+                  "column": "algorithm"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "credentialId": {
+                  "column": "credentialId"
+                },
+                "passwordHash": {
+                  "column": "passwordHash"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "password_credentials"
+            }
+          },
+          "Patient": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "dateOfBirth": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "emailAddress": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "firstName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "middleName": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "mobileNumber": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "patientId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "sex": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "suffix": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "account": {
+                "cardinality": "1:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              },
+              "categoryAssignments": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "PatientCategoryAssignment",
+                  "namespace": "public"
+                }
+              },
+              "categoryHistory": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "PatientCategoryHistory",
+                  "namespace": "public"
+                }
+              },
+              "universityIdentities": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentity",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "dateOfBirth": {
+                  "column": "dateOfBirth"
+                },
+                "emailAddress": {
+                  "column": "emailAddress"
+                },
+                "firstName": {
+                  "column": "firstName"
+                },
+                "lastName": {
+                  "column": "lastName"
+                },
+                "middleName": {
+                  "column": "middleName"
+                },
+                "mobileNumber": {
+                  "column": "mobileNumber"
+                },
+                "patientId": {
+                  "column": "patientId"
+                },
+                "sex": {
+                  "column": "sex"
+                },
+                "suffix": {
+                  "column": "suffix"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "patients"
+            }
+          },
+          "PatientCategoryAssignment": {
+            "fields": {
+              "activatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "active": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "assignmentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "category": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "PatientCategory",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "deactivatedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "patientId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "history": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "assignmentId"
+                  ],
+                  "targetFields": [
+                    "assignmentId"
+                  ]
+                },
+                "to": {
+                  "model": "PatientCategoryHistory",
+                  "namespace": "public"
+                }
+              },
+              "patient": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "Patient",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "activatedAt": {
+                  "column": "activatedAt"
+                },
+                "active": {
+                  "column": "active"
+                },
+                "assignmentId": {
+                  "column": "assignmentId"
+                },
+                "category": {
+                  "column": "category"
+                },
+                "deactivatedAt": {
+                  "column": "deactivatedAt"
+                },
+                "patientId": {
+                  "column": "patientId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "patient_category_assignments"
+            }
+          },
+          "PatientCategoryHistory": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "PatientCategoryAction",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "actorAccountId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "assignmentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "category": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "PatientCategory",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "historyId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "occurredAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "patientId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "actor": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "actorAccountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              },
+              "assignment": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "assignmentId"
+                  ],
+                  "targetFields": [
+                    "assignmentId"
+                  ]
+                },
+                "to": {
+                  "model": "PatientCategoryAssignment",
+                  "namespace": "public"
+                }
+              },
+              "patient": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "Patient",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "actorAccountId": {
+                  "column": "actorAccountId"
+                },
+                "assignmentId": {
+                  "column": "assignmentId"
+                },
+                "category": {
+                  "column": "category"
+                },
+                "historyId": {
+                  "column": "historyId"
+                },
+                "occurredAt": {
+                  "column": "occurredAt"
+                },
+                "patientId": {
+                  "column": "patientId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "patient_category_history"
+            }
+          },
+          "Permission": {
+            "fields": {
+              "code": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "permissionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "roleGrants": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "permissionId"
+                  ],
+                  "targetFields": [
+                    "permissionId"
+                  ]
+                },
+                "to": {
+                  "model": "RolePermission",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "code": {
+                  "column": "code"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "permissionId": {
+                  "column": "permissionId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "permissions"
+            }
+          },
+          "RolePermission": {
+            "fields": {
+              "permissionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "RoleName",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "rolePermissionId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "permission": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "permissionId"
+                  ],
+                  "targetFields": [
+                    "permissionId"
+                  ]
+                },
+                "to": {
+                  "model": "Permission",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "permissionId": {
+                  "column": "permissionId"
+                },
+                "role": {
+                  "column": "role"
+                },
+                "rolePermissionId": {
+                  "column": "rolePermissionId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "role_permissions"
+            }
+          },
+          "UniversityIdentity": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "identityCategory": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UniversityIdentityCategory",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "normalizedIdentifier": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "patientId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "recordStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UniversityIdentityRecordStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "replacedByIdentityId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "supersededAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "universityIdentifier": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "universityIdentityId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "verificationStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UniversityIdentityVerificationStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "verifiedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "verifiedByAccountId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "patient": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "patientId"
+                  ],
+                  "targetFields": [
+                    "patientId"
+                  ]
+                },
+                "to": {
+                  "model": "Patient",
+                  "namespace": "public"
+                }
+              },
+              "replacedBy": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "replacedByIdentityId"
+                  ],
+                  "targetFields": [
+                    "universityIdentityId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentity",
+                  "namespace": "public"
+                }
+              },
+              "replaces": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "universityIdentityId"
+                  ],
+                  "targetFields": [
+                    "replacedByIdentityId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentity",
+                  "namespace": "public"
+                }
+              },
+              "verificationHistory": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "universityIdentityId"
+                  ],
+                  "targetFields": [
+                    "universityIdentityId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentityVerificationHistory",
+                  "namespace": "public"
+                }
+              },
+              "verifiedBy": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "verifiedByAccountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "identityCategory": {
+                  "column": "identityCategory"
+                },
+                "normalizedIdentifier": {
+                  "column": "normalizedIdentifier"
+                },
+                "patientId": {
+                  "column": "patientId"
+                },
+                "recordStatus": {
+                  "column": "recordStatus"
+                },
+                "replacedByIdentityId": {
+                  "column": "replacedByIdentityId"
+                },
+                "supersededAt": {
+                  "column": "supersededAt"
+                },
+                "universityIdentifier": {
+                  "column": "universityIdentifier"
+                },
+                "universityIdentityId": {
+                  "column": "universityIdentityId"
+                },
+                "verificationStatus": {
+                  "column": "verificationStatus"
+                },
+                "verifiedAt": {
+                  "column": "verifiedAt"
+                },
+                "verifiedByAccountId": {
+                  "column": "verifiedByAccountId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "university_identities"
+            }
+          },
+          "UniversityIdentityVerificationHistory": {
+            "fields": {
+              "action": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "UniversityIdentityVerificationAction",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "actorAccountId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "occurredAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "reason": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "universityIdentityId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "verificationHistoryId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "actor": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "actorAccountId"
+                  ],
+                  "targetFields": [
+                    "accountId"
+                  ]
+                },
+                "to": {
+                  "model": "Account",
+                  "namespace": "public"
+                }
+              },
+              "universityIdentity": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "universityIdentityId"
+                  ],
+                  "targetFields": [
+                    "universityIdentityId"
+                  ]
+                },
+                "to": {
+                  "model": "UniversityIdentity",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "action": {
+                  "column": "action"
+                },
+                "actorAccountId": {
+                  "column": "actorAccountId"
+                },
+                "occurredAt": {
+                  "column": "occurredAt"
+                },
+                "reason": {
+                  "column": "reason"
+                },
+                "universityIdentityId": {
+                  "column": "universityIdentityId"
+                },
+                "verificationHistoryId": {
+                  "column": "verificationHistoryId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "university_identity_verification_history"
+            }
+          }
+        }
       }
     }
   },
@@ -15,13 +1716,1666 @@
     "namespaces": {
       "public": {
         "entries": {
-          "table": {}
+          "table": {
+            "account_roles": {
+              "checks": [
+                {
+                  "expression": "\"role\" IN ('PATIENT', 'CLINIC_PERSONNEL', 'CLINIC_ADMINISTRATOR')",
+                  "name": "account_roles_role_check_28c92396",
+                  "prefix": "account_roles_role_check"
+                }
+              ],
+              "columns": {
+                "accountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "accountRoleId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "active": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
+                "assignedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "RoleName",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "account_roles_accountId_idx_cbfb3085"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "account_roles"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "accountId",
+                    "active"
+                  ],
+                  "name": "account_roles_accountId_active_idx_42ed9359",
+                  "prefix": "account_roles_accountId_active_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "accountId"
+                  ],
+                  "name": "account_roles_accountId_idx_cbfb3085",
+                  "prefix": "account_roles_accountId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "accountRoleId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "accountId",
+                    "role"
+                  ]
+                }
+              ]
+            },
+            "account_sessions": {
+              "checks": [
+                {
+                  "expression": "\"activeRole\" IN ('PATIENT', 'CLINIC_PERSONNEL', 'CLINIC_ADMINISTRATOR')",
+                  "name": "account_sessions_activeRole_check_43cdb3e1",
+                  "prefix": "account_sessions_activeRole_check"
+                }
+              ],
+              "columns": {
+                "accountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "activeRole": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "RoleName",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "expiresAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "lastUsedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "revokedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "sessionId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "tokenHash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "account_sessions_accountId_idx_cbfb3085"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "account_sessions"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "accountId"
+                  ],
+                  "name": "account_sessions_accountId_idx_cbfb3085",
+                  "prefix": "account_sessions_accountId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "accountId",
+                    "revokedAt"
+                  ],
+                  "name": "account_sessions_accountId_revokedAt_idx_57689d62",
+                  "prefix": "account_sessions_accountId_revokedAt_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "expiresAt"
+                  ],
+                  "name": "account_sessions_expiresAt_idx_6b6b8c10",
+                  "prefix": "account_sessions_expiresAt_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "sessionId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "tokenHash"
+                  ]
+                }
+              ]
+            },
+            "accounts": {
+              "columns": {
+                "accountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "developmentAccount": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "displayName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "enabled": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "loginIdentifier": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "patientId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "patientId"
+                    ]
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  },
+                  "target": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patients"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "accountId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "loginIdentifier"
+                  ]
+                },
+                {
+                  "columns": [
+                    "patientId"
+                  ]
+                }
+              ]
+            },
+            "audit_logs": {
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "actorAccountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "auditLogId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "occurredAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "targetId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "targetType": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "audit_logs_actorAccountId_idx_f2eabb62"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "actorAccountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "audit_logs"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "actorAccountId"
+                  ],
+                  "name": "audit_logs_actorAccountId_idx_f2eabb62",
+                  "prefix": "audit_logs_actorAccountId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "actorAccountId",
+                    "occurredAt"
+                  ],
+                  "name": "audit_logs_actorAccountId_occurredAt_idx_9c73b238",
+                  "prefix": "audit_logs_actorAccountId_occurredAt_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "targetType",
+                    "targetId",
+                    "occurredAt"
+                  ],
+                  "name": "audit_logs_targetType_targetId_occurredAt_idx_ca49d5bb",
+                  "prefix": "audit_logs_targetType_targetId_occurredAt_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "auditLogId"
+                ]
+              },
+              "uniques": []
+            },
+            "password_credentials": {
+              "columns": {
+                "accountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "algorithm": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "credentialId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "passwordHash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "unique": [
+                      "accountId"
+                    ]
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "password_credentials"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                }
+              ],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "credentialId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "accountId"
+                  ]
+                }
+              ]
+            },
+            "patient_category_assignments": {
+              "checks": [
+                {
+                  "expression": "(\"active\" = true AND \"deactivatedAt\" IS NULL) OR (\"active\" = false AND \"deactivatedAt\" IS NOT NULL)",
+                  "name": "patient_category_assignment_dates_consistent_e1d18aa4",
+                  "prefix": "patient_category_assignment_dates_consistent"
+                },
+                {
+                  "expression": "\"category\" IN ('STUDENT', 'ADMISSION_APPLICANT', 'FACULTY', 'UNIVERSITY_EMPLOYEE')",
+                  "name": "patient_category_assignments_category_check_88344e23",
+                  "prefix": "patient_category_assignments_category_check"
+                }
+              ],
+              "columns": {
+                "activatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "active": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": true
+                  },
+                  "nullable": false
+                },
+                "assignmentId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PatientCategory",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "deactivatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "patientId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "patient_category_assignments_patientId_idx_e5f07e88"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patient_category_assignments"
+                  },
+                  "target": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patients"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "patientId",
+                    "active"
+                  ],
+                  "name": "patient_category_assignments_patientId_active_idx_9b994a43",
+                  "prefix": "patient_category_assignments_patientId_active_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "patientId"
+                  ],
+                  "name": "patient_category_assignments_patientId_idx_e5f07e88",
+                  "prefix": "patient_category_assignments_patientId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "patientId",
+                    "category"
+                  ],
+                  "name": "patient_category_one_active_assignment_0f516db8",
+                  "prefix": "patient_category_one_active_assignment",
+                  "unique": true,
+                  "where": "active = true"
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "assignmentId"
+                ]
+              },
+              "uniques": []
+            },
+            "patient_category_history": {
+              "checks": [
+                {
+                  "expression": "\"action\" IN ('ACTIVATED', 'DEACTIVATED')",
+                  "name": "patient_category_history_action_check_61125e05",
+                  "prefix": "patient_category_history_action_check"
+                },
+                {
+                  "expression": "\"category\" IN ('STUDENT', 'ADMISSION_APPLICANT', 'FACULTY', 'UNIVERSITY_EMPLOYEE')",
+                  "name": "patient_category_history_category_check_88344e23",
+                  "prefix": "patient_category_history_category_check"
+                }
+              ],
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PatientCategoryAction",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "actorAccountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "assignmentId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "category": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "PatientCategory",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "historyId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "occurredAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "patientId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "patient_category_history_actorAccountId_idx_f2eabb62"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "actorAccountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patient_category_history"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "patient_category_history_assignmentId_idx_8cfb4ac4"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "assignmentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patient_category_history"
+                  },
+                  "target": {
+                    "columns": [
+                      "assignmentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patient_category_assignments"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "patient_category_history_patientId_idx_e5f07e88"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patient_category_history"
+                  },
+                  "target": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patients"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "actorAccountId"
+                  ],
+                  "name": "patient_category_history_actorAccountId_idx_f2eabb62",
+                  "prefix": "patient_category_history_actorAccountId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "assignmentId"
+                  ],
+                  "name": "patient_category_history_assignmentId_idx_8cfb4ac4",
+                  "prefix": "patient_category_history_assignmentId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "patientId"
+                  ],
+                  "name": "patient_category_history_patientId_idx_e5f07e88",
+                  "prefix": "patient_category_history_patientId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "patientId",
+                    "occurredAt"
+                  ],
+                  "name": "patient_category_history_patientId_occurredAt_idx_58ced85c",
+                  "prefix": "patient_category_history_patientId_occurredAt_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "historyId"
+                ]
+              },
+              "uniques": []
+            },
+            "patients": {
+              "checks": [
+                {
+                  "expression": "sex IN ('MALE', 'FEMALE')",
+                  "name": "patients_sex_allowed_93cd8f4f",
+                  "prefix": "patients_sex_allowed"
+                }
+              ],
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "dateOfBirth": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "emailAddress": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "firstName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "lastName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "middleName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "mobileNumber": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "patientId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "sex": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "suffix": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "lastName",
+                    "firstName"
+                  ],
+                  "name": "patients_lastName_firstName_idx_3659da4b",
+                  "prefix": "patients_lastName_firstName_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "patientId"
+                ]
+              },
+              "uniques": []
+            },
+            "permissions": {
+              "columns": {
+                "code": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "permissionId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "permissionId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "code"
+                  ]
+                }
+              ]
+            },
+            "role_permissions": {
+              "checks": [
+                {
+                  "expression": "\"role\" IN ('PATIENT', 'CLINIC_PERSONNEL', 'CLINIC_ADMINISTRATOR')",
+                  "name": "role_permissions_role_check_28c92396",
+                  "prefix": "role_permissions_role_check"
+                }
+              ],
+              "columns": {
+                "permissionId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "RoleName",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "rolePermissionId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "role_permissions_permissionId_idx_f46fcdf5"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "permissionId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "role_permissions"
+                  },
+                  "target": {
+                    "columns": [
+                      "permissionId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "permissions"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "permissionId"
+                  ],
+                  "name": "role_permissions_permissionId_idx_f46fcdf5",
+                  "prefix": "role_permissions_permissionId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "rolePermissionId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "role",
+                    "permissionId"
+                  ]
+                }
+              ]
+            },
+            "university_identities": {
+              "checks": [
+                {
+                  "expression": "\"identityCategory\" IN ('STUDENT', 'FACULTY', 'UNIVERSITY_EMPLOYEE')",
+                  "name": "university_identities_identityCategory_check_e8d870f9",
+                  "prefix": "university_identities_identityCategory_check"
+                },
+                {
+                  "expression": "\"recordStatus\" IN ('ACTIVE', 'SUPERSEDED', 'INACTIVE')",
+                  "name": "university_identities_recordStatus_check_d46fa875",
+                  "prefix": "university_identities_recordStatus_check"
+                },
+                {
+                  "expression": "\"verificationStatus\" IN ('UNVERIFIED', 'VERIFIED')",
+                  "name": "university_identities_verificationStatus_check_c52c839f",
+                  "prefix": "university_identities_verificationStatus_check"
+                },
+                {
+                  "expression": "(\"recordStatus\" = 'SUPERSEDED' AND \"supersededAt\" IS NOT NULL AND \"replacedByIdentityId\" IS NOT NULL) OR (\"recordStatus\" <> 'SUPERSEDED' AND \"supersededAt\" IS NULL AND \"replacedByIdentityId\" IS NULL)",
+                  "name": "university_identity_replacement_consistent_5080b256",
+                  "prefix": "university_identity_replacement_consistent"
+                },
+                {
+                  "expression": "(\"verificationStatus\" = 'UNVERIFIED' AND \"verifiedAt\" IS NULL AND \"verifiedByAccountId\" IS NULL) OR (\"verificationStatus\" = 'VERIFIED' AND \"verifiedAt\" IS NOT NULL AND \"verifiedByAccountId\" IS NOT NULL)",
+                  "name": "university_identity_verification_consistent_49493a9e",
+                  "prefix": "university_identity_verification_consistent"
+                }
+              ],
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "identityCategory": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UniversityIdentityCategory",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "normalizedIdentifier": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "patientId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "recordStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "ACTIVE"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UniversityIdentityRecordStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "replacedByIdentityId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
+                "supersededAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "universityIdentifier": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "universityIdentityId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "verificationStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "UNVERIFIED"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UniversityIdentityVerificationStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "verifiedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "verifiedByAccountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "university_identities_patientId_idx_e5f07e88"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identities"
+                  },
+                  "target": {
+                    "columns": [
+                      "patientId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "patients"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "university_identities_replacedByIdentityId_idx_415c981a"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "replacedByIdentityId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identities"
+                  },
+                  "target": {
+                    "columns": [
+                      "universityIdentityId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identities"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "university_identities_verifiedByAccountId_idx_72dda6e2"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "verifiedByAccountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identities"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "patientId"
+                  ],
+                  "name": "university_identities_patientId_idx_e5f07e88",
+                  "prefix": "university_identities_patientId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "replacedByIdentityId"
+                  ],
+                  "name": "university_identities_replacedByIdentityId_idx_415c981a",
+                  "prefix": "university_identities_replacedByIdentityId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "verifiedByAccountId"
+                  ],
+                  "name": "university_identities_verifiedByAccountId_idx_72dda6e2",
+                  "prefix": "university_identities_verifiedByAccountId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "patientId",
+                    "identityCategory"
+                  ],
+                  "name": "university_identity_one_active_category_e4f66fce",
+                  "prefix": "university_identity_one_active_category",
+                  "unique": true,
+                  "where": "\"recordStatus\" = 'ACTIVE'"
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "universityIdentityId"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "identityCategory",
+                    "normalizedIdentifier"
+                  ]
+                }
+              ]
+            },
+            "university_identity_verification_history": {
+              "checks": [
+                {
+                  "expression": "action <> 'REVERSED' OR reason IS NOT NULL",
+                  "name": "identity_reversal_reason_required_57ab3d28",
+                  "prefix": "identity_reversal_reason_required"
+                },
+                {
+                  "expression": "\"action\" IN ('VERIFIED', 'REVERSED')",
+                  "name": "university_identity_verification_history_action_check_3628f9cc",
+                  "prefix": "university_identity_verification_history_action_check"
+                }
+              ],
+              "columns": {
+                "action": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "UniversityIdentityVerificationAction",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "actorAccountId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "occurredAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "universityIdentityId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "verificationHistoryId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "university_identity_verification_history_actorAccountI_f2eabb62"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "actorAccountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identity_verification_history"
+                  },
+                  "target": {
+                    "columns": [
+                      "accountId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "accounts"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "university_identity_verification_history_universityIde_4e0db2c5"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "universityIdentityId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identity_verification_history"
+                  },
+                  "target": {
+                    "columns": [
+                      "universityIdentityId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "university_identities"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "universityIdentityId",
+                    "occurredAt"
+                  ],
+                  "name": "identity_verification_events_idx_64d79f05",
+                  "prefix": "identity_verification_events_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "actorAccountId"
+                  ],
+                  "name": "university_identity_verification_history_actorAccountI_f2eabb62",
+                  "prefix": "university_identity_verification_history_actorAccountI",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "universityIdentityId"
+                  ],
+                  "name": "university_identity_verification_history_universityIde_4e0db2c5",
+                  "prefix": "university_identity_verification_history_universityIde",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "verificationHistoryId"
+                ]
+              },
+              "uniques": []
+            }
+          },
+          "valueSet": {
+            "PatientCategory": {
+              "kind": "valueSet",
+              "values": [
+                "STUDENT",
+                "ADMISSION_APPLICANT",
+                "FACULTY",
+                "UNIVERSITY_EMPLOYEE"
+              ]
+            },
+            "PatientCategoryAction": {
+              "kind": "valueSet",
+              "values": [
+                "ACTIVATED",
+                "DEACTIVATED"
+              ]
+            },
+            "RoleName": {
+              "kind": "valueSet",
+              "values": [
+                "PATIENT",
+                "CLINIC_PERSONNEL",
+                "CLINIC_ADMINISTRATOR"
+              ]
+            },
+            "UniversityIdentityCategory": {
+              "kind": "valueSet",
+              "values": [
+                "STUDENT",
+                "FACULTY",
+                "UNIVERSITY_EMPLOYEE"
+              ]
+            },
+            "UniversityIdentityRecordStatus": {
+              "kind": "valueSet",
+              "values": [
+                "ACTIVE",
+                "SUPERSEDED",
+                "INACTIVE"
+              ]
+            },
+            "UniversityIdentityVerificationAction": {
+              "kind": "valueSet",
+              "values": [
+                "VERIFIED",
+                "REVERSED"
+              ]
+            },
+            "UniversityIdentityVerificationStatus": {
+              "kind": "valueSet",
+              "values": [
+                "UNVERIFIED",
+                "VERIFIED"
+              ]
+            }
+          }
         },
         "id": "public",
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "64d4b64f45a5eed5da75f456d92729b2412d5c23b7d6f01bafaa8bdb542016de"
+    "storageHash": "f51c842b34a1be08921651ae48568e1711d1a7fc66be0625cd17028e1163511c"
+  },
+  "execution": {
+    "executionHash": "fa0325ed84e4c7259335b02554971bf736dd0e3e159c9e43f4cd9e2a5fa1e898",
+    "mutations": {
+      "defaults": [
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "account_roles",
+            "field": "accountRoleId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "account_sessions",
+            "field": "sessionId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "accounts",
+            "field": "accountId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "accounts",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "audit_logs",
+            "field": "auditLogId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "password_credentials",
+            "field": "credentialId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "password_credentials",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "patient_category_assignments",
+            "field": "assignmentId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "patient_category_history",
+            "field": "historyId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "patients",
+            "field": "patientId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "patients",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "permissions",
+            "field": "permissionId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "role_permissions",
+            "field": "rolePermissionId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "university_identities",
+            "field": "universityIdentityId",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv7",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "university_identity_verification_history",
+            "field": "verificationHistoryId",
+            "namespace": "public"
+          }
+        }
+      ]
+    }
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

@@ -13,7 +13,7 @@
 | 02.11 API and system architecture | Drafted | Stack, use cases, security, privacy | System, API, realtime, and deployment documents | Static architecture review | Endpoint and deployment approval |
 | 02.12 Architecture review | Drafted | Stages 02.03 through 02.11 | Traceability, scenario, and approval checklist | Static consistency review | User and institutional review |
 | Phase 02 decision consolidation | Drafted for provisional freeze | PD-001 through PD-024; existing architecture artifacts | Technical direction, scenario reassessment and status reconciliation | Static consistency review | Institutional and exact-value approval remain |
-| Phase 05.01 Patient data model proposal | Ready for review | Finalized patient categories and identity decisions | Proposed Patient, UniversityIdentity, and PatientCategoryHistory baseline | Static documentation consistency review | Awaiting explicit proposal approval before schema implementation |
+| Phase 05.01 Patient data model proposal | Implementation prepared; database apply blocked | Patient categories and identity decisions | Patient/authentication contract and additive migration source | Contract emission and migration integrity passed; apply stopped because the application role lacks database-level CREATE | Obtain an approved migration role; apply and verify before treating Patient operations as live |
 
 ## Targeted audit correction status
 

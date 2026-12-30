@@ -56,10 +56,12 @@ No production schema, migration, or database reset is approved.
 
 - The Prisma 8.0.1 contract workflow and read-only PostgreSQL 18.7 connection to `udm_clinic_db` as
   `udm_clinic_app` are verified. No application tables exist in `public`.
-- Authentication and authorization remain a separate approved implementation milestone. Fictional
-  frontend demo sessions are previews only and must not provide security controls.
-- Phase 05.01 - Patient Data Model / Patient Module remains blocked until database foundation and the
-  separate Authentication and Authorization Foundation milestone are completed and approved.
+- The approved Authentication and Patient foundation has source code and an additive migration plan.
+  The migration was not applied: the application role lacks the database-level CREATE privilege
+  required by the migration tool. No roles or permissions were changed.
+- Authentication and Patient operations must not be treated as live until an approved migration role
+  is available, the migration is applied, and database-backed verification passes. Fictional frontend
+  previews remain separate and provide no security controls.
 
 ## Approval Rule
 

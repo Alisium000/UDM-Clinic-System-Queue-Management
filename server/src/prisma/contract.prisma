@@ -1,0 +1,231 @@
+// use prisma-8
+
+enum RoleName {
+  PATIENT
+  CLINIC_PERSONNEL
+  CLINIC_ADMINISTRATOR
+}
+
+enum PatientCategory {
+  STUDENT
+  ADMISSION_APPLICANT
+  FACULTY
+  UNIVERSITY_EMPLOYEE
+}
+
+enum PatientCategoryAction {
+  ACTIVATED
+  DEACTIVATED
+}
+
+enum UniversityIdentityCategory {
+  STUDENT
+  FACULTY
+  UNIVERSITY_EMPLOYEE
+}
+
+enum UniversityIdentityRecordStatus {
+  ACTIVE
+  SUPERSEDED
+  INACTIVE
+}
+
+enum UniversityIdentityVerificationStatus {
+  UNVERIFIED
+  VERIFIED
+}
+
+enum UniversityIdentityVerificationAction {
+  VERIFIED
+  REVERSED
+}
+
+model Account {
+  accountId           Uuid        @id @onCreate(uuid(7))
+  loginIdentifier     String      @unique
+  displayName         String
+  enabled             Boolean     @default(false)
+  developmentAccount  Boolean     @default(false)
+  createdAt           TimestamptzJsDate(3) @default(now())
+  updatedAt           TimestamptzJsDate(3) @default(now()) @onUpdate(now())
+  patientId           Uuid?       @unique
+  patient             Patient?    @relation(fields: [patientId], references: [patientId], onDelete: Restrict)
+  passwordCredential  PasswordCredential?
+  roleAssignments     AccountRole[]
+  sessions            AccountSession[]
+  auditEvents         AuditLog[]  @relation("AuditActor")
+  categoryEvents      PatientCategoryHistory[] @relation("CategoryHistoryActor")
+  verifiedIdentities  UniversityIdentity[] @relation("IdentityVerifiedBy")
+  verificationEvents  UniversityIdentityVerificationHistory[] @relation("IdentityVerificationActor")
+
+  @@map("accounts")
+}
+
+model PasswordCredential {
+  credentialId  Uuid        @id @onCreate(uuid(7))
+  accountId     Uuid        @unique
+  passwordHash  String
+  algorithm     String
+  createdAt     TimestamptzJsDate(3) @default(now())
+  updatedAt     TimestamptzJsDate(3) @default(now()) @onUpdate(now())
+  account       Account     @relation(fields: [accountId], references: [accountId], onDelete: Restrict)
+
+  @@map("password_credentials")
+}
+
+model AccountRole {
+  accountRoleId  Uuid      @id @onCreate(uuid(7))
+  accountId      Uuid
+  role           RoleName
+  active         Boolean   @default(true)
+  assignedAt     TimestamptzJsDate(3) @default(now())
+  account        Account   @relation(fields: [accountId], references: [accountId], onDelete: Restrict)
+
+  @@unique([accountId, role])
+  @@index([accountId, active])
+  @@map("account_roles")
+}
+
+model Permission {
+  permissionId  Uuid            @id @onCreate(uuid(7))
+  code          String          @unique
+  description   String
+  roleGrants    RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  rolePermissionId  Uuid       @id @onCreate(uuid(7))
+  role              RoleName
+  permissionId      Uuid
+  permission        Permission @relation(fields: [permissionId], references: [permissionId], onDelete: Restrict)
+
+  @@unique([role, permissionId])
+  @@map("role_permissions")
+}
+
+model AccountSession {
+  sessionId       Uuid       @id @onCreate(uuid(7))
+  accountId       Uuid
+  tokenHash       String     @unique
+  activeRole      RoleName
+  expiresAt       TimestamptzJsDate(3)
+  lastUsedAt      TimestamptzJsDate(3) @default(now())
+  revokedAt       TimestamptzJsDate(3)?
+  createdAt       TimestamptzJsDate(3) @default(now())
+  account         Account    @relation(fields: [accountId], references: [accountId], onDelete: Restrict)
+
+  @@index([accountId, revokedAt])
+  @@index([expiresAt])
+  @@map("account_sessions")
+}
+
+model AuditLog {
+  auditLogId       Uuid        @id @onCreate(uuid(7))
+  actorAccountId   Uuid?
+  action           String
+  targetType       String
+  targetId         String?
+  occurredAt       TimestamptzJsDate(3) @default(now())
+  actor            Account?    @relation("AuditActor", fields: [actorAccountId], references: [accountId], onDelete: Restrict)
+
+  @@index([targetType, targetId, occurredAt])
+  @@index([actorAccountId, occurredAt])
+  @@map("audit_logs")
+}
+
+model Patient {
+  patientId             Uuid        @id @onCreate(uuid(7))
+  firstName             String
+  middleName            String?
+  lastName              String
+  suffix                String?
+  dateOfBirth           DateString
+  sex                   String
+  mobileNumber          String
+  emailAddress          String?
+  createdAt             TimestamptzJsDate(3) @default(now())
+  updatedAt             TimestamptzJsDate(3) @default(now()) @onUpdate(now())
+  account               Account?
+  categoryAssignments   PatientCategoryAssignment[]
+  categoryHistory       PatientCategoryHistory[]
+  universityIdentities  UniversityIdentity[]
+
+  @@check(expression: sql`sex IN ('MALE', 'FEMALE')`, name: "patients_sex_allowed")
+  @@index([lastName, firstName])
+  @@map("patients")
+}
+
+model PatientCategoryAssignment {
+  assignmentId   Uuid            @id @onCreate(uuid(7))
+  patientId      Uuid
+  category       PatientCategory
+  active         Boolean         @default(true)
+  activatedAt    TimestamptzJsDate(3) @default(now())
+  deactivatedAt  TimestamptzJsDate(3)?
+  patient        Patient         @relation(fields: [patientId], references: [patientId], onDelete: Restrict)
+  history        PatientCategoryHistory[]
+
+  @@index([patientId, active])
+  @@index([patientId, category], where: sql`active = true`, unique: true, name: "patient_category_one_active_assignment")
+  @@check(expression: sql`("active" = true AND "deactivatedAt" IS NULL) OR ("active" = false AND "deactivatedAt" IS NOT NULL)`, name: "patient_category_assignment_dates_consistent")
+  @@map("patient_category_assignments")
+}
+
+model PatientCategoryHistory {
+  historyId       Uuid                 @id @onCreate(uuid(7))
+  patientId       Uuid
+  assignmentId    Uuid
+  category        PatientCategory
+  action          PatientCategoryAction
+  actorAccountId  Uuid?
+  occurredAt      TimestamptzJsDate(3) @default(now())
+  patient         Patient              @relation(fields: [patientId], references: [patientId], onDelete: Restrict)
+  assignment      PatientCategoryAssignment @relation(fields: [assignmentId], references: [assignmentId], onDelete: Restrict)
+  actor           Account?             @relation("CategoryHistoryActor", fields: [actorAccountId], references: [accountId], onDelete: Restrict)
+
+  @@index([patientId, occurredAt])
+  @@map("patient_category_history")
+}
+
+model UniversityIdentity {
+  universityIdentityId   Uuid                                  @id @onCreate(uuid(7))
+  patientId              Uuid
+  identityCategory       UniversityIdentityCategory
+  universityIdentifier   String
+  normalizedIdentifier   String
+  recordStatus           UniversityIdentityRecordStatus       @default(ACTIVE)
+  verificationStatus     UniversityIdentityVerificationStatus  @default(UNVERIFIED)
+  verifiedAt             TimestamptzJsDate(3)?
+  verifiedByAccountId    Uuid?
+  supersededAt           TimestamptzJsDate(3)?
+  replacedByIdentityId   Uuid?
+  createdAt              TimestamptzJsDate(3) @default(now())
+  patient                Patient                               @relation(fields: [patientId], references: [patientId], onDelete: Restrict)
+  verifiedBy             Account?                              @relation("IdentityVerifiedBy", fields: [verifiedByAccountId], references: [accountId], onDelete: Restrict)
+  replacedBy             UniversityIdentity?                   @relation("IdentityReplacement", fields: [replacedByIdentityId], references: [universityIdentityId], onDelete: Restrict)
+  replaces               UniversityIdentity[]                  @relation("IdentityReplacement")
+  verificationHistory    UniversityIdentityVerificationHistory[]
+
+  @@unique([identityCategory, normalizedIdentifier])
+  @@index([patientId, identityCategory], where: sql`"recordStatus" = 'ACTIVE'`, unique: true, name: "university_identity_one_active_category")
+  @@check(expression: sql`("verificationStatus" = 'UNVERIFIED' AND "verifiedAt" IS NULL AND "verifiedByAccountId" IS NULL) OR ("verificationStatus" = 'VERIFIED' AND "verifiedAt" IS NOT NULL AND "verifiedByAccountId" IS NOT NULL)`, name: "university_identity_verification_consistent")
+  @@check(expression: sql`("recordStatus" = 'SUPERSEDED' AND "supersededAt" IS NOT NULL AND "replacedByIdentityId" IS NOT NULL) OR ("recordStatus" <> 'SUPERSEDED' AND "supersededAt" IS NULL AND "replacedByIdentityId" IS NULL)`, name: "university_identity_replacement_consistent")
+  @@map("university_identities")
+}
+
+model UniversityIdentityVerificationHistory {
+  verificationHistoryId  Uuid                                  @id @onCreate(uuid(7))
+  universityIdentityId   Uuid
+  actorAccountId         Uuid
+  action                 UniversityIdentityVerificationAction
+  reason                 String?
+  occurredAt             TimestamptzJsDate(3) @default(now())
+  universityIdentity     UniversityIdentity                    @relation(fields: [universityIdentityId], references: [universityIdentityId], onDelete: Restrict)
+  actor                  Account                               @relation("IdentityVerificationActor", fields: [actorAccountId], references: [accountId], onDelete: Restrict)
+
+  @@index([universityIdentityId, occurredAt], name: "identity_verification_events_idx")
+  @@check(expression: sql`action <> 'REVERSED' OR reason IS NOT NULL`, name: "identity_reversal_reason_required")
+  @@map("university_identity_verification_history")
+}
