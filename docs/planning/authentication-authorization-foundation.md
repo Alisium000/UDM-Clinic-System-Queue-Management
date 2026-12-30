@@ -1,141 +1,239 @@
-# Authentication and Authorization Foundation Milestone
+# Authentication and Authorization Foundation
 
-## Status
+## Status and objective
 
-Proposed implementation milestone. This document does not implement authentication, authorization,
-database models, middleware, routes, or frontend integration.
+**Planning proposal only; not implemented.** Replace client-side demo identity with server-managed
+accounts and enforce authentication, role, permission, ownership, and staff-actor boundaries before
+protected Patient functionality is built.
 
-## Milestone objective
+The follow-up [architecture and decision review](./authentication-architecture-decision-review.md)
+adds decision options/consequences and supplemental AUTH-06 through AUTH-09 questions; those
+recommendations also remain unapproved.
 
-Replace fictional browser demo sessions with server-managed identity and enforce role and permission
-boundaries before any protected Patient or sensitive identity operation is implemented.
+This plan preserves the three approved top-level roles:
 
-## Account model
+- `PATIENT`
+- `CLINIC_PERSONNEL`
+- `CLINIC_ADMINISTRATOR`
 
-- Add an `Account` or integrate with an existing account implementation; the repository contains no
-  existing server Account model.
-- Store a permanent account UUID, unique login identity, credential metadata or external identity
-  subject, lifecycle status, and timestamps.
-- Keep password credentials or external identity strategy as an implementation decision requiring
-  explicit developer approval.
-- Support active, suspended, and recovery states only after approved status values are finalized.
-- Represent the Patient relationship as optional and one-to-one in both directions:
-  zero or one Patient to one Account, and zero or one Account to one Patient.
-- Implement linking and unlinking as explicit, authorized transactions.
-- Never infer account linkage from name, mobile number, or university identifier.
-- Preserve an Account without a Patient when the approved authentication architecture requires an
-  account that is not yet linked to a person.
+There is no `SUPER_ADMINISTRATOR`. Patient categories (`STUDENT`, `ADMISSION_APPLICANT`, `FACULTY`,
+`UNIVERSITY_EMPLOYEE`) remain separate from roles. An admission applicant does not need an Account;
+the limited QR queue form is not account registration.
 
-## Staff actor identity
+## Proposed data model
 
-- Require authentication for every staff mutation.
-- Derive `actorAccountId` from the server-authenticated session, never from a browser-supplied ID.
-- Represent Clinic Personnel and Clinic Administrator as authorization roles or permission assignments,
-  separate from the Patient category model.
-- Resolve the actor to an Account and applicable scope before category, identity, verification,
-  replacement, reversal, or linking operations.
+All models below are proposals. Their migrations require a separate implementation approval.
 
-## Authentication and session management
+| Entity                                    | Purpose and proposed relationships                                                                                                                       | Constraints and security considerations                                                                                                                                                                                                                                                                               |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Account`                                 | Durable account UUID, normalized login identity, lifecycle state, and timestamps. Optional link to one Patient, deferred until the Patient model exists. | Login identity uniqueness and lifecycle values require decisions. Never create a Patient or link one by matching names, email, mobile, or university identifier. When Patient exists, use an optional unique Account-side `patientId` FK or equivalent so either side can exist alone and each can link at most once. |
+| `PasswordCredential` (conditional)        | One credential record for an Account if local password authentication is approved. Keeps secret verifier material separate from profile and roles.       | Store only an adaptive password hash and its algorithm/version metadata; never reversible passwords. No password policy or identity-provider integration is assumed.                                                                                                                                                  |
+| `Role` / fixed role enum                  | Identifies only the three approved roles.                                                                                                                | Do not model patient categories as roles. Do not add a super-admin role. Role assignments do not alone imply unlimited data access.                                                                                                                                                                                   |
+| `AccountRole`                             | Joins Account to its assigned top-level role(s); can record assignment status, timestamps, and assigning actor.                                          | Supports either one or multiple roles structurally, while effective assignment behavior is blocked on PD-005. Unique account-role pair; assignments are server-authorized and audited.                                                                                                                                |
+| `Permission` and role/assignment mapping  | Represents the approved operation permissions and optional scope assignments for staff.                                                                  | Permission names, templates, service scopes, defaults, and hierarchy remain subject to PD-017 and PD-018. Do not seed invented permissions or grant new authority by UI behavior.                                                                                                                                     |
+| `AccountSession`                          | One row per server-managed session, linked to Account. Supports expiration and revocation across requests/process restarts.                              | Generate an opaque cryptographically random token; store only a non-reversible token digest. Record created, expiry, last-use and revoked timestamps. Never store the raw browser token or password.                                                                                                                  |
+| `PasswordRecoveryChallenge` (conditional) | Short-lived, single-use recovery challenge if a recovery process is approved.                                                                            | PD-004 blocks the recovery workflow. Store only a challenge digest with expiry/consumption and attempt state. Do not prescribe email, SMS, clinic reset, or identity proofing.                                                                                                                                        |
+| `AuditEvent`                              | Append-only record of actor, action, target, time, and required reason for sensitive changes.                                                            | Restrict writes to server code and reads to approved authorization. Never record passwords, raw session/recovery tokens, or unnecessary medical/personal values. No retention period is proposed.                                                                                                                     |
 
-The implementation should use server-managed, expiring sessions. The exact mechanism requires approval,
-but the preferred baseline is an HTTP-only, secure, SameSite cookie containing an opaque session
-identifier with server-side session state.
+### Account and Patient relationship
 
-Required controls:
+Patient identity remains durable and independent. An Account may be unlinked; a Patient may be unlinked;
+an admission applicant can receive clinic service without an Account. Once Patient exists, the proposed
+optional unique Account-to-Patient foreign key enforces zero-or-one linkage in either direction.
+Linking/unlinking is explicit, authorized, transactionally applied, and audited. No heuristic matching
+or automatic merge is allowed. The Account model/migration must not wait for, create, or own Patient
+identity.
 
-- account and session creation after credential verification;
-- session expiration, logout, revocation, and password/reset invalidation;
-- secure cookie configuration for HTTPS deployment;
-- CSRF protection for cookie-authenticated state-changing requests;
-- authentication abuse throttling;
-- secrets loaded only from environment variables;
-- no credential or session values in logs or browser application state.
+### Authentication and role assignment are distinct
 
-Password storage may use a purpose-built password hashing function if password-based authentication is
-approved. An external identity provider may be considered only with a separate approved integration
-decision.
+The server first establishes the authenticated Account from a valid session. It then loads the account's
+approved role assignments and permission/scope assignments. A Patient role does not derive from
+category; staff authority never derives from a patient category. Account role selection, if multi-role is
+approved, cannot be supplied as an authorization assertion by the browser.
 
-## Authorization and permissions
+## Authentication and session design proposal
 
-- Add authentication middleware that rejects missing or invalid sessions.
-- Add authorization middleware for required roles and permissions.
-- Enforce clinic operation scope independently of frontend route visibility.
-- Allow both Clinic Personnel and Clinic Administrator credential verification only after server-side
-  role and permission checks.
-- Restrict Patient and identity reads according to the approved sensitive-data matrix.
-- Recheck authorization for the target resource at every mutation, not only in the React interface.
-- Return stable 401 and 403 responses without exposing sensitive identifiers or internal errors.
+- Keep the authentication strategy local to this system unless an external identity integration is
+  separately approved. No provider is selected by this plan.
+- If password authentication is approved, use a maintained adaptive password-hashing implementation,
+  not encryption or a fast general-purpose digest. A final library and parameters require dependency
+  review and approval before installation.
+- Establish centralized server runtime environment loading and validate required auth/session
+  configuration at startup; loading `dotenv/config` from the Prisma configuration does not load it in
+  the Express process.
+- Normalize and validate the login identity server-side. Use generic login failure responses to limit
+  account enumeration; do not reveal whether an account exists, is suspended, or has an incorrect
+  password.
+- Create the session only after successful credential verification and approved account-state checks.
+- Prefer an opaque, random session identifier in an HTTP-only cookie and a database-backed server session
+  whose stored token is hashed. Never trust a role, account ID, or actor ID from the browser.
+- Revalidate account status and session revocation on protected requests. Support expiry, logout,
+  administrator/session revocation, and revocation after credential or privilege changes according to
+  approved policy.
+- Model a session per device/browser. A concurrent-session limit or forced single-session behavior is a
+  policy decision; do not silently impose one.
+- Configure `Secure`, `SameSite`, cookie path/domain, HTTPS, trusted origins, and credentialed CORS only
+  within PD-024's approved local and production secure-context policy.
+- For cookie-authenticated mutations, enforce CSRF defenses and validate request origin/referer against
+  an explicit allowlist. CORS is not itself CSRF protection.
+- Apply a bounded login/recovery abuse control with a store suitable for the eventual deployment
+  topology. Return generic errors and avoid logging secrets or full submitted identifiers.
+- Recovery, activation, registration, and account suspension/reactivation must follow PD-004 and PD-006.
+  Existing preview pages are not their policy or backend contracts.
 
-## Audit attribution
+## Authorization architecture proposal
 
-Add an append-only audit event mechanism or approved existing equivalent for:
+1. An authentication middleware validates the server-side session and attaches a typed server-derived
+   principal (account ID, approved roles, permission assignments, and session ID) to the request.
+2. A role guard checks one of the three approved top-level roles where required.
+3. Permission/scope checks enforce only approved operations; service/record scope is checked server-side
+   at the resource boundary.
+4. Ownership checks bind Patient access to the Patient linked to the authenticated Account and reject
+   another account's resource IDs. Clinic roles still require their own approved permission/scope.
+5. Mutations derive the audit actor from the authenticated principal, never a request-body actor ID.
+6. React route and navigation guards may improve UX but are not security controls. Every protected REST
+   endpoint and future realtime subscription independently authorizes requests.
+7. Apply authorization to account, role, permission, and administrator changes to prevent self-escalation
+   and unauthorized assignment of higher privilege. Do not infer the exact Clinic Administrator
+   restrictions beyond the approved role responsibilities and PD-018.
 
-- Patient registration;
-- category membership and transition changes;
-- UniversityIdentity creation and replacement;
-- credential verification and reversal;
-- Patient/Account linking and unlinking;
-- sensitive status or archival changes.
+## Proposed API and middleware plan
 
-Each event must preserve the authenticated actor, action, target Patient or account UUID, timestamp,
-affected values or before/after record references, and reason for reversal or required consequential
-changes. Audit mutation endpoints must not permit ordinary updates or deletion.
+Existing API design documents list proposed auth/account endpoints; none currently exist in Express.
+The following remains a proposed operation inventory, not a finalized contract:
 
-## Database plan
+| Proposed operation                                 | Access and guard                                                                                                                       |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/v1/auth/login`                          | Public; schema validation, abuse throttling, generic errors; establish session only after verification.                                |
+| `GET /api/v1/auth/session`                         | Authenticated session; return minimum role/portal context, not credential/session secrets.                                             |
+| `POST /api/v1/auth/logout`                         | Authenticated session and CSRF/origin validation; revoke only the current session unless policy says otherwise.                        |
+| `POST /api/v1/auth/password/change`                | Authenticated account, CSRF/origin validation, current credential verification, session invalidation policy.                           |
+| Recovery initiation/completion                     | Deferred; public rate-limited challenge endpoints only after PD-004 and security approval.                                             |
+| Account status, role and permission administration | Authenticated Clinic Administrator plus the approved operation/scope; audit atomically. Route shape and payload remain to be designed. |
+| Account-Patient link/unlink                        | Explicit authorized operation, target confirmation, transaction, ownership/conflict checks, and audit; no automatic match.             |
 
-Required future migrations must add only the approved authentication and authorization entities:
+Suggested middleware responsibilities, in order:
 
-- Account and its lifecycle fields;
-- session records if server-side sessions are selected;
-- role and permission assignments, or an approved existing equivalent;
-- audit event storage;
-- the optional unique Account foreign key on Patient or the optional unique Patient foreign key on
-  Account, once ownership is approved.
+- request correlation and safe error mapping;
+- body size/schema validation;
+- trusted-origin and CSRF checks for cookie-authenticated mutation requests;
+- session cookie parsing and server-side session validation;
+- account lifecycle and session-revocation check;
+- role and permission guard;
+- resource ownership and service/scope check;
+- transactionally attributed audit for sensitive mutations.
 
-No migration in this milestone may add Patient, category, university identity, or queue models.
+Routes should remain thin, delegating to authentication/account modules and shared session, authorization,
+audit, validation, and error utilities as required by repository architecture. API naming and response
+contracts should be reconciled with [the existing proposal](../architecture/api-design.md) before
+implementation.
 
-## Backend implementation plan
+## Staff actor identity and audit
 
-1. Add environment-loaded configuration for authentication secrets and cookie policy.
-2. Add database-backed Account lookup and credential verification.
-3. Add login, logout, recovery hooks where approved, and session retrieval routes.
-4. Add authentication and authorization middleware.
-5. Add an audit service that writes actor-attributed events in the same database transactions as protected
-   mutations.
-6. Replace demo account assumptions in protected UI flows only after server sessions exist.
-7. Add server-side tests for anonymous access, wrong role, wrong scope, expired session, revoked session,
-   CSRF rejection where applicable, and audit attribution.
+For each authenticated staff request, use a server-created principal such as
+`request.auth = { accountId, sessionId, roles, permissions }`. This context is the only trusted source
+of the staff actor. It must be created after server-side session lookup and permission evaluation;
+request payloads must not override it.
 
-## Frontend implementation plan
+Write append-only audit events in the same database transaction as sensitive state changes. Include
+actor Account UUID, action, target entity and stable target UUID, UTC event timestamp, and reason where
+the workflow requires one. Where a value change needs evidence, capture minimum necessary before/after
+state without secrets, raw tokens, or unnecessary sensitive data. Audit reads/mutations themselves are
+permission-controlled. Retention and disposal remain subject to PD-022 and institutional policy; no
+retention period is set here.
 
-- Add real session bootstrap and loading/error states.
-- Replace `simulatedSession` security assumptions with read-only presentation derived from server
-  session state.
-- Hide unauthorized controls only as UX feedback; never rely on hiding as authorization.
-- Route login, logout, session expiration, and forbidden responses to truthful application states.
-- Keep public and applicant queue surfaces separate from authenticated account flows.
+## Phased implementation plan
 
-## Testing and acceptance criteria
+| Phase                                        | Deliverable                                                                                                                                                                                                                                                                     | Dependencies and exit evidence                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0. Decision and contract gate                | Resolve the approvals in the pending-decision register; confirm login identity, credential strategy, role behavior, account lifecycle, permission boundary, session/transport policy, and persistence approach.                                                                 | No schema or endpoint implementation starts while a blocking policy is undecided.                                     |
+| 1. Account and authorization data foundation | Add approved Account/credential metadata, role assignments, permission/scope representation, and append-only audit concepts to the Prisma 8 contract. Prepare reviewed migration; preserve no Patient dependency. Establish centralized runtime environment loading/validation. | Contract validation, safe migration review, constraints tests. Patient link FK deferred until Patient exists.         |
+| 2. Credential verification and login service | Implement server-side account lookup, normalized login validation, adaptive password verify if approved, generic failures, and safe throttling.                                                                                                                                 | Unit tests for correct/incorrect credentials, unknown account, suspended state, timing/error disclosure, throttling.  |
+| 3. Session lifecycle                         | Add opaque token issuance/digest storage, cookie configuration, session lookup, expiry, logout, revocation, and CSRF/origin protections as approved.                                                                                                                            | Integration tests for create/read/expire/revoke, cookie attributes and CSRF.                                          |
+| 4. Authorization and account administration  | Add request principal, role/permission/scope middleware, protected account and assignment operations, and change invalidation.                                                                                                                                                  | Tests for anonymous access, wrong role/permission/scope, direct-object ownership, self-escalation, and stale grants.  |
+| 5. Staff actor and auditing                  | Add immutable audit writer and atomic attribution for account/permission/credential/session operations.                                                                                                                                                                         | Prove server actor attribution cannot be overridden and audit persists atomically; define no retention period.        |
+| 6. Client integration                        | Connect existing login/session flows to API; add session loading, authenticated route UX, logout and truthful error states. Keep development previews explicitly distinct from production auth.                                                                                 | Client/API integration tests and manual keyboard/navigation checks; no frontend-only access is considered sufficient. |
+| 7. Security and release verification         | Run focused tests and static checks; review dependency versions, cookie/origin configuration, logs, migration, and environment secrets.                                                                                                                                         | Approval checklist passes; no actual UDM policy or regulatory compliance is claimed without institutional evidence.   |
 
-- A missing or invalid session cannot perform protected operations.
-- Clinic Personnel and Clinic Administrator permissions are both tested where their approved operations
-  overlap.
-- An unauthorized browser-supplied actor ID cannot alter audit attribution.
-- Session expiry, logout, revocation, and CSRF behavior are verified.
-- Audit events are written atomically with their protected operations.
-- No credentials, secrets, session identifiers, or sensitive audit payloads are written to ordinary logs.
-- The Patient database and UI do not depend on demo-session identity.
+Phase 4 and Phase 5 may share transactions but should not precede the server identity/session foundation.
+Patient CRUD and Patient models are not part of this milestone. Patient-facing access and the optional
+one-to-one Patient link are integrated only in the later approved Patient phase.
 
-## Implementation dependencies
+## Focused test strategy
 
-- Database foundation and `DATABASE_URL` verification.
-- Developer approval of password-based versus external authentication.
-- Developer approval of session, cookie, CSRF, and recovery policy.
-- Developer approval of the role and permission matrix.
-- Optional account linking rules remain explicitly authorized and separately auditable.
+Automate with the existing server Vitest/Supertest setup after implementation:
 
-## Recommended implementation order
+- valid login; incorrect/unknown login generic response; password verifier behavior;
+- suspended/inactive account denial according to approved lifecycle;
+- session creation, lookup, expiry, logout, revocation and concurrent sessions according to policy;
+- unauthenticated, wrong-role, wrong-permission, and wrong-scope API requests;
+- Patient ownership and cross-account ID substitution;
+- role assignment and administrator self-escalation denial;
+- CSRF/origin enforcement and session cookie attributes where cookie sessions are selected;
+- throttling and recovery generic responses where recovery is approved;
+- actor attribution sourced from session rather than browser input;
+- audit persistence/atomicity and omission of credentials/tokens from logs;
+- explicit Account/Patient link constraints, no automatic linking, and conflict behavior after Patient
+  model exists.
 
-1. Database foundation and live connection verification.
-2. Authentication and Authorization Foundation milestone.
-3. Patient Data Model and Patient module, after both milestones are approved.
+Manually verify approved secure-context configuration in local development and HTTPS deployment,
+production account-access copy/routes, browser cookie behavior, logout, expired sessions, and accessible
+error/loading states. Browser automation is not currently configured.
+
+## Pending decision register
+
+| Decision | Question and recommended direction                                                                                                                                                                                                                                         | Approval needed                                                                        | Blocks                                                                     |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| PD-004   | Which account recovery process is authorized? Prefer a verified, auditable, rate-limited challenge only after the institution approves identity proofing/channel; do not select email, SMS, or staff reset now.                                                            | Developer security approval and institutional confirmation                             | Recovery routes and recovery UI integration.                               |
+| PD-005   | Can an Account hold multiple simultaneous top-level roles? Recommend a join-table capable design; defer role assignment and portal-selection behavior until the allowed combination rule is approved.                                                                      | Developer/product approval; institutional confirmation if role policy is institutional | AccountRole constraints and post-login routing.                            |
+| PD-006   | What account registration, activation, suspension, reactivation, and status transitions apply? Keep registration/account lifecycle distinct; do not activate based on self-asserted identity.                                                                              | Developer/product and institutional approval                                           | Account lifecycle schema, login eligibility, administration operations.    |
+| PD-017   | Which default permissions/templates apply to physicians, dentists, nurses, assistants, and custom profiles? Preserve configurable assignments but do not seed or infer permissions from titles.                                                                            | Developer and institutional confirmation                                               | Permission seed data, staff templates and authorization matrix.            |
+| PD-018   | What exact administrative permissions/scope boundaries apply? Preserve one Clinic Administrator role, least privilege, server checks and audit; do not add super-admin or imply unrestricted access.                                                                       | Developer and institutional approval                                                   | Administrator permission seeds and account/role/permission administration. |
+| PD-024   | What local and production secure-context, HTTPS, cookie, SameSite, CORS and trusted-origin configuration applies? Recommend HTTPS and explicit restricted origin allowlists in production; do not invent production domains or relax cookie policy silently.               | Developer/infrastructure and security approval; institutional deployment confirmation  | Cookie attributes, CSRF/CORS policy and deployment configuration.          |
+| AUTH-01  | Which login identifier is approved (and how does it map to distinct university-identity namespaces)? Recommend a normalized unique Account login key separate from Patient identity, without automatically treating a credential identifier as proof of account ownership. | Developer and institutional confirmation                                               | Account uniqueness, login lookup, registration/activation.                 |
+| AUTH-02  | Is local password authentication approved, or is an external identity integration required? Recommend no external provider absent approval; if local credentials are approved, select and review a maintained adaptive hash implementation and policy.                     | Developer and institutional confirmation                                               | Credential schema and login implementation.                                |
+| AUTH-03  | What account-independent identity/verification process authorizes creating, linking, and unlinking accounts? Recommend explicit administrator-approved workflow and audit; never automatic matching.                                                                       | Developer and institutional confirmation                                               | Account provisioning and optional Patient-link operation.                  |
+| AUTH-04  | What session lifetime, concurrent-session policy, reauthentication, and global-revocation behavior apply? Recommend revocable server-side sessions and revoking affected sessions on credential/privilege change; no fixed time or session limit is assumed.               | Developer security approval; institutional confirmation where policy applies           | Session constraints and account security UX.                               |
+| AUTH-05  | What audit-event access, retention and disposal policy applies? Recommend append-only, minimum-necessary events; no retention period is proposed.                                                                                                                          | Developer and institutional/legal confirmation                                         | Audit data lifecycle and privileged audit UI.                              |
+
+## Readiness assessment
+
+### Can proceed after milestone authorization
+
+- Database foundation is verified: the dedicated app role connects to `udm_clinic_db` on PostgreSQL 18.7;
+  the expected privileges are true, no public base tables exist, and Prisma 8 schema-only verification
+  succeeded.
+- Existing React forms and shell components can be reused as presentation, not authentication controls.
+- API patterns, security/privacy requirements, roles, and pending decision IDs are documented.
+
+### Requires approval before implementation
+
+- Decide local password versus an approved identity integration and the unique login identity.
+- Resolve PD-005, PD-006, PD-017, PD-018, PD-024 and session/role behavior.
+- Approve migration scope and the Account/Patient FK integration boundary.
+- Approve implementation dependencies after version/security review; none are installed by this plan.
+
+### Requires institutional confirmation
+
+- Recovery proofing/channel and account lifecycle policy (PD-004, PD-006).
+- Actual role combinations and staff permission templates/scopes (PD-005, PD-017, PD-018).
+- Login identity source, account provisioning/linking process, secure production origins and deployment
+  policy (AUTH-01, AUTH-03, PD-024).
+- Audit retention/disposal and applicable institutional privacy controls (AUTH-05, PD-022).
+
+### Architectural blockers
+
+- No runtime persistence client/repository, Account model, auth route, session store, middleware, audit
+  writer, or authorization tests exist.
+- Prisma 8 contract/database verification works, but the implementation must choose and validate a
+  runtime persistence integration without modifying the current database prematurely.
+- PD decisions listed above affect schema and security behavior.
+- `server/.env` is configured and protected; future Express auth configuration still needs deliberate
+  runtime dotenv loading and required-variable validation.
+
+### Recommended next task
+
+Obtain approval for the blocking decisions and the phase-0 implementation contract, then authorize a
+separate Authentication and Authorization Foundation implementation. Do not begin Phase 05.01 Patient
+operations until the authenticated actor and server authorization prerequisites are implemented and
+verified.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Authentication Architecture and Decision Review
+
+- Reviewed the Authentication and Authorization Foundation proposal and existing implementation
+  findings.
+- Added options, consequences, recommendations, user/institution approval gates, and a dependency-aware
+  implementation sequence.
+- Corrected security finding paths and clarified that the reported items are preview limitations or
+  missing foundations, not confirmed exploitable backend vulnerabilities.
+- No application code, Prisma contract, migration, database object, dependency, or interface was changed.
+
 ## Unreleased - Unified Login and Connected Portal Navigation
 
 - Added a temporary Choose Account selector with Alex Student, Jordan Reyes and Morgan Santos demo accounts.

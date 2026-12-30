@@ -15,11 +15,9 @@ This document records preparation findings only. It does not create migrations o
 
 ## Environment protection
 
-`server/.env.example` now identifies the intended `udm_clinic_app` / `udm_clinic_db` target with a
-placeholder password. `server/.env` was created locally with the same placeholder and is ignored by Git.
-
-The developer must replace `<LOCAL_PASSWORD>` directly in `server/.env`. Do not send the password in chat,
-commit it, or print it in commands or reports.
+`server/.env.example` identifies the intended `udm_clinic_app` / `udm_clinic_db` target with a placeholder
+password. The local `server/.env` contains the developer-provided connection secret and remains ignored
+and untracked. Its contents must not be printed or committed.
 
 ## Verified ignore behavior
 
@@ -29,6 +27,11 @@ The following ignore checks were completed:
 - `server/.env.local` and `server/.env.development.local` are ignored.
 - `server/.env.example` remains an exception and may be committed.
 - `git ls-files --error-unmatch server/.env` confirmed that `server/.env` is not tracked.
+- A live connection using the environment loaded by dotenv authenticated as `udm_clinic_app` to
+  `udm_clinic_db` and returned PostgreSQL server version `18.7`.
+- Read-only privilege checks returned true for database CONNECT and public-schema USAGE and CREATE.
+- Read-only schema inspection returned zero public base tables.
+- `prisma db verify --schema-only` completed with exit code 0 and outcome `match`.
 
 ## Prisma findings
 
@@ -59,58 +62,51 @@ npx prisma db schema --db '<DATABASE_URL>'
 npx prisma db verify --db '<DATABASE_URL>'
 ```
 
-Live database commands must not be run until the local password is configured. Migration planning,
-application, reset, update, and push operations remain prohibited for this preparation milestone.
+Read-only live database verification is complete. Migration planning/application, reset, update, and push
+operations were not run and remain outside this preparation milestone.
 
 ## PostgreSQL compatibility
 
 PostgreSQL 18.7 is installed and its service is running. The Prisma configuration explicitly declares
-PostgreSQL 18 capabilities, so the package architecture is compatible at the configuration level.
-No live PostgreSQL 18.7 compatibility can be marked verified until `udm_clinic_app` successfully connects
-through the application's `DATABASE_URL`.
+PostgreSQL 18 capabilities, and the configured application role connected successfully. Prisma 8
+schema-only verification matched the live schema without modifying it.
 
 ## Database role verification
 
-The dedicated role and database are reported by the developer as:
+The dedicated role and database were verified through the configured application connection:
 
 - database: `udm_clinic_db`;
 - role: `udm_clinic_app`;
 - PostgreSQL: 18.7;
 - CONNECT and public-schema USAGE/CREATE permissions: present.
 
-These facts remain externally reported until a live read-only connection is available. No role creation,
-role reset, privilege grant, table inspection using elevated credentials, or object modification was
-performed.
+The live session confirmed `current_user`, `current_database()`, and `server_version`. Read-only
+privilege checks confirmed CONNECT, public-schema USAGE, and CREATE. No role creation, role reset,
+privilege grant, or object modification was performed.
 
 ## Read-only verification procedure
 
-After replacing `<LOCAL_PASSWORD>` in `server/.env`, run:
+The following commands were used for Prisma's read-only configuration/schema checks after the local
+connection was configured:
 
 ```sh
 cd server
 npx prisma contract print
-npx prisma db schema --db "$env:DATABASE_URL"
+npx prisma db verify --schema-only
 ```
 
-PowerShell does not automatically load `server/.env` for a standalone shell command. Use the
-application's dotenv-capable process or export the variable in the current shell. Do not print the
-resolved value.
-
-The exact connection can also be read-only tested with `psql`:
-
-```sh
-"C:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 5432 -U udm_clinic_app -d udm_clinic_db -c "select current_user, current_database(), current_setting('server_version');" -w
-```
-
-Enter the password only through the local PostgreSQL password mechanism. Do not add it to command history
-or source files.
+The schema-only command uses the connection from the Prisma configuration and is read-only. The
+connection identity, database, server version, grants, and public-table count were queried through the
+existing dotenv-loaded local configuration using read-only SQL. Neither the password nor the full
+connection URL was printed. Standalone PowerShell commands do not automatically load `server/.env`;
+scripts that need it must use dotenv or set the variable without echoing it.
 
 ## Readiness assessment
 
-| Objective | Status | Evidence / remaining work |
-| --- | --- | --- |
-| Dedicated PostgreSQL role | REQUIRES APPROVAL | Developer-created role facts are reported but not live-verified by this task. |
-| Local environment configuration | COMPLETE | Placeholder `.env` exists locally and is ignored; developer password entry remains required. |
-| Prisma 8 validation workflow | COMPLETE | Prisma 8.0.1 contract emission completed successfully from `server/`. |
-| Authentication prerequisite plan | COMPLETE | Separate implementation-ready milestone is documented. |
-| Phase 05.01 readiness | BLOCKED | Live database verification and Authentication/Authorization Foundation approval are required. |
+| Objective                        | Status   | Evidence / remaining work                                                                                          |
+| -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| Dedicated PostgreSQL role        | COMPLETE | Live connection authenticated as `udm_clinic_app`; CONNECT, public USAGE, and CREATE checks passed.                |
+| Local environment configuration  | COMPLETE | Actual connection succeeds; `server/.env` is ignored and untracked.                                                |
+| Prisma 8 validation workflow     | COMPLETE | Contract emission and read-only live schema verification completed successfully.                                   |
+| Authentication prerequisite plan | COMPLETE | Separate implementation-ready milestone is documented; implementation remains pending approval.                    |
+| Phase 05.01 readiness            | BLOCKED  | Database foundation is ready; Authentication/Authorization Foundation implementation and approval remain required. |
