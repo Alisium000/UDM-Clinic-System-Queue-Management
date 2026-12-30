@@ -47,7 +47,7 @@ aggregate reporting to remove repeating groups and redundant functional dependen
 ### Third Normal Form
 
 - Account status and role information are stored with the account or join entity, not duplicated in appointments.
-- Patient category belongs to `PatientProfile` or its approved directory relationship.
+- Patient category belongs to `Patient.currentCategory`; category transitions belong to `PatientCategoryHistory`.
 - Service names are stored once in `ClinicService`; schedules and capacity reference the service.
 - Queue live status remains in `QueueEntry`, while reasons and transitions use history entities.
 - Public queue data is derived and is not stored as a patient-identifiable public entity.
@@ -55,7 +55,8 @@ aggregate reporting to remove repeating groups and redundant functional dependen
 ### Functional dependency examples
 
 - `account_id -> account_status, directory_record_id, password_hash`
-- `directory_record_id -> university_identifier, full_name, patient_category, source_status`
+- `patient_id -> current_category, minimum_name_fields, timestamps`
+- `university_identity_id -> patient_id, identity_category, university_identifier, verification_status, verified_at, verified_by_actor_id`
 - `appointment_id -> public_reference, account_id, service_id, slot_id, status, version`
 - `queue_entry_id -> queue_id, account_id, appointment_id, walkin_type, status, position, version`
 - `service_id, operating_date -> schedule and admission configuration associations`
@@ -76,9 +77,10 @@ functional dependencies. It does not treat a surrogate key as automatic normaliz
 
 | Table | Candidate key(s) | Functional dependencies | 1NF/2NF/3NF and anomalies |
 | --- | --- | --- | --- |
-| Account | account_id; university_directory identity when present | account_id -> credentials/status/timestamps; directory_record_id -> one account under policy | Atomic. Surrogate key is not a partial/ transitive escape: directory identity and status are not repeated. 3NF. |
-| PatientProfile | patient_profile_id; account_id | patient_profile_id -> account_id/category/display/contact; account_id -> profile within 1:1 policy | Atomic and separated from authentication and role. 3NF. |
-| UniversityDirectoryRecord | directory_record_id; university_identifier within namespace | directory_record_id -> identity values/status/source; university_identifier -> row within namespace | Atomic. Department or category must not be folded into directory text. 3NF. |
+| Account | account_id | account_id -> credentials/status/timestamps | Atomic and separate from the independent Patient identity. 3NF. |
+| Patient | patient_id | patient_id -> current_category/minimum name fields/timestamps | Atomic. Name is not a candidate key. 3NF. |
+| UniversityIdentity | university_identity_id; unresolved identifier candidate key | university_identity_id -> patient/category/identifier/verification/actor/timestamps | 1NF. Identifier uniqueness and lifecycle remain unresolved. 3NF at the proposed entity level. |
+| PatientCategoryHistory | category_history_id; (patient_id, changed_at) candidate pending sequence policy | id -> patient/previous/new/category timestamp/actor | Append-only and atomic. 3NF. |
 | RegistrationRequest | registration_request_id; one pending review per account/identity under policy | id -> submitted values/review/actor/timestamps | Atomic. Account and directory relationships use FKs. 3NF. |
 | Role | role_id; code | role_id/code -> name | Atomic reference entity. 3NF. |
 | AccountRole | (account_id, role_id); optionally assignment_id | pair -> assigned_by/assigned_at | Associative entity removes many-to-many duplication. 3NF. |
@@ -107,7 +109,7 @@ functional dependencies. It does not treat a surrogate key as automatic normaliz
 
 ## Identified anomalies and corrections
 
-- Patient category must not be stored on Account: kept on PatientProfile or directory record.
+- Patient category must not be stored on Account: kept on Patient.currentCategory and change history.
 - Role or permission names must not be copied into appointments or visits: kept in join/reference entities.
 - Appointment state must not share QueueEntry state: separate entities and history tables.
 - Service name and schedule must not repeat in queue rows: service FK is used.

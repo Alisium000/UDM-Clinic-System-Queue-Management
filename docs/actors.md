@@ -35,8 +35,8 @@ service-restricted where assigned.
 
 ### ACT-003 — Clinic Administrator
 
-An authorized administrator responsible for patient and registration account management, university
-directory records, personnel accounts and permissions, clinic services and schedules, admission and
+An authorized administrator responsible for patient and registration account management, approved
+patient identity administration, personnel accounts and permissions, clinic services and schedules, admission and
 capacity settings, reports, clinic and system settings, administrator accounts and privileges, and
 authorized audit access. Administrative actions remain subject to approved permissions, scope checks,
 and auditing. This role does not imply unrestricted access to confidential patient information or

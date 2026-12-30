@@ -13,17 +13,18 @@ pending. State transitions below are design baselines for future implementation 
 4. The system routes the account to the permitted portal.
 5. Account suspension or an invalid session is rejected before portal access.
 
-### Hybrid patient registration
+### Patient identity and university credential verification
 
-1. A patient submits the registration data.
-2. The system compares the submitted identity with university directory records.
-3. A matching preloaded record enters the authorized activation path.
-4. A missing or conflicting record enters manual clinic-administrator review.
-5. Approval activates the account and records the auditable outcome; rejection records the outcome without
-   creating privileged access.
+1. Clinic Personnel search for an existing Patient or register a durable Patient identity.
+2. For a student, faculty member, or employee, Personnel manually inspect the presented university
+   credential.
+3. Personnel record the minimum university identifier and credential category on UniversityIdentity.
+4. Personnel mark the identity verified and record the verification timestamp and responsible actor
+   when supported by the later authorization model.
 
-Pending PD-003 determines the identity-verification mechanism. PD-004 covers account recovery, PD-005
-covers multi-role behavior, and PD-006 covers lifecycle statuses.
+The system does not claim independent validation against an official university directory. Admission
+applicants may be registered without credentials or an account. PD-003 is resolved for this project scope
+as manual credential inspection; exact identifier lifecycle and institutional policy remain unresolved.
 
 ## Clinic Services and Schedules
 

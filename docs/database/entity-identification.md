@@ -8,8 +8,9 @@ represent created Prisma models or database tables.
 | Entity                    | Purpose                                                                   | Key ownership                      |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------- |
 | Account                   | Server authentication identity and account status                         | Credential and authorization state |
-| PatientProfile            | Eligible patient category and profile information                         | Patient-level information          |
-| UniversityDirectoryRecord | Preloaded or manually reviewed university identity record                 | Directory identity                 |
+| Patient                  | Durable central clinic identity independent of authentication             | Clinic patient identity             |
+| UniversityIdentity       | Manual university credential evidence for a patient                      | Credential identity and verification |
+| PatientCategoryHistory   | Append-only patient category transition record                           | Category continuity                 |
 | RegistrationRequest       | Hybrid registration outcome and review state                              | Registration process               |
 | Role                      | Named authorization role: Patient, Clinic Personnel, Clinic Administrator | Role boundary                      |
 | AccountRole               | Account-to-role assignment and assignment accountability                  | Authorization role assignment      |
@@ -63,7 +64,9 @@ represent created Prisma models or database tables.
 
 ## Ownership and duplication prevention
 
-- University identity is owned once by `UniversityDirectoryRecord`; accounts and patient profiles reference it.
+- Patient identity is owned once by `Patient`; UniversityIdentity and category history reference it.
+- UniversityIdentity records manually inspected student, faculty, or employee credentials; no external
+  university directory is assumed.
 - Account credentials and authorization state are owned by `Account` and permission entities.
 - Appointment state is owned by `Appointment`; queue state is owned by `QueueEntry`.
 - Public queue data is derived and must not create patient names or identifiers in public projection entities.

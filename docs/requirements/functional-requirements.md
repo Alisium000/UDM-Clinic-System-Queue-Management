@@ -17,13 +17,13 @@ not resolve detailed business-rule design.
 
 | ID     | Requirement                                                      | Actors                   | Priority | Status   | Acceptance Criteria                                                                          | Related Rules |
 | ------ | ---------------------------------------------------------------- | ------------------------ | -------- | -------- | -------------------------------------------------------------------------------------------- | ------------- |
-| FR-006 | Support preloaded university directory records.                  | Administrator            | High     | Approved | Authorized administrators can identify records that are preloaded but not yet claimed.       | BR-004        |
-| FR-007 | Support authorized CSV directory import.                         | Administrator            | High     | Approved | An authorized import process adds directory records without automatically granting accounts. | BR-004        |
-| FR-008 | Support authorized manual directory record creation and review.  | Administrator            | High     | Approved | Staff with authority can create or review records for manual registration review.            | BR-004        |
-| FR-009 | Verify applicant identity against an existing university record. | Patient, Administrator   | High     | Approved | A matching process is supported, while unresolved matches enter review.                      | BR-005        |
-| FR-010 | Support registration approval or rejection.                      | Administrator            | High     | Approved | A reviewer can approve or reject a request with a recorded outcome.                          | BR-004        |
-| FR-011 | Support account activation, suspension, and reactivation.        | Administrator            | High     | Approved | Authorized status changes affect subsequent access and are auditable.                        | BR-006        |
-| FR-012 | Prevent duplicate identities and accounts.                       | All users, Administrator | High     | Approved | The system detects duplicate or conflicting identity attempts for review.                    | BR-004        |
+| FR-006 | Maintain a durable Patient identity independent of Account.      | Clinic personnel          | High     | Approved | Personnel can register and reuse a Patient without requiring an authentication account.       | BR-043        |
+| FR-007 | Support the four approved patient categories.                     | Clinic personnel          | High     | Approved | Current category is STUDENT, ADMISSION_APPLICANT, FACULTY, or UNIVERSITY_EMPLOYEE.            | BR-044        |
+| FR-008 | Record manual university credential verification.                 | Clinic personnel          | High     | Approved | Staff inspect presented credentials and record minimum identity and verification evidence.     | BR-045        |
+| FR-009 | Support staff-assisted applicant lookup.                          | Clinic personnel          | High     | Approved | Personnel use an admission number or Patient History smart filter and manually confirm reuse. | BR-046        |
+| FR-010 | Preserve applicant-to-student continuity.                         | Clinic personnel          | High     | Approved | The existing Patient is retained, receives a student identity, and gets category history.     | BR-047        |
+| FR-011 | Support account activation, suspension, and reactivation.          | Clinic administrator     | High     | Approved | Authorized status changes affect subsequent access and are auditable.                         | BR-006        |
+| FR-012 | Prevent automatic patient merging or duplicate identity assumptions. | All users, Administrator | High | Approved | Names and uncertain matches never trigger automatic merge or identity reuse.                 | BR-043, BR-046 |
 | FR-013 | Restrict assignment of privileged roles.                         | Clinic administrator     | High     | Approved | Only an authorized Clinic Administrator can assign permitted roles and permissions.          | BR-007        |
 
 ## FR-014 to FR-020: Dynamic Clinic Services

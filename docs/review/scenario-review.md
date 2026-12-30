@@ -2,8 +2,9 @@
 
 ## Patient registration and login
 
-The proposed flow distinguishes university directory, registration request, account, patient profile,
-role, and session state. It avoids identity proofing assumptions and records manual review.
+The proposed flow distinguishes central Patient identity, UniversityIdentity credential evidence,
+PatientCategoryHistory, Account, role, and session state. It does not make Patient depend on Account
+and it avoids identity proofing assumptions by using manually reviewed staff confirmation.
 
 ## Advance appointment booking
 

@@ -20,7 +20,8 @@ architecture support link is recorded only where an approved use case, entity, o
 ## Genuine gaps
 
 - Technical directions are approved for PD-001 through PD-024, but exact values remain pending.
-- Exact account recovery and activation implementation remains pending in PD-003 and PD-004.
+- Manual university credential inspection is resolved for project scope in PD-003; identifier lifecycle
+  and account activation details remain unresolved in PD-003/PD-004/PD-006.
 - Exact queue insertion, tie-breaking and priority classes remain pending in PD-010.
 - Appointment reservation and rescheduling configuration remains pending in PD-008 and PD-009.
 - Exact waiting formula parameters and metric definitions remain pending in PD-015 and PD-020.

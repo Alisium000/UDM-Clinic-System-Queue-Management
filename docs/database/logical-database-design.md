@@ -4,10 +4,16 @@ This is a proposed 3NF logical design for future approval. It contains no physic
 
 ## Identity and authorization
 
-- `Account(account_id, directory_record_id?, patient_profile_id?, password_hash, account_status, created_at, updated_at)`
-- `PatientProfile(patient_profile_id, account_id, category, display_name, contact_preference, created_at, updated_at)`
-- `UniversityDirectoryRecord(directory_record_id, university_identifier, full_name, category, status, source, created_at, updated_at)`
-- `RegistrationRequest(registration_request_id, account_id?, directory_record_id?, submitted_identity, review_status, reviewer_account_id?, decision_reason, created_at, resolved_at)`
+- `Patient(patient_id, current_category, minimum_name_fields, created_at, updated_at)`
+- `UniversityIdentity(university_identity_id, patient_id, identity_category, university_identifier,
+  verification_status, verified_at?, verified_by_actor_id?, created_at, updated_at)`
+- `PatientCategoryHistory(category_history_id, patient_id, previous_category?, new_category, changed_at,
+  changed_by_actor_id?)`
+- `Account(account_id, password_hash, account_status, created_at, updated_at)` (future authentication
+  entity; no required Patient dependency)
+- `RegistrationRequest(registration_request_id, account_id?, patient_id?, submitted_identity?, review_status,
+  reviewer_account_id?, decision_reason, created_at, resolved_at)` (future account-registration process;
+  not required for admission applicant service)
 - `Role(role_id, code, name)`
 - `AccountRole(account_id, role_id, assigned_by_account_id, assigned_at)` join entity
 - `Permission(permission_id, code, name)`
@@ -60,8 +66,12 @@ This is a proposed 3NF logical design for future approval. It contains no physic
 
 ## Relationship summary
 
-- One account may have one patient profile and one or more roles.
-- An account or directory record may support registration requests.
+- One Patient is a durable clinic identity and may exist without an Account.
+- A Patient may have zero or more UniversityIdentity records and category-history records.
+- Account and Patient relationship details remain outside this baseline unless future account approval
+  introduces a required or optional link.
+- Patient category is separate from the top-level authentication roles.
+- UniversityIdentity represents manual credential inspection, not an official university directory.
 - Each schedule, capacity configuration, appointment slot, queue, and congestion snapshot belongs to a service.
 - An appointment belongs to one account and optionally one slot.
 - A queue entry belongs to one queue and may reference an appointment or a virtual or physical walk-in registration.

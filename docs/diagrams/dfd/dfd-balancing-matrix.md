@@ -45,7 +45,7 @@ This matrix performs static consistency review only. It does not claim PlantUML 
 | Store                    | Level 0 meaning                         | Level 1 entities                                                          | Status   |
 | ------------------------ | --------------------------------------- | ------------------------------------------------------------------------- | -------- |
 | D1 Identity and Accounts | Account and registration state          | Account, Role, Permission, Session, RegistrationRequest                   | Complete |
-| D2 University Directory  | University identity source              | UniversityDirectoryRecord                                                 | Complete |
+| D2 Patient Identity      | Central patient identity and credential evidence | Patient, UniversityIdentity, PatientCategoryHistory                 | Phase 05.01 proposed |
 | D3 Clinic Operations     | Service, schedules and capacity         | ClinicService, ServiceSchedule, ScheduleException, AdmissionConfiguration | Complete |
 | D4 Appointments          | Appointment state                       | Appointment, status history, slot                                         | Complete |
 | D5 Queue and Walk-ins    | Queue state                             | Queue, QueueEntry, QueueStatusHistory, priority history, check-in         | Complete |

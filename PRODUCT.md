@@ -9,10 +9,11 @@ web
 ## Users
 
 The system has exactly three authenticated roles: Patient, Clinic Personnel, and Clinic Administrator.
-The current patient portal preview demonstrates a fictional UDM student. A non-student admission
-applicant appears only as a visitor category in the shared on-site registration preview; this does
-not create an applicant portal or a fourth role. A Public Queue Viewer is a supporting unauthenticated
-viewer, not a system role.
+The system supports four patient categories: STUDENT, ADMISSION_APPLICANT, FACULTY, and
+UNIVERSITY_EMPLOYEE. Patient category is not an authentication role and does not change the three
+top-level roles. Admission applicants may receive clinic services without credentials or an account.
+The current patient portal preview demonstrates fictional data only. A Public Queue Viewer is a
+supporting unauthenticated viewer, not a system role.
 
 ## Product Purpose
 

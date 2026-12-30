@@ -18,7 +18,7 @@ Checkboxes indicate the technical baseline only; exact institutional and configu
 
 - [x] PD-001: provisional technical direction for configurable clinic services and procedures.
 - [x] PD-002: provisional technical direction for personnel-directed urgent handling.
-- [x] PD-003: hybrid identity matching and manual review.
+- [x] PD-003: manual university credential inspection for the project scope; lifecycle policy remains separate.
 - [x] PD-004: administrator-assisted recovery.
 - [x] PD-005: explicit multiple-role assignments.
 - [x] PD-006: separate account lifecycle states.

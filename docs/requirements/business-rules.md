@@ -49,6 +49,11 @@ real clinic records.
 | BR-040 | Browser notification, in-app fallback, and secure-context limitations remain distinguished.           | Approved | Permission UX and secure-context configuration       |
 | BR-041 | Administrative visit records exclude detailed clinical data.                                          | Approved | Retention and sensitive reason handling              |
 | BR-042 | Audit records identify responsible accounts and approved operational actions.                         | Approved | Retention and access policy                          |
+| BR-043 | Patient is the durable clinic identity and does not depend on an authentication account.              | Approved | Optional future account linkage                     |
+| BR-044 | Patient categories are STUDENT, ADMISSION_APPLICANT, FACULTY, and UNIVERSITY_EMPLOYEE.                 | Approved | Category lifecycle and exact storage policy         |
+| BR-045 | University credential verification is performed by authorized Clinic Personnel through manual inspection. | Approved | Credential lifecycle and identifier uniqueness policy |
+| BR-046 | Applicant history smart-filter matches are staff-assisted and require manual identity confirmation.     | Approved | Admission-number storage and lookup policy           |
+| BR-047 | Applicant-to-student changes preserve the Patient and append category history.                         | Approved | Responsible-actor reference and category-history details |
 
 The public on-site form is opened with the clinic's shared QR. Students and non-student admission
 applicants share a UDM-C sequence that resets each clinic day; every physical visit, including

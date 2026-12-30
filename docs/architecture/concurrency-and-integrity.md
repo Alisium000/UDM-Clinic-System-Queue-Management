@@ -4,7 +4,7 @@ The proposed transaction strategy protects database state; Socket.IO never repla
 
 | Operation | Transaction boundary | Concurrency control | Failure behavior |
 | --- | --- | --- | --- |
-| Registration | One transaction for request decision/account activation/profile/role/audit | Unique directory identity and active account constraints | Rollback leaves no partial activated account |
+| Patient identity registration | One transaction for confirmed Patient reuse or creation, identity evidence, and category history | Staff confirmation and unique Patient identity controls; no name-only merge | Rollback leaves no partial Patient or history record |
 | Appointment booking | Revalidate slot and insert appointment/capacity state/history | Row lock or conditional capacity update; unique conflict constraint; version | One final-slot request succeeds; others receive conflict |
 | Appointment approval | Update appointment and history, send persistent notification | Conditional status transition and version | Rejection of stale or invalid transition |
 | Appointment cancellation | Update appointment/history; release capacity | Conditional status and slot/capacity transaction | Cancellation and check-in race resolves once to valid terminal state |

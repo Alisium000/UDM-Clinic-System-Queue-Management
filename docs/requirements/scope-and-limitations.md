@@ -3,10 +3,12 @@
 ## Approved Scope
 
 - A responsive web-based clinic appointment and queue management system.
-- Eligible users: students, faculty, and university employees.
-- The current patient portal preview demonstrates a UDM student; a non-student admission applicant is shown only in the shared on-site registration preview, not as a portal account or system role.
+- Eligible patient categories: students, admission applicants, faculty, and university employees.
+- Category is separate from the three top-level authentication roles.
+- Admission applicants may receive physical clinic services without student credentials or an account.
+- The current patient portal preview demonstrates fiction only; it is not an applicant portal or role.
 - Unified authentication and role-based portal interfaces.
-- University directory registration and manual review.
+- Staff-assisted Patient lookup and manual university credential verification.
 - Dynamic clinic services, appointments, and mixed walk-in queues.
 - Urgent case, QR check-in, public display, estimation, analytics, notification, visit-record, and audit
   modules.
@@ -64,7 +66,7 @@
 | ------ | -------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
 | PD-001 | Actual UDM clinic service offerings and procedures       | Scope and dynamic services                           | Phase 02.03 business-rule design                |
 | PD-002 | Institutional emergency contacts and referral procedures | Urgent case handling                                 | Institutional verification / later design       |
-| PD-003 | University identity verification and activation methods  | Hybrid registration                                  | Phase 02.03 authorization and rules             |
+| PD-003 | University credential lifecycle and identifier uniqueness | Manual verification via UniversityIdentity | Phase 05.01 identity model review / later implementation |
 | PD-004 | Account recovery process                                 | Security and authentication                          | Phase 02.03 security design                     |
 | PD-005 | Multi-role account behavior                              | Unified authentication                               | Phase 02.03 authorization design                |
 | PD-006 | Registration and account lifecycle statuses              | Registration                                         | Phase 02.03 business-rule design                |

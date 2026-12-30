@@ -3,22 +3,22 @@
 This audit verifies the 13 major workflow areas required for Phase 02.03. The approved workflow
 baseline remains the 46-use-case catalog. No workflow finalizes a pending institutional procedure.
 
-## 1. Registration and activation
+## 1. Patient identity and university credential registration
 
-- Trigger: Eligible patient submits identity or clinic administrator opens a manual review.
-- Actors: Patient, Clinic Administrator.
-- Preconditions: Unified login context is available; applicant is not already an active or conflicting account.
-- Main flow: Submit identity, match against `UniversityDirectoryRecord`, enter activation or review,
-  resolve the decision, activate account, and create audit context.
-- Alternatives: No directory match; existing conflicting registration; duplicate account; invalid data.
-- Exceptions: Unauthorized activation, suspended account, session invalidation, or recovery abuse.
-- State transitions: Directory active/inactive or pending; registration pending/approved/rejected;
-  account pending/active/suspended/reactivated.
-- Authorization: Admin-only review and activation; patient owns only their submitted request.
-- Data changes: Directory lookup, registration request, account, patient profile, role, audit log.
-- Notifications: Approved registration outcome when policy is implemented.
-- Postcondition: Exactly one authorized account exists for the approved identity, or no account is activated.
-- Decisions: PD-003, PD-004, PD-006.
+- Trigger: Clinic Personnel search for or register a patient for a clinic visit.
+- Actors: Clinic Personnel.
+- Preconditions: The person is present or their approved clinic history is available.
+- Main flow: Search or create `Patient`, inspect university credentials where applicable, record
+  `UniversityIdentity`, and perform staff-assisted applicant lookup when no credential is available.
+- Alternatives: No existing match, admission number unavailable, uncertain smart-filter match, or
+  presented credential is for a category other than the patient's current category.
+- Exceptions: Unauthorized verification, uncertain identity, conflicting matches, or invalid data.
+- State transitions: Patient category and UniversityIdentity verification states; category history is append-only.
+- Authorization: Authorized Clinic Personnel perform manual verification and reuse confirmation.
+- Data changes: Patient, UniversityIdentity, PatientCategoryHistory, and later authorization/audit records.
+- Notifications: Patient notifications remain a future account-and-event phase.
+- Postcondition: One confirmed Patient is reused or created; uncertain matches are not merged.
+- Decisions: PD-003 credential lifecycle remains unresolved; exact actor and account linkage remains future authorization work.
 
 ## 2. Authentication and portal access
 
