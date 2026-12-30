@@ -44,11 +44,16 @@ file. It never resets a password, revokes sessions, or changes an existing role.
 `npm run seed:permissions` is intentionally blocked until PD-017 and PD-018 have approved a
 permission policy. Do not add default staff grants or use a role title to infer permissions.
 
-The app role currently has database CONNECT and `public` schema USAGE, but no application-table
-privileges. Read-only verification also found a pre-existing `CREATE` privilege on schema `public`;
-this task does not change permissions, so that privilege needs separate DBA review before treating
-the role as least-privilege runtime-only. The read-only DBA grant proposal is
+Local development uses the single PostgreSQL account `udm_clinic_app` for application runtime,
+Prisma CLI/migrations, and approved development seeds. It has database CONNECT/CREATE,
+`public` schema USAGE/CREATE, SELECT/INSERT/UPDATE/DELETE on the 12 existing application tables, and
+the required Prisma sequence privileges. Application and Prisma metadata objects are owned by this
+non-superuser account; default privileges cover future tables/sequences it creates in `public` and
+`prisma`. The database owner (`postgres`) and `public` schema owner (`pg_database_owner`) were not
+changed. The legacy migration role is NOLOGIN.
+
+The setup is recorded in
 [`server/sql/grant-udm-clinic-app-runtime.sql`](../server/sql/grant-udm-clinic-app-runtime.sql).
-It grants current-table SELECT/INSERT and only the required UPDATE columns. It grants no DELETE,
-sequence, schema/database CREATE, permission-table INSERT, or future-table defaults. Review and
-approve it separately before execution. The app role remains distinct from the migration role.
+Live privilege checks and Prisma migration-status/schema-only checks passed. No destructive CRUD
+test was performed and no account or permission seed was run. PD-017 and PD-018 continue to block
+permission seeding; they do not change the database role's permissions or application authorization.

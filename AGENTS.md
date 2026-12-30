@@ -51,10 +51,17 @@ logic outside an explicitly approved phase.
   generates random credentials and writes them only to the ignored `server/.local/` handoff path.
 - The seed must not reset existing credentials, revoke sessions, alter existing role assignments,
   create permissions, or seed a Patient without its configured development-only mobile number.
-- Keep `udm_clinic_app` limited to runtime grants. Its pre-existing `public` schema CREATE privilege
-  requires separate DBA review; do not modify it without approval. Treat
-  `server/sql/grant-udm-clinic-app-runtime.sql` as DBA-prepared SQL that requires separate approval
-  before execution. Do not add broad default privileges for future tables.
+- Local development uses the non-superuser `udm_clinic_app` account for application connections,
+  Prisma CLI/migrations, and approved development seeds. Prisma CLI and runtime both select
+  `DATABASE_URL`; do not reintroduce a separate local migration connection.
+- The approved local database setup grants `udm_clinic_app` database CONNECT/CREATE, `public`
+  schema USAGE/CREATE, DML on the existing application tables, and sequence access. It owns the
+  application and Prisma metadata objects. Default privileges cover future tables and sequences
+  created by this role in `public` and `prisma`; database and `public` schema ownership remain
+  unchanged. The legacy migration role is NOLOGIN.
+- `server/sql/grant-udm-clinic-app-runtime.sql` records the guarded local setup already applied.
+  Do not rerun it blindly or alter local database permissions without explicit approval. Database
+  permissions do not replace backend authentication or application authorization.
 
 ## Scope and Approval
 

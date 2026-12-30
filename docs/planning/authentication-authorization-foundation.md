@@ -4,10 +4,10 @@
 
 **Foundation implemented; policy decisions remain open.** Server-managed authentication, sessions,
 authorization, and Patient foundation behavior are present. The approved additive migration was
-applied using the dedicated migration role; the 12 application tables and migration ledger were
-verified. The normal application role still lacks table-level runtime grants; a least-privilege DBA
-proposal is prepared separately and has not been executed. Unresolved institutional and policy
-decisions in this proposal remain unresolved.
+applied using the then-dedicated migration role; the 12 application tables and migration ledger were
+verified. Local development now uses `udm_clinic_app` for runtime and Prisma CLI operations. The
+approved local grants and ownership setup is applied and verified; unresolved institutional and
+policy decisions in this proposal remain unresolved.
 
 The follow-up [architecture and decision review](./authentication-architecture-decision-review.md)
 adds decision options/consequences and supplemental AUTH-06 through AUTH-09 questions; those
@@ -204,11 +204,14 @@ error/loading states. Browser automation is not currently configured.
 
 ### Current implementation status
 
-- Database foundation is verified: the migration role applied the 61-operation migration to
-  `udm_clinic_db` on PostgreSQL 18.7, producing 12 application tables. The app role has CONNECT and
-  schema USAGE, but application-table grants remain pending DBA review. The app role also has
-  pre-existing `public` schema CREATE, which requires separate DBA review before least-privilege
-  runtime readiness.
+- Database foundation is verified: the approved 61-operation migration is recorded in
+  `udm_clinic_db` on PostgreSQL 18.7, producing 12 application tables. For local development,
+  `udm_clinic_app` has database CONNECT/CREATE, `public` schema USAGE/CREATE, and DML privileges on
+  all application tables. It owns the application and Prisma metadata objects; appropriate default
+  privileges cover future objects it creates. The database and `public` schema owners are unchanged.
+- Application runtime and Prisma CLI both select `DATABASE_URL` for `udm_clinic_app`; the legacy
+  migration role is NOLOGIN. Database permissions do not replace server-side authentication or
+  authorization.
 - The temporary development seed is constrained to three `dev.*` accounts and one linked
   `STUDENT` Patient. It does not seed permission definitions or grants.
 - Existing React forms and shell components can be reused as presentation, not authentication controls.
@@ -218,8 +221,8 @@ error/loading states. Browser automation is not currently configured.
 
 - Decide local password versus an approved identity integration and the unique login identity.
 - Resolve PD-005, PD-006, PD-017, PD-018, PD-024 and session/role behavior.
-- Review and separately approve runtime database grants and the pre-existing `public` schema CREATE
-  privilege before running the development seed.
+- Supply a reserved development-only Patient mobile number and separately approve running the
+  development account seed. PD-017/PD-018 still block permission seeding.
 
 ### Requires institutional confirmation
 
@@ -231,17 +234,16 @@ error/loading states. Browser automation is not currently configured.
 
 ### Architectural blockers
 
-- The application role lacks table-level SELECT/INSERT/UPDATE grants. Review and separately approve
-  the prepared least-privilege SQL before applying it; do not grant database or schema CREATE. Its
-  existing schema CREATE privilege was not changed.
-- Database-backed sign-in and Patient behavior require the app-role grants and local development
-  Patient configuration before account seeding can run.
+- The local database connection, Prisma migration metadata access, table/sequence privileges, and
+  schema ownership requirements are ready. No migrations or account seeds were run during the
+  permission setup.
+- Account seeding still requires the configured development-only Patient mobile number and separate
+  approval. Permission seeding remains blocked by PD-017/PD-018.
 - Institutional decisions listed above, including production identity, recovery, role assignments,
   permission scope, and retention, remain open and must not be inferred from the development
   implementation.
 
 ### Recommended next task
 
-Review the runtime grant proposal and separately approve whether to apply it. Supply a reserved
-development-only mobile number and approve the temporary account seed before running it. Do not
-implement permission defaults until PD-017 and PD-018 are resolved.
+Supply a reserved development-only mobile number and approve the temporary account seed before
+running it. Do not implement permission defaults until PD-017 and PD-018 are resolved.

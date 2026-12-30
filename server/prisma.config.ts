@@ -10,7 +10,7 @@ export default definePrismaConfig({
     },
     output: 'src/prisma',
     db: {
-      connection: process.env['MIGRATION_DATABASE_URL'] || process.env['DATABASE_URL'],
+      connection: process.env['DATABASE_URL'],
     },
   }),
 })

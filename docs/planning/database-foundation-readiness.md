@@ -2,8 +2,9 @@
 
 ## Scope
 
-This document records the Prisma/PostgreSQL foundation and its current runtime-grant status. The
-approved migration has been applied; the prepared app-role grant SQL remains unexecuted.
+This document records the Prisma/PostgreSQL foundation and final local development database setup.
+The approved migration is applied; the single-account permission and ownership setup is also
+applied and verified. No migration or seed was run as part of that permission setup.
 
 ## Repository findings
 
@@ -16,8 +17,10 @@ approved migration has been applied; the prepared app-role grant SQL remains une
 
 ## Environment protection
 
-`server/.env.example` contains placeholders only. The local `server/.env` holds the app and migration
-connections and remains ignored and untracked. Its contents must not be printed or committed.
+`server/.env.example` contains only a safe `DATABASE_URL` placeholder for `udm_clinic_app`. The local
+`server/.env` remains ignored and untracked; its contents must not be printed or committed. Both
+application runtime and Prisma CLI use `DATABASE_URL`. `server/prisma.config.ts` does not select
+`MIGRATION_DATABASE_URL`.
 
 ## Verified ignore behavior
 
@@ -27,14 +30,18 @@ The following ignore checks were completed:
 - `server/.env.local` and `server/.env.development.local` are ignored.
 - `server/.env.example` remains an exception and may be committed.
 - `git ls-files --error-unmatch server/.env` confirmed that `server/.env` is not tracked.
-- Live read-only checks verified `udm_clinic_app` and `udm_clinic_migrator` connect to
-  `udm_clinic_db` on PostgreSQL `18.7`.
-- The migration role has database CONNECT/CREATE and `public` schema USAGE/CREATE.
+- Live checks verified `udm_clinic_app` connects to `udm_clinic_db` on PostgreSQL `18.7`.
+- The dedicated migration role used for the already-applied migration is now NOLOGIN; local
+  application and Prisma operations use `udm_clinic_app`.
 - The approved migration applied all 61 operations and created 12 application tables; its target and
   hash, the applicant-exclusive function, and trigger were verified.
-- `udm_clinic_app` has CONNECT and schema USAGE but no application-table privileges yet. Read-only
-  checks also show pre-existing `public` schema CREATE; it was not changed. The least-privilege
-  app-role grant proposal is prepared but not executed.
+- The approved local setup grants `udm_clinic_app` database CONNECT/CREATE, `public` schema
+  USAGE/CREATE, and SELECT/INSERT/UPDATE/DELETE on all 12 application tables.
+- The Prisma `ledger_id_seq` has USAGE/SELECT/UPDATE. No public sequences existed at setup time.
+- Database and `public` schema owners remain unchanged. The application tables/indexes, trigger
+  function, and Prisma metadata schema/tables/sequence are owned by `udm_clinic_app`.
+- Default privileges cover future tables and sequences created by `udm_clinic_app` in `public` and
+  `prisma`.
 
 ## Prisma findings
 
@@ -65,8 +72,8 @@ npx prisma db schema --db '<DATABASE_URL>'
 npx prisma db verify --db '<DATABASE_URL>'
 ```
 
-Read-only live database verification is complete. Migration planning/application, reset, update, and push
-operations were not run and remain outside this preparation milestone.
+Read-only live database and Prisma checks are complete. No migration, reset, update, push, or seed
+operation was run as part of the permission setup.
 
 ## PostgreSQL compatibility
 
@@ -76,21 +83,25 @@ schema-only verification matched the live schema without modifying it.
 
 ## Database role verification
 
-The application and migration roles were verified through their configured connections:
+The single-account local development configuration was verified through its configured connection:
 
 - database: `udm_clinic_db`;
-- runtime role: `udm_clinic_app`;
-- migration role: `udm_clinic_migrator`;
+- application and Prisma role: `udm_clinic_app`;
+- legacy migration role: `udm_clinic_migrator` (NOLOGIN; not selected by runtime or Prisma config);
 - PostgreSQL: 18.7;
-- runtime CONNECT and public-schema USAGE: present; public-schema CREATE is pre-existing;
-  application-table DML privileges: not present;
-- migration CONNECT/CREATE and public-schema USAGE/CREATE: present.
+- database CONNECT/CREATE and `public` USAGE/CREATE: present;
+- SELECT/INSERT/UPDATE/DELETE on all 12 application tables: present;
+- Prisma sequence USAGE/SELECT/UPDATE: present;
+- `udm_clinic_app`: LOGIN, NOSUPERUSER, NOCREATEDB, NOCREATEROLE;
+- database owner `postgres` and `public` schema owner `pg_database_owner`: unchanged;
+- application objects and Prisma metadata objects: owned by `udm_clinic_app`;
+- default table and sequence privileges: configured for objects created by `udm_clinic_app` in
+  `public` and `prisma`.
 
-The approved migration role created the 12 application tables. No runtime grants have been applied.
-The prepared SQL in `server/sql/grant-udm-clinic-app-runtime.sql` is limited to current application
-queries and mutations. The inspection found no public sequences or migration-role default ACLs;
-UUIDs are generated by the application. No broad default privileges are proposed because future
-tables require explicit least-privilege review.
+The previously existing `public` schema CREATE grant was inspected and retained; it is appropriate
+for the approved single-account local migration workflow. Database CREATE is also granted so Prisma
+can create/manage its metadata schema. The SQL script includes guards for the expected database,
+owners, role attributes, table inventory, metadata inventory, migration ledger, and trigger function.
 
 ## Read-only verification procedure
 
@@ -109,12 +120,18 @@ existing dotenv-loaded local configuration using read-only SQL. Neither the pass
 connection URL was printed. Standalone PowerShell commands do not automatically load `server/.env`;
 scripts that need it must use dotenv or set the variable without echoing it.
 
-## Readiness assessment
+## Final permission verification
 
 | Objective                       | Status   | Evidence / remaining work                                                                        |
 | ------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| Dedicated PostgreSQL roles      | COMPLETE | App and migration identities verified; migration role applied the approved migration.            |
+| Single-account local strategy   | COMPLETE | Runtime and Prisma CLI use `udm_clinic_app`; legacy migrator is NOLOGIN.                         |
 | Local environment configuration | COMPLETE | Actual connection succeeds; `server/.env` is ignored and untracked.                              |
-| Prisma 8 validation workflow    | COMPLETE | Contract emission, read-only verification, and migration artifact checks completed successfully. |
-| Runtime table privileges        | PENDING  | Grant proposal is prepared; table grants are absent and pre-existing schema CREATE needs review. |
-| Phase 05.01 readiness           | BLOCKED  | App-role grants, schema-CREATE review, and approved local seed remain prerequisites.             |
+| Database/schema privileges      | COMPLETE | CONNECT/CREATE and public USAGE/CREATE are effective for the app role.                           |
+| Table/sequence privileges       | COMPLETE | DML on all 12 public tables and required Prisma sequence privileges verified.                    |
+| Ownership/default privileges    | COMPLETE | Required objects owned by app role; future app-created tables/sequences covered in both schemas. |
+| Prisma migration readiness      | COMPLETE | Migration status is up to date; schema-only verification passes without applying migrations.     |
+| Phase 05.01 database readiness  | COMPLETE | Connection and migration prerequisites are verified; account seeding remains separately gated.   |
+
+No INSERT/UPDATE/DELETE test was performed against application data. Those rights were verified
+through PostgreSQL privilege checks. All 12 application tables still contain zero rows, and both
+existing migration-ledger rows/hashes remain unchanged. PD-017/PD-018 still block permission seeding.
