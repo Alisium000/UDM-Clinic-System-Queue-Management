@@ -8,10 +8,10 @@ represent created Prisma models or database tables.
 | Entity                    | Purpose                                                                   | Key ownership                      |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------- |
 | Account                   | Server authentication identity and account status                         | Credential and authorization state |
-| Patient                  | Durable central clinic identity independent of authentication             | Clinic patient identity             |
+| Patient                  | Durable central clinic identity and approved minimum personal information independent of authentication | Clinic patient identity |
 | UniversityIdentity       | Manual university credential evidence for a patient                      | Credential identity and verification |
 | PatientCategoryHistory   | Append-only patient category transition record                           | Category continuity                 |
-| RegistrationRequest       | Hybrid registration outcome and review state                              | Registration process               |
+| RegistrationRequest       | Future account registration outcome and review state                      | Account registration process        |
 | Role                      | Named authorization role: Patient, Clinic Personnel, Clinic Administrator | Role boundary                      |
 | AccountRole               | Account-to-role assignment and assignment accountability                  | Authorization role assignment      |
 | Permission                | Granular named action or operation                                        | Permission definition              |
@@ -65,6 +65,8 @@ represent created Prisma models or database tables.
 ## Ownership and duplication prevention
 
 - Patient identity is owned once by `Patient`; UniversityIdentity and category history reference it.
+- Patient name components, date of birth, sex, contact number, and optional email are stored on Patient;
+  names are assembled for display rather than duplicated as a full-name field.
 - UniversityIdentity records manually inspected student, faculty, or employee credentials; no external
   university directory is assumed.
 - Account credentials and authorization state are owned by `Account` and permission entities.

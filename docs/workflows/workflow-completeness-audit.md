@@ -10,8 +10,8 @@ baseline remains the 46-use-case catalog. No workflow finalizes a pending instit
 - Preconditions: The person is present or their approved clinic history is available.
 - Main flow: Search or create `Patient`, inspect university credentials where applicable, record
   `UniversityIdentity`, and perform staff-assisted applicant lookup when no credential is available.
-- Alternatives: No existing match, admission number unavailable, uncertain smart-filter match, or
-  presented credential is for a category other than the patient's current category.
+- Alternatives: No existing match, admission number unavailable, uncertain smart-filter match, or a
+  manually confirmed category transition when presented credentials support a new category.
 - Exceptions: Unauthorized verification, uncertain identity, conflicting matches, or invalid data.
 - State transitions: Patient category and UniversityIdentity verification states; category history is append-only.
 - Authorization: Authorized Clinic Personnel perform manual verification and reuse confirmation.

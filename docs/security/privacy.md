@@ -18,7 +18,12 @@
 
 Do not expose patient names or medical details publicly. Use fictional records for development and
 testing. Never commit `.env` files, passwords, API keys, database dumps, or authentication secrets.
-Avoid writing sensitive student or clinic information to application logs.
+Avoid writing sensitive student or clinic information to application logs. Patient names, date of birth,
+sex, contact number, email address, university identifiers, and patient history require role-appropriate
+access and minimum-necessary collection and use. None of these personal details may appear in public
+queue displays or routine application logs. Do not store photographs or scans of university identity
+documents or medical requirement documents. The Patient Sex field records only the value declared or
+documented through clinic registration; do not infer it or assign a default.
 
 ## Regulatory Preparation
 

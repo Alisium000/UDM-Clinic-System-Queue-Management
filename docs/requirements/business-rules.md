@@ -9,8 +9,8 @@ real clinic records.
 | ------ | ----------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------- |
 | BR-001 | All primary system users authenticate through one centralized interface and system.                   | Approved | Account recovery and session detail design           |
 | BR-002 | Backend authorization, role checks, and resource ownership checks govern every protected operation.   | Approved | Detailed permission matrices                         |
-| BR-003 | Patient category and system role are separate account attributes.                                     | Approved | Multi-role account behavior                          |
-| BR-004 | Directory records, registration records, and registered accounts have distinct states.                | Approved | Registration and account lifecycle statuses          |
+| BR-003 | Patient category is separate from system roles and belongs to the durable Patient identity.             | Approved | Multi-role account behavior                          |
+| BR-004 | Registration requests and registered accounts have distinct states; no official directory is integrated. | Approved | Registration and account lifecycle statuses          |
 | BR-005 | An identity number or name alone is not sufficient proof of identity.                                 | Approved | University verification mechanism                    |
 | BR-006 | Suspended accounts lose protected access and active authorization.                                    | Approved | Session revocation timing                            |
 | BR-007 | Privileged role assignment is restricted to authorized authority levels.                              | Approved | Exact administrator boundaries                       |
@@ -54,6 +54,9 @@ real clinic records.
 | BR-045 | University credential verification is performed by authorized Clinic Personnel through manual inspection. | Approved | Credential lifecycle and identifier uniqueness policy |
 | BR-046 | Applicant history smart-filter matches are staff-assisted and require manual identity confirmation.     | Approved | Admission-number storage and lookup policy           |
 | BR-047 | Applicant-to-student changes preserve the Patient and append category history.                         | Approved | Responsible-actor reference and category-history details |
+| BR-048 | Patient personal information includes required first name, last name, date of birth, sex, and contact number, with optional middle name, suffix, and email address. | Approved | Sex allowed values |
+| BR-049 | Patient personal information and university identifiers are not automatic identity-matching or merging keys. | Approved | Staff confirmation process and search implementation details |
+| BR-050 | Patient Sex records the value declared or documented during clinic registration for clinic recordkeeping; it is not gender identity and must not be inferred or defaulted. | Approved | Allowed values and handling when information is missing or unconfirmed |
 
 The public on-site form is opened with the clinic's shared QR. Students and non-student admission
 applicants share a UDM-C sequence that resets each clinic day; every physical visit, including

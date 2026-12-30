@@ -11,19 +11,19 @@ not resolve detailed business-rule design.
 | FR-002 | Authenticate users through a common authentication system.          | All users              | High     | Approved | Valid credentials establish an authenticated session and invalid credentials are rejected. | BR-001        |
 | FR-003 | Route authenticated users to an authorized portal interface.        | All users              | High     | Approved | Each user is routed only to portals permitted by their role and permissions.               | BR-002        |
 | FR-004 | Enforce authorization on the backend for every protected operation. | All users              | High     | Approved | Direct API requests cannot bypass role, permission, or resource-ownership checks.          | BR-002        |
-| FR-005 | Distinguish patient categories from system roles.                   | Patient, Administrator | High     | Approved | A patient's category is stored separately from the account's system role.                  | BR-003        |
+| FR-005 | Distinguish patient categories from system roles.                   | Patient, Administrator | High     | Approved | Patient category belongs to the durable Patient identity and is separate from account roles. | BR-003      |
 
 ## FR-006 to FR-013: Registration and Identity Verification
 
 | ID     | Requirement                                                      | Actors                   | Priority | Status   | Acceptance Criteria                                                                          | Related Rules |
 | ------ | ---------------------------------------------------------------- | ------------------------ | -------- | -------- | -------------------------------------------------------------------------------------------- | ------------- |
-| FR-006 | Maintain a durable Patient identity independent of Account.      | Clinic personnel          | High     | Approved | Personnel can register and reuse a Patient without requiring an authentication account.       | BR-043        |
+| FR-006 | Maintain a durable Patient identity independent of Account.      | Clinic personnel          | High     | Approved | Personnel can register and reuse a Patient without requiring an authentication account; the Patient stores the approved required and optional personal information fields. Sex is the declared/documented clinic-registration value, not gender identity, and is not inferred or defaulted; its allowed values remain pending confirmation. | BR-043, BR-048, BR-050 |
 | FR-007 | Support the four approved patient categories.                     | Clinic personnel          | High     | Approved | Current category is STUDENT, ADMISSION_APPLICANT, FACULTY, or UNIVERSITY_EMPLOYEE.            | BR-044        |
 | FR-008 | Record manual university credential verification.                 | Clinic personnel          | High     | Approved | Staff inspect presented credentials and record minimum identity and verification evidence.     | BR-045        |
 | FR-009 | Support staff-assisted applicant lookup.                          | Clinic personnel          | High     | Approved | Personnel use an admission number or Patient History smart filter and manually confirm reuse. | BR-046        |
 | FR-010 | Preserve applicant-to-student continuity.                         | Clinic personnel          | High     | Approved | The existing Patient is retained, receives a student identity, and gets category history.     | BR-047        |
 | FR-011 | Support account activation, suspension, and reactivation.          | Clinic administrator     | High     | Approved | Authorized status changes affect subsequent access and are auditable.                         | BR-006        |
-| FR-012 | Prevent automatic patient merging or duplicate identity assumptions. | All users, Administrator | High | Approved | Names and uncertain matches never trigger automatic merge or identity reuse.                 | BR-043, BR-046 |
+| FR-012 | Prevent automatic patient merging or duplicate identity assumptions. | All users, Administrator | High | Approved | Personal information or university identifiers do not automatically identify or merge a Patient; staff confirm reuse. | BR-043, BR-046, BR-049 |
 | FR-013 | Restrict assignment of privileged roles.                         | Clinic administrator     | High     | Approved | Only an authorized Clinic Administrator can assign permitted roles and permissions.          | BR-007        |
 
 ## FR-014 to FR-020: Dynamic Clinic Services

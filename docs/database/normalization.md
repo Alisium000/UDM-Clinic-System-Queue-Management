@@ -54,11 +54,11 @@ aggregate reporting to remove repeating groups and redundant functional dependen
 
 ### Functional dependency examples
 
-- `account_id -> account_status, directory_record_id, password_hash`
-- `patient_id -> current_category, minimum_name_fields, timestamps`
+- `account_id -> account_status, password_hash`
+- `patient_id -> first_name, middle_name, last_name, suffix, date_of_birth, sex, contact_number, email_address, current_category, timestamps`
 - `university_identity_id -> patient_id, identity_category, university_identifier, verification_status, verified_at, verified_by_actor_id`
-- `appointment_id -> public_reference, account_id, service_id, slot_id, status, version`
-- `queue_entry_id -> queue_id, account_id, appointment_id, walkin_type, status, position, version`
+- `appointment_id -> public_reference, patient_id, account_id?, service_id, slot_id, status, version`
+- `queue_entry_id -> queue_id, patient_id, account_id?, appointment_id, walkin_type, status, position, version`
 - `service_id, operating_date -> schedule and admission configuration associations`
 - `check_in_pass_id -> target_type, target_id, expires_at, consumed_at`
 
@@ -78,10 +78,10 @@ functional dependencies. It does not treat a surrogate key as automatic normaliz
 | Table | Candidate key(s) | Functional dependencies | 1NF/2NF/3NF and anomalies |
 | --- | --- | --- | --- |
 | Account | account_id | account_id -> credentials/status/timestamps | Atomic and separate from the independent Patient identity. 3NF. |
-| Patient | patient_id | patient_id -> current_category/minimum name fields/timestamps | Atomic. Name is not a candidate key. 3NF. |
+| Patient | patient_id | patient_id -> separate name components/date_of_birth/sex/contact_number/email_address/current_category/timestamps | Atomic attributes; optional fields remain nullable; no personal field is a candidate key. 3NF. |
 | UniversityIdentity | university_identity_id; unresolved identifier candidate key | university_identity_id -> patient/category/identifier/verification/actor/timestamps | 1NF. Identifier uniqueness and lifecycle remain unresolved. 3NF at the proposed entity level. |
 | PatientCategoryHistory | category_history_id; (patient_id, changed_at) candidate pending sequence policy | id -> patient/previous/new/category timestamp/actor | Append-only and atomic. 3NF. |
-| RegistrationRequest | registration_request_id; one pending review per account/identity under policy | id -> submitted values/review/actor/timestamps | Atomic. Account and directory relationships use FKs. 3NF. |
+| RegistrationRequest | registration_request_id; one pending review per account/identity under policy | id -> submitted values/review/actor/timestamps | Future account registration process; Patient relationship remains subject to approval. 3NF. |
 | Role | role_id; code | role_id/code -> name | Atomic reference entity. 3NF. |
 | AccountRole | (account_id, role_id); optionally assignment_id | pair -> assigned_by/assigned_at | Associative entity removes many-to-many duplication. 3NF. |
 | Permission | permission_id; code | permission_id/code -> name | Atomic reference entity. 3NF. |
@@ -92,16 +92,16 @@ functional dependencies. It does not treat a surrogate key as automatic normaliz
 | ScheduleException | schedule_exception_id; (service_id,exception_date,starts_at,ends_at) candidate | id/key -> service/date/type/time/reason | Atomic date-specific configuration. 3NF. |
 | AdmissionConfiguration | admission_configuration_id; (service_id,operating_date) | id/key -> enabled modes/capacity/version | Atomic per service/day. 3NF. |
 | AppointmentSlot | slot_id; (service_id,operating_date,starts_at,ends_at) | id/key -> service/date/start/end/capacity | Atomic capacity configuration. 3NF. |
-| Appointment | appointment_id; public_reference; unique (account,slot,status policy) | id -> account/service/slot/status/version/timestamps | Slot identity and service are FKs; no service name or patient identity repeated. 3NF; pending overlap constraints are unique/transaction policies. |
+| Appointment | appointment_id; public_reference; patient/service/slot candidate constraints pending | id -> patient/account association/service/slot/status/version/timestamps | Patient and service are references; no service name or patient identity duplicated. 3NF; account linkage and reservation constraints remain subject to their phases. |
 | AppointmentStatusHistory | history_id; (appointment_id,to_status,created_at,actor) candidate | id -> appointment/from/to/reason/actor/time | 1NF. Fully event-based; no live appointment data duplicated. 3NF. |
 | Queue | queue_id; (service_id,operating_date) | id/key -> service/date/status/version/timestamps | Atomic live service queue. 3NF. |
-| QueueEntry | queue_entry_id; public queue number within queue under policy | id -> queue/account/appointment/type/position/status/priority/version/timestamps | 1NF. Account/appointment references are separate; no patient or visit attributes. Pending public-number uniqueness is an integrity constraint. 3NF. |
+| QueueEntry | queue_entry_id; public queue number within queue under policy | id -> queue/patient/account association/appointment/type/position/status/priority/version/timestamps | 1NF. Patient identity is referenced by FK; Account is a separate optional authentication association. Pending public-number uniqueness is an integrity constraint. 3NF. |
 | QueueStatusHistory | history_id; (queue_entry_id,created_at,sequence) candidate | id -> entry/from/to/reason/actor/time | 1NF and append-only. 3NF. |
 | QueuePriorityChange | priority_change_id; (queue_entry_id,created_at) candidate | id -> entry/previous/new/reason/actor/time | 1NF audit-like history. 3NF. |
 | CheckInPass | check_in_pass_id; opaque_token_hash | id/hash -> account/target/expiry/consumption/revoke/time | Raw token excluded. Target should use normalized target entity/typed association in implementation. 3NF proposed. |
 | CheckInEvent | check_in_event_id | id -> pass/target/operator/outcome/time/reason | Atomic event; no success state or patient name copied. 3NF. |
-| UrgentAdministrativeCase | urgent_case_id; public_reference | id -> patient/service/status/registrar/timestamps | Patient/service/registrar are FKs. Medical severity is intentionally not modeled. 3NF. |
-| AdministrativeVisit | visit_id; public_reference | id -> account/service/status/reason/personnel/timestamps | General reason only; no clinical notes. 3NF. |
+| UrgentAdministrativeCase | urgent_case_id; public_reference | id -> patient/service/status/registrar/timestamps | Patient/service/registrar are FKs where the patient is identified. Medical severity is intentionally not modeled. 3NF. |
+| AdministrativeVisit | visit_id; public_reference | id -> patient/account association/service/status/reason/personnel/timestamps | Patient identity is separate from optional account association. General reason only; no clinical notes. 3NF. |
 | Notification | notification_id | id -> account/event/content/severity/read/expiry/time | Account context is FK. 3NF. |
 | NotificationPreference | preference_id; (account_id,channel) | id/key -> account/channel/enabled/threshold/time | Channel-specific values separated from history. 3NF. |
 | AuditLog | audit_log_id | id -> actor/action/entity/summary/outcome/context/time | Event entity has no mutable descriptive profile. 3NF. |
