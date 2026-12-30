@@ -728,8 +728,8 @@ export default class M extends Migration<never, End> {
           id: 'postgres',
           details: {
             schema: 'public',
-            objectType: 'trigger',
-            name: 'patient_category_applicant_exclusive',
+            objectType: 'table',
+            name: 'patient_category_assignments',
           },
         },
         precheck: [

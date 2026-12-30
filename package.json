@@ -16,6 +16,8 @@
     "prisma:migration:status": "npm run prisma:migration:status --workspace server",
     "prisma:db:verify": "npm run prisma:db:verify --workspace server",
     "seed:development": "npm run seed:development --workspace server",
+    "seed:development:validate": "npm run seed:development:validate --workspace server",
+    "seed:permissions": "npm run seed:permissions --workspace server",
     "build": "npm run build --workspace client",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/src/**/*.js\" \"docs/**/*.md\" \"*.md\" \"package.json\" \"components.json\" \"eslint.config.js\""

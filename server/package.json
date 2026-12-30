@@ -11,7 +11,9 @@
     "prisma:contract:print": "prisma contract print",
     "prisma:migration:status": "prisma migration status",
     "prisma:db:verify": "prisma db verify",
-    "seed:development": "node src/scripts/seed-development.js"
+    "seed:development": "node src/scripts/seed-development.js",
+    "seed:development:validate": "node src/scripts/seed-development.js --validate",
+    "seed:permissions": "node src/scripts/seed-permissions.js"
   },
   "dependencies": {
     "@prisma/orm-family-sql": "^8.0.1",

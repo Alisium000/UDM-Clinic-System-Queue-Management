@@ -47,6 +47,14 @@ logic outside an explicitly approved phase.
 - Require server-side authorization and validation for protected resources.
 - Minimize sensitive data, avoid sensitive logs, and use fictional records in development.
 - Protect against SQL injection, XSS, CSRF where applicable, and unsafe session handling.
+- Development account seeding uses only `dev.patient`, `dev.personnel`, and `dev.admin`; it
+  generates random credentials and writes them only to the ignored `server/.local/` handoff path.
+- The seed must not reset existing credentials, revoke sessions, alter existing role assignments,
+  create permissions, or seed a Patient without its configured development-only mobile number.
+- Keep `udm_clinic_app` limited to runtime grants. Its pre-existing `public` schema CREATE privilege
+  requires separate DBA review; do not modify it without approval. Treat
+  `server/sql/grant-udm-clinic-app-runtime.sql` as DBA-prepared SQL that requires separate approval
+  before execution. Do not add broad default privileges for future tables.
 
 ## Scope and Approval
 

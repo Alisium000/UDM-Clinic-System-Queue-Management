@@ -1,10 +1,6 @@
 import 'dotenv/config'
 import { definePrismaConfig } from 'prisma/config'
-import {
-  defineConfig,
-  postgres18,
-  postgresDriver,
-} from '@prisma/orm-postgres/config'
+import { defineConfig, postgres18, postgresDriver } from '@prisma/orm-postgres/config'
 
 export default definePrismaConfig({
   orm: defineConfig({
@@ -14,7 +10,7 @@ export default definePrismaConfig({
     },
     output: 'src/prisma',
     db: {
-      connection: process.env['DATABASE_URL'],
+      connection: process.env['MIGRATION_DATABASE_URL'] || process.env['DATABASE_URL'],
     },
   }),
 })

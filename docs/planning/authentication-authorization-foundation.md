@@ -2,11 +2,12 @@
 
 ## Status and objective
 
-**Approved implementation in progress.** The source now includes server-managed authentication,
-sessions, authorization, and Patient foundation behavior. The additive migration is prepared but has
-not been applied because the application database role lacks the database-level CREATE privilege
-required by the migration tool. Unresolved institutional and policy decisions in this proposal remain
-unresolved.
+**Foundation implemented; policy decisions remain open.** Server-managed authentication, sessions,
+authorization, and Patient foundation behavior are present. The approved additive migration was
+applied using the dedicated migration role; the 12 application tables and migration ledger were
+verified. The normal application role still lacks table-level runtime grants; a least-privilege DBA
+proposal is prepared separately and has not been executed. Unresolved institutional and policy
+decisions in this proposal remain unresolved.
 
 The follow-up [architecture and decision review](./authentication-architecture-decision-review.md)
 adds decision options/consequences and supplemental AUTH-06 through AUTH-09 questions; those
@@ -24,9 +25,8 @@ the limited QR queue form is not account registration.
 
 ## Proposed data model
 
-The models below record the design basis for the approved implementation. Contract and additive
-migration source now exist, but the migration remains unapplied pending an approved migration role.
-Unresolved policy decisions remain subject to their stated implementation boundaries.
+The models below record the design basis for the approved implementation. Contract and additive migration were applied with the approved dedicated migration role. Unresolved
+policy decisions remain subject to their stated implementation boundaries.
 
 | Entity                                    | Purpose and proposed relationships                                                                                                                       | Constraints and security considerations                                                                                                                                                                                                                                                                               |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -202,20 +202,24 @@ error/loading states. Browser automation is not currently configured.
 
 ## Readiness assessment
 
-### Can proceed after milestone authorization
+### Current implementation status
 
-- Database foundation is verified: the dedicated app role connects to `udm_clinic_db` on PostgreSQL 18.7;
-  the expected privileges are true, no public base tables exist, and Prisma 8 schema-only verification
-  succeeded.
+- Database foundation is verified: the migration role applied the 61-operation migration to
+  `udm_clinic_db` on PostgreSQL 18.7, producing 12 application tables. The app role has CONNECT and
+  schema USAGE, but application-table grants remain pending DBA review. The app role also has
+  pre-existing `public` schema CREATE, which requires separate DBA review before least-privilege
+  runtime readiness.
+- The temporary development seed is constrained to three `dev.*` accounts and one linked
+  `STUDENT` Patient. It does not seed permission definitions or grants.
 - Existing React forms and shell components can be reused as presentation, not authentication controls.
 - API patterns, security/privacy requirements, roles, and pending decision IDs are documented.
 
-### Requires approval before implementation
+### Policy decisions and operational approvals still required
 
 - Decide local password versus an approved identity integration and the unique login identity.
 - Resolve PD-005, PD-006, PD-017, PD-018, PD-024 and session/role behavior.
-- Approve migration scope and the Account/Patient FK integration boundary.
-- Approve implementation dependencies after version/security review; none are installed by this plan.
+- Review and separately approve runtime database grants and the pre-existing `public` schema CREATE
+  privilege before running the development seed.
 
 ### Requires institutional confirmation
 
@@ -227,17 +231,17 @@ error/loading states. Browser automation is not currently configured.
 
 ### Architectural blockers
 
-- The additive migration has not been applied. The application role cannot create the migration
-  metadata schema; do not grant permissions or retry with a workaround. Obtain an approved migration
-  role from the database administrator.
-- Database-backed authentication and Patient behavior cannot be verified until the migration is
-  applied and the resulting schema is checked.
+- The application role lacks table-level SELECT/INSERT/UPDATE grants. Review and separately approve
+  the prepared least-privilege SQL before applying it; do not grant database or schema CREATE. Its
+  existing schema CREATE privilege was not changed.
+- Database-backed sign-in and Patient behavior require the app-role grants and local development
+  Patient configuration before account seeding can run.
 - Institutional decisions listed above, including production identity, recovery, role assignments,
   permission scope, and retention, remain open and must not be inferred from the development
   implementation.
 
 ### Recommended next task
 
-Obtain an approved migration role, then apply and verify the prepared additive migration and run
-database-backed tests. Keep the application role and database permissions unchanged. Stop before
-expanding operational clinic functionality or making production-policy assumptions.
+Review the runtime grant proposal and separately approve whether to apply it. Supply a reserved
+development-only mobile number and approve the temporary account seed before running it. Do not
+implement permission defaults until PD-017 and PD-018 are resolved.
